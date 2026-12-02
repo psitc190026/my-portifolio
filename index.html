@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maxwell Ahiable — Designer</title>
+  <title>Maxwell Ahiable — UI/UX Designer</title>
   <meta name="description" content="Maxwell Ahiable — UI/UX designer crafting intuitive, user-centered digital experiences.">
+  <meta name="theme-color" content="#131211">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxwell Ahiable">
+  <meta property="og:title" content="Maxwell Ahiable — UI/UX Designer">
+  <meta property="og:description" content="Maxwell Ahiable — UI/UX designer crafting intuitive, user-centered digital experiences.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,11 +31,10 @@
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="work.html">Work</a></li>
-          <li><a href="playground.html">Playground</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
-        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
@@ -35,148 +45,109 @@
         <div class="hero-ux-base"></div>
         <div class="hero-ux-grid"></div>
         <div class="hero-ux-glow"></div>
-        <div class="hero-ux-frames">
-          <div class="ux-frame ux-frame-a">
-            <span class="ux-frame-bar"></span>
-            <span class="ux-frame-line"></span>
-            <span class="ux-frame-line short"></span>
-            <span class="ux-frame-chip"></span>
-          </div>
-          <div class="ux-frame ux-frame-b">
-            <span class="ux-frame-bar"></span>
-            <span class="ux-frame-block"></span>
-            <span class="ux-frame-row"></span>
-            <span class="ux-frame-row thin"></span>
-          </div>
-          <div class="ux-frame ux-frame-c">
-            <span class="ux-frame-dot"></span>
-            <span class="ux-frame-line"></span>
-            <span class="ux-frame-btn"></span>
-          </div>
-          <div class="ux-wire ux-wire-a"></div>
-          <div class="ux-wire ux-wire-b"></div>
-        </div>
-        <div class="hero-ux-cursor"></div>
         <div class="hero-scrim"></div>
       </div>
-      <div class="hero-content container">
-        <p class="hero-brand fade-up">Maxwell Ahiable<span>.</span></p>
-        <h1 class="fade-up d1">Designing digital experiences that feel alive</h1>
-        <p class="lead fade-up d2">UI/UX designer building clean, intuitive products.</p>
-        <div class="cta-row fade-up d3">
-          <a href="work.html" class="btn btn-primary">View My Work</a>
-          <a href="contact.html" class="btn btn-secondary">Let's Talk</a>
+      <div class="hero-content container hero-split">
+        <div class="hero-copy">
+          <p class="hero-kicker fade-up">Maxwell Ahiable · UI/UX designer, Ghana</p>
+          <h1 class="fade-up d1">I design clear tools for <em>complex operations.</em></h1>
+          <p class="lead fade-up d2">UI/UX designer at AmaliTech. Recent work spans inventory, scheduling and verification products — from research to interfaces that ship.</p>
+          <div class="cta-row fade-up d3">
+            <a href="work.html" class="btn btn-accent">View case studies</a>
+            <a href="contact.html" class="btn btn-secondary">Let's talk</a>
+          </div>
         </div>
+        <a href="case-chainpilot.html" class="hero-shot fade-up d2" aria-label="ChainPilot case study">
+          <span class="hero-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="assets/chainpilot-inventory.png" alt="ChainPilot inventory catalogue screen" width="1600" height="1000">
+          <span class="hero-shot-label">Latest · ChainPilot</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2>Case studies</h2>
+        </div>
+        <a href="work.html" class="text-link">All work</a>
+      </div>
+      <div class="project-grid">
+        <a href="case-chainpilot.html" class="project-card reveal">
+          <div class="project-media"><img src="assets/chainpilot-inventory.png" alt="ChainPilot Management Console" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web · SaaS · 2026</span>
+            <h3>ChainPilot</h3>
+            <p>Multi-tenant inventory platform — the Management Console for stock, production and access control.</p>
+          </div>
+        </a>
+        <a href="case-trainer-scheduling.html" class="project-card reveal delay-1">
+          <div class="project-media"><img src="assets/trainer-scheduling-dashboard.png" alt="Trainer Scheduling dashboard" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web · Operations · 2026</span>
+            <h3>Trainer Scheduling &amp; Cohorts</h3>
+            <p>Conflict-aware scheduling and cohort management for training teams.</p>
+          </div>
+        </a>
+        <a href="case-amaliverify.html" class="project-card reveal">
+          <div class="project-media"><img src="assets/react-hunter-domain-detail.png" alt="AmaliVerify domain verification results" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web &amp; mobile · Verification · 2025</span>
+            <h3>AmaliVerify</h3>
+            <p>Check domains and people in one place before replying, partnering or hiring.</p>
+          </div>
+        </a>
+        <a href="case-local-community.html" class="project-card reveal delay-1">
+          <div class="project-media project-media--phone"><img src="assets/local-community-news-feed.png" alt="Town Hive community app news feed" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Mobile · Community · 2025</span>
+            <h3>Local Community Platform</h3>
+            <p>Town Hive — a mobile app for neighbours, local businesses and community news.</p>
+          </div>
+        </a>
       </div>
     </section>
 
     <section class="container focus-section">
       <div class="section-head reveal">
-        <span class="eyebrow">Focus</span>
-        <h2>How I help teams ship better products</h2>
-        <p class="lead">Certified in IBM Enterprise Design Thinking, I work through EDIPT — Empathize, Define, Ideate, Prototype, and Test — and use AI to move faster at each stage without losing the human focus.</p>
+        <span class="eyebrow">How I work</span>
+        <h2>Research-led, AI-assisted, built to ship</h2>
+        <p class="lead">Certified in IBM Enterprise Design Thinking, I work through Empathize, Define, Ideate, Prototype and Test — and use AI to move faster at each stage without losing the human focus.</p>
       </div>
       <div class="focus-list">
         <article class="focus-item reveal delay-1">
           <span class="focus-index">01</span>
           <div>
             <h3>Enterprise Design Thinking</h3>
-            <p>Empathize, Define, Ideate, Prototype, and Test — a practitioner approach to turning abstract ideas into actionable, user-centered solutions teams can align on and ship.</p>
+            <p>A practitioner approach to turning abstract problems into user-centred solutions teams can align on and ship.</p>
           </div>
         </article>
         <article class="focus-item reveal delay-2">
           <span class="focus-index">02</span>
           <div>
             <h3>AI-assisted design</h3>
-            <p>I use AI across the EDIPT loop to speed up research synthesis, explore concepts, and refine prototypes — so more time goes into judgment, craft, and decisions that matter.</p>
+            <p>AI speeds up research synthesis, concept exploration and prototype refinement — so more time goes into judgement and craft.</p>
           </div>
         </article>
         <article class="focus-item reveal delay-3">
           <span class="focus-index">03</span>
           <div>
             <h3>Shippable product UI</h3>
-            <p>From early wires to polished interfaces and design systems — turning tested insights into clear, consistent experiences ready for build.</p>
+            <p>From early wires to polished interfaces and design systems that are ready for build.</p>
           </div>
         </article>
       </div>
     </section>
 
     <section class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Selected work</span>
-        <h2>Recent projects</h2>
-      </div>
-      <div class="home-work">
-        <a href="case-chainpilot.html" class="home-work-featured reveal">
-          <div class="home-work-media">
-            <img src="assets/chainpilot-inventory.png" alt="ChainPilot Management Console">
-          </div>
-          <div class="home-work-meta">
-            <span class="eyebrow">Latest · 2026</span>
-            <h3>ChainPilot</h3>
-            <p>Multi-tenant inventory platform — web Management Console for stock, production, and access control.</p>
-            <span class="text-link">View case study</span>
-          </div>
-        </a>
-        <div class="home-work-stack">
-          <a href="case-trainer-scheduling.html" class="home-work-row reveal delay-1">
-            <img src="assets/trainer-scheduling-dashboard.png" alt="">
-            <div>
-              <h3>Trainer Scheduling &amp; Cohorts</h3>
-              <p>Conflict-aware scheduling and cohort management for training teams.</p>
-            </div>
-          </a>
-          <a href="case-devjobs.html" class="home-work-row reveal delay-2">
-            <img src="assets/devjobs-home.png" alt="">
-            <div>
-              <h3>DevJobs Web App</h3>
-              <p>Developer job board with search, applications, and employer dashboards.</p>
-            </div>
-          </a>
-          <a href="case-local-community.html" class="home-work-row reveal delay-2">
-            <img src="assets/local-community-news-feed.png" alt="">
-            <div>
-              <h3>Local Community Platform</h3>
-              <p>Town Hive — mobile app for neighbours, local businesses, and community news.</p>
-            </div>
-          </a>
-          <a href="case-mtn.html" class="home-work-row reveal delay-2">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/d86001217964181.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="">
-            <div>
-              <h3>MTN App UI Redesign</h3>
-              <p>Modern telecom UI focused on clarity and everyday tasks.</p>
-            </div>
-          </a>
-          <a href="case-travel.html" class="home-work-row reveal delay-2">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/1f68f7218122965.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="">
-            <div>
-              <h3>Travel Landing Page</h3>
-              <p>Conversion-focused web design for a travel brand.</p>
-            </div>
-          </a>
-          <a href="case-pharmacy.html" class="home-work-row reveal delay-3">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/0ab899208392331.Y3JvcCwyNjE4LDIwNDgsNjQsMA.png" alt="">
-            <div>
-              <h3>Pharmacy Finder</h3>
-              <p>Web UX for finding nearby pharmacies and medication fast.</p>
-            </div>
-          </a>
-          <a href="work.html" class="home-work-row more reveal delay-3">
-            <div>
-              <h3>See all work</h3>
-              <p>Product, branding, and exploratory UI concepts.</p>
-            </div>
-            <span class="text-link">Browse</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="container">
       <div class="cta-banner reveal">
-        <h2>Have a project in mind?</h2>
-        <p>I'd love to hear about it. Let's create something great together.</p>
-        <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+        <h2>Have a project or role in mind?</h2>
+        <p>I'm open to product design roles and freelance projects. I usually reply within a day or two.</p>
+        <div class="cta-row cta-row--center">
+          <a href="contact.html" class="btn btn-accent">Start a conversation</a>
+          <a href="assets/Maxwell-Ahiable-CV.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download CV</a>
+        </div>
       </div>
     </section>
   </main>
@@ -185,9 +156,11 @@
     <div class="container footer-inner">
       <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
       <div class="socials">
-        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="assets/Maxwell-Ahiable-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="playground.html">Playground</a>
       </div>
     </div>
   </footer>
