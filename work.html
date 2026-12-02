@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Work — Maxwell Ahiable</title>
   <meta name="description" content="Selected design work by Maxwell Ahiable.">
+  <meta name="theme-color" content="#131211">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxwell Ahiable">
+  <meta property="og:title" content="Work — Maxwell Ahiable">
+  <meta property="og:description" content="Selected design work by Maxwell Ahiable.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,199 +31,103 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="work.html" class="active">Work</a></li>
-          <li><a href="playground.html">Playground</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
-        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
 
   <main>
     <section class="page-hero container">
-      <span class="eyebrow fade-up">Selected work</span>
-      <h1 class="fade-up d1">Projects I'm <span class="gradient-text">proud of</span></h1>
-      <p class="lead fade-up d2">Product design for web and mobile — case studies ordered from latest work, plus selected personal projects.</p>
+      <span class="eyebrow fade-up">Work</span>
+      <h1 class="fade-up d1">Selected <em>case studies</em></h1>
+      <p class="lead fade-up d2">Product design for web and mobile, newest first — followed by smaller concepts and visual explorations.</p>
     </section>
 
     <section class="container">
-      <div class="work-filters reveal" role="tablist" aria-label="Filter projects">
-        <button class="work-filter active" data-filter="all" type="button">All</button>
-        <button class="work-filter" data-filter="web" type="button">Web</button>
-        <button class="work-filter" data-filter="mobile" type="button">Mobile</button>
-        <button class="work-filter" data-filter="branding" type="button">Branding</button>
-        <button class="work-filter" data-filter="concept" type="button">Concept</button>
-      </div>
-
-      <div class="work-featured-grid">
-      <a href="case-chainpilot.html" class="work-featured reveal" data-categories="web">
-        <div class="work-featured-media">
-          <img src="assets/chainpilot-inventory.png" alt="ChainPilot Management Console">
-        </div>
-        <div class="work-featured-body">
-          <span class="eyebrow">Latest · 2026</span>
-          <h2>ChainPilot</h2>
-          <p>Multi-tenant inventory management platform — designing the web Management Console for stock, production, and RBAC workflows.</p>
-          <div class="tags">
-            <span class="tag">Web</span>
-            <span class="tag">Product Design</span>
-            <span class="tag">SaaS</span>
+      <div class="project-grid">
+        <a href="case-chainpilot.html" class="project-card project-card--wide reveal">
+          <div class="project-media"><img src="assets/chainpilot-inventory.png" alt="ChainPilot Management Console" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Latest · Web · SaaS · 2026</span>
+            <h3>ChainPilot</h3>
+            <p>Multi-tenant inventory platform — designing the web Management Console for stock, production and role-based access.</p>
           </div>
-          <span class="text-link">Read case study</span>
-        </div>
-      </a>
-
-      <a href="case-trainer-scheduling.html" class="work-featured reveal delay-1" data-categories="web">
-        <div class="work-featured-media">
-          <img src="assets/trainer-scheduling-dashboard.png" alt="Trainer Scheduling and Cohort Management Tool">
-        </div>
-        <div class="work-featured-body">
-          <span class="eyebrow">2026</span>
-          <h2>Trainer Scheduling &amp; Cohort Management</h2>
-          <p>Web platform for cohort planning, trainer assignment, conflict-aware scheduling, and session progress tracking.</p>
-          <div class="tags">
-            <span class="tag">Web</span>
-            <span class="tag">Product Design</span>
-            <span class="tag">Operations</span>
+        </a>
+        <a href="case-trainer-scheduling.html" class="project-card reveal">
+          <div class="project-media"><img src="assets/trainer-scheduling-dashboard.png" alt="Trainer Scheduling and Cohort Management dashboard" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web · Operations · 2026</span>
+            <h3>Trainer Scheduling &amp; Cohort Management</h3>
+            <p>Cohort planning, trainer assignment, conflict-aware scheduling and session progress tracking.</p>
           </div>
-          <span class="text-link">Read case study</span>
-        </div>
-      </a>
-
-      <a href="case-devjobs.html" class="work-featured reveal delay-2" data-categories="web">
-        <div class="work-featured-media">
-          <img src="assets/devjobs-home.png" alt="DevJobs developer job board">
-        </div>
-        <div class="work-featured-body">
-          <span class="eyebrow">2025</span>
-          <h2>DevJobs Web App</h2>
-          <p>Developer job board — search and filter listings, apply through a guided flow, and manage roles via job seeker and employer dashboards.</p>
-          <div class="tags">
-            <span class="tag">Web</span>
-            <span class="tag">Product Design</span>
-            <span class="tag">Job Platform</span>
-          </div>
-          <span class="text-link">Read case study</span>
-        </div>
-      </a>
-
-      <a href="case-local-community.html" class="work-featured reveal delay-3" data-categories="mobile">
-        <div class="work-featured-media">
-          <img src="assets/local-community-news-feed.png" alt="Town Hive local community platform mobile app">
-        </div>
-        <div class="work-featured-body">
-          <span class="eyebrow">2025</span>
-          <h2>Local Community Platform</h2>
-          <p>Town Hive mobile app — community discussions, local business discovery, neighbourhood news, and a resident marketplace.</p>
-          <div class="tags">
-            <span class="tag">Mobile</span>
-            <span class="tag">Product Design</span>
-            <span class="tag">Community</span>
-          </div>
-          <span class="text-link">Read case study</span>
-        </div>
-      </a>
-      </div>
-
-      <div class="work-grid" id="workGrid">
-        <a href="case-amaliverify.html" class="work-card reveal" data-categories="web mobile">
-          <div class="work-card-media">
-            <img src="assets/react-hunter-domain-detail.png" alt="AmaliVerify domain verification web app">
-          </div>
-          <div class="work-card-body">
+        </a>
+        <a href="case-amaliverify.html" class="project-card reveal delay-1">
+          <div class="project-media"><img src="assets/react-hunter-domain-detail.png" alt="AmaliVerify domain verification results" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web &amp; mobile · Verification · 2025</span>
             <h3>AmaliVerify</h3>
-            <p>Verify domains and people in one place before replying, partnering, or hiring.</p>
-            <div class="tags"><span class="tag">Web</span><span class="tag">UX</span></div>
+            <p>Verify domains and people in one place before replying, partnering or hiring.</p>
           </div>
         </a>
-
-        <a href="case-mtn.html" class="work-card reveal delay-1" data-categories="mobile">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/d86001217964181.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="MTN app UI redesign">
-          </div>
-          <div class="work-card-body">
-            <h3>MTN App UI Redesign</h3>
-            <p>A modern redesign of a telecom app focused on clarity and everyday tasks.</p>
-            <div class="tags"><span class="tag">Mobile</span><span class="tag">UI</span></div>
+        <a href="case-local-community.html" class="project-card reveal">
+          <div class="project-media project-media--phone"><img src="assets/local-community-news-feed.png" alt="Town Hive community app screens" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Mobile · Community · 2025</span>
+            <h3>Local Community Platform</h3>
+            <p>Town Hive — community discussions, local business discovery, neighbourhood news and a resident marketplace.</p>
           </div>
         </a>
-
-        <a href="case-travel.html" class="work-card reveal delay-2" data-categories="web">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/1f68f7218122965.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="Travel website landing page">
-          </div>
-          <div class="work-card-body">
-            <h3>Travel Website Landing Page</h3>
-            <p>A vibrant, conversion-focused landing experience for a travel brand.</p>
-            <div class="tags"><span class="tag">Web</span><span class="tag">UI</span></div>
-          </div>
-        </a>
-
-        <a href="case-pharmacy.html" class="work-card reveal delay-3" data-categories="web">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/0ab899208392331.Y3JvcCwyNjE4LDIwNDgsNjQsMA.png" alt="Pharmacy finder application">
-          </div>
-          <div class="work-card-body">
-            <h3>Pharmacy Finder</h3>
-            <p>Helping users locate nearby pharmacies and medication quickly.</p>
-            <div class="tags"><span class="tag">Web</span><span class="tag">UX</span></div>
-          </div>
-        </a>
-
-        <a href="case-voting.html" class="work-card reveal delay-1" data-categories="web concept">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/5ce7b5208858567.Y3JvcCwyNzY2LDIxNjQsMTMsMA.png" alt="Voting hub">
-          </div>
-          <div class="work-card-body">
-            <h3>Voting Hub</h3>
-            <p>A clean, trustworthy interface concept for online voting.</p>
-            <div class="tags"><span class="tag">Product</span><span class="tag">UX</span></div>
-          </div>
-        </a>
-
-        <a href="case-glass.html" class="work-card reveal delay-1" data-categories="concept">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/bf35f7208862267.Y3JvcCwyNzY2LDIxNjQsMTMsMA.png" alt="Glassmorphism UI concept">
-          </div>
-          <div class="work-card-body">
-            <h3>Glassmorphism</h3>
-            <p>Exploring depth, blur, and translucency in modern UI.</p>
-            <div class="tags"><span class="tag">Concept</span><span class="tag">UI</span></div>
-          </div>
-        </a>
-
-        <a href="case-pizza.html" class="work-card reveal delay-2" data-categories="branding">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/862559218212287.Y3JvcCwxMTU3LDkwNSwxMjAsMA.jpg" alt="Pizza box design">
-          </div>
-          <div class="work-card-body">
-            <h3>Pizza Box Design</h3>
-            <p>Playful packaging that brings a pizza brand's personality to life.</p>
-            <div class="tags"><span class="tag">Branding</span><span class="tag">Packaging</span></div>
-          </div>
-        </a>
-
-        <a href="case-tshirt.html" class="work-card reveal delay-3" data-categories="branding">
-          <div class="work-card-media">
-            <img src="https://mir-s3-cdn-cf.behance.net/projects/404/45fb66218213615.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="T-shirt design">
-          </div>
-          <div class="work-card-body">
-            <h3>T-Shirt Design</h3>
-            <p>Bold graphic apparel blending typography and illustration.</p>
-            <div class="tags"><span class="tag">Graphic</span><span class="tag">Apparel</span></div>
+        <a href="case-devjobs.html" class="project-card reveal delay-1">
+          <div class="project-media"><img src="assets/devjobs-home.png" alt="DevJobs job board in light and dark themes" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web · Self-initiated · 2025</span>
+            <h3>DevJobs Web App</h3>
+            <p>A developer job board expanded from a Frontend Mentor brief into search, applications and employer dashboards.</p>
           </div>
         </a>
       </div>
-
-      <p class="work-empty" id="workEmpty" hidden>No projects in this category yet.</p>
     </section>
 
     <section class="container">
-      <div class="cta-banner reveal">
-        <h2>Like what you see?</h2>
-        <p>There's more on Behance — or we can talk about your next project.</p>
-        <a href="contact.html" class="btn btn-primary">Get In Touch</a>
+      <div class="section-head section-head--row reveal">
+        <div>
+          <span class="eyebrow">Explorations</span>
+          <h2>Concepts &amp; visual work</h2>
+        </div>
+        <a href="https://www.behance.net/Maxllin" class="text-link" target="_blank" rel="noopener">More on Behance</a>
+      </div>
+      <div class="explore-grid">
+        <a href="case-pharmacy.html" class="explore-card reveal">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/0ab899208392331.Y3JvcCwyNjE4LDIwNDgsNjQsMA.png" alt="Pharmacy finder application" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>Pharmacy Finder</h3><span class="project-meta">Web · UX</span></div>
+        </a>
+        <a href="case-mtn.html" class="explore-card reveal delay-1">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/d86001217964181.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="MTN app UI redesign" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>MTN App UI Redesign</h3><span class="project-meta">Mobile · UI concept</span></div>
+        </a>
+        <a href="case-travel.html" class="explore-card reveal delay-2">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/1f68f7218122965.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="Travel website landing page" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>Travel Landing Page</h3><span class="project-meta">Web · Landing page</span></div>
+        </a>
+        <a href="case-voting.html" class="explore-card reveal">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/5ce7b5208858567.Y3JvcCwyNzY2LDIxNjQsMTMsMA.png" alt="Voting hub interface" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>Voting Hub</h3><span class="project-meta">Product · Concept</span></div>
+        </a>
+        <a href="case-glass.html" class="explore-card reveal delay-1">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/bf35f7208862267.Y3JvcCwyNzY2LDIxNjQsMTMsMA.png" alt="Glassmorphism UI concept" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>Glassmorphism</h3><span class="project-meta">UI · Concept</span></div>
+        </a>
+        <a href="case-pizza.html" class="explore-card reveal delay-2">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/862559218212287.Y3JvcCwxMTU3LDkwNSwxMjAsMA.jpg" alt="Pizza box design" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>Pizza Box Design</h3><span class="project-meta">Branding · Packaging</span></div>
+        </a>
+        <a href="case-tshirt.html" class="explore-card reveal">
+          <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/45fb66218213615.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="T-shirt design" loading="lazy" decoding="async"></div>
+          <div class="explore-body"><h3>T-Shirt Design</h3><span class="project-meta">Graphic · Apparel</span></div>
+        </a>
       </div>
     </section>
   </main>
@@ -221,9 +136,11 @@
     <div class="container footer-inner">
       <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
       <div class="socials">
-        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="assets/Maxwell-Ahiable-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="playground.html">Playground</a>
       </div>
     </div>
   </footer>

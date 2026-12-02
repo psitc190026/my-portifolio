@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ChainPilot — Maxwell Ahiable</title>
   <meta name="description" content="Case study: ChainPilot multi-tenant inventory management platform by Maxwell Ahiable.">
+  <meta name="theme-color" content="#131211">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxwell Ahiable">
+  <meta property="og:title" content="ChainPilot — Maxwell Ahiable">
+  <meta property="og:description" content="Case study: ChainPilot multi-tenant inventory management platform by Maxwell Ahiable.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,11 +31,10 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="work.html" class="active">Work</a></li>
-          <li><a href="playground.html">Playground</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
-        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
@@ -79,27 +89,27 @@
           <h2>Key features</h2>
           <div class="case-gallery">
             <figure>
-              <img src="assets/chainpilot-auth.png" alt="ChainPilot Sign In screen">
+              <img src="assets/chainpilot-auth.png" alt="ChainPilot Sign In screen" loading="lazy" decoding="async">
               <figcaption>Authentication — sign in and secure access to the Management Console</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-home.png" alt="ChainPilot workspace home with application cards">
+              <img src="assets/chainpilot-home.png" alt="ChainPilot workspace home with application cards" loading="lazy" decoding="async">
               <figcaption>Workspace home — role-based landing with Inventory, Production, Procurement, and Sales applications</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-inventory.png" alt="ChainPilot Inventory Catalogue screen">
+              <img src="assets/chainpilot-inventory.png" alt="ChainPilot Inventory Catalogue screen" loading="lazy" decoding="async">
               <figcaption>Inventory — item catalogue with searchable tables and status management</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-sales.png" alt="ChainPilot Sales order detail with payment recording">
+              <img src="assets/chainpilot-sales.png" alt="ChainPilot Sales order detail with payment recording" loading="lazy" decoding="async">
               <figcaption>Sales — order detail with dispatch status, VAT/commission breakdown, payment recording, and order lines</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-production-list.png" alt="ChainPilot Production Orders conversions list">
+              <img src="assets/chainpilot-production-list.png" alt="ChainPilot Production Orders conversions list" loading="lazy" decoding="async">
               <figcaption>Production — conversions list with inputs, outputs, tags, and search</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-production-detail.png" alt="ChainPilot conversion detail with input and output records">
+              <img src="assets/chainpilot-production-detail.png" alt="ChainPilot conversion detail with input and output records" loading="lazy" decoding="async">
               <figcaption>Production — conversion detail with consumed inputs, produced outputs, notes, and linked transactions</figcaption>
             </figure>
           </div>
@@ -110,11 +120,11 @@
           <p>The Management Console is built on a structured Figma design system — colour tokens, typography, spacing, containers, and reusable components — so every screen stays consistent as the product scales.</p>
           <div class="case-gallery">
             <figure>
-              <img src="assets/chainpilot-design-system.png" alt="ChainPilot design system colour tokens and variables in Figma">
+              <img src="assets/chainpilot-design-system.png" alt="ChainPilot design system colour tokens and variables in Figma" loading="lazy" decoding="async">
               <figcaption>Variables — colour tokens, spacing, typography, border radius, and container scales (122 colours, 286 tokens)</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-components.png" alt="ChainPilot style guide and component library board">
+              <img src="assets/chainpilot-components.png" alt="ChainPilot style guide and component library board" loading="lazy" decoding="async">
               <figcaption>Style guide &amp; components — buttons, navigation, tables, tooltips, toasts, tags, and form elements</figcaption>
             </figure>
           </div>
@@ -146,6 +156,10 @@
         <div class="case-actions reveal">
           <a href="work.html" class="btn btn-secondary">Back to work</a>
         </div>
+        <a href="case-trainer-scheduling.html" class="next-project reveal">
+          <span class="next-label">Next project</span>
+          <span class="next-title">Trainer Scheduling &amp; Cohorts</span>
+        </a>
       </section>
     </article>
   </main>
@@ -154,9 +168,11 @@
     <div class="container footer-inner">
       <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
       <div class="socials">
-        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="assets/Maxwell-Ahiable-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="playground.html">Playground</a>
       </div>
     </div>
   </footer>
