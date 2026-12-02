@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmaliVerify — Maxwell Ahiable</title>
+  <meta name="description" content="Case study: AmaliVerify, a domain and people verification web app designed by Maxwell Ahiable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Maxwell Ahiable<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html" class="active">Work</a></li>
+          <li><a href="playground.html">Playground</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container case-topbar">
+      <a href="work.html" class="btn btn-secondary">&larr; Back to work</a>
+    </div>
+    <article class="case">
+      <section class="case-hero">
+        <div class="case-hero-media" aria-hidden="true">
+          <img src="assets/react-hunter-domain-detail.png" alt="">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="case-hero-content container">
+          <a href="work.html" class="case-back fade-up">← All work</a>
+          <h1 class="fade-up d1">AmaliVerify</h1>
+          <p class="lead fade-up d2">A verification web app that helps AmaliTech staff check whether a domain, company, or person is who they claim to be — before replying, partnering, or hiring.</p>
+        </div>
+      </section>
+
+      <section class="container case-meta reveal">
+        <div><span>Role</span><strong>UI / UX Design</strong></div>
+        <div><span>Type</span><strong>Web &amp; mobile app</strong></div>
+        <div><span>Year</span><strong>2025</strong></div>
+        <div><span>Tools</span><strong>Figma</strong></div>
+      </section>
+
+      <section class="container case-body">
+        <div class="case-block reveal">
+          <h2>Project overview</h2>
+          <p>AmaliTech teams regularly receive emails, proposals, and partnership requests from outside organisations. Confirming that a sender's domain is real, or that a person actually works where they say they do, meant slow manual research across search engines and social sites — and every gap was a chance for a missed opportunity or a phishing attempt.</p>
+          <p>AmaliVerify brings that check into one place. Staff search a domain or company name to see who owns it and how credible it looks, or search a person's name with a company domain to confirm their role and contact details. Results they trust can be saved to Favourites for later.</p>
+        </div>
+
+        <div class="case-block reveal delay-1">
+          <h2>My role</h2>
+          <p>UI / UX Designer — ran secondary research, defined the problem statement, target users, and persona, mapped the information architecture, and designed high-fidelity desktop and mobile screens for authentication, domain verification, people verification, loading and empty states, and the detail panels.</p>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Research &amp; problem</h2>
+          <p>Research pointed to a single gap: there was no efficient, central tool for checking domain authenticity or a person's link to a company, which caused delays and trust issues in day-to-day operations.</p>
+          <p>Four groups felt this most: <strong>administrative staff</strong> screening incoming proposals, <strong>project managers</strong> confirming external collaborators, <strong>IT and security teams</strong> spotting phishing and fraudulent emails, and <strong>HR and recruitment</strong> cross-checking applicants' claimed employers.</p>
+          <p>The primary persona, an admin officer based in Takoradi, needed to confirm that incoming emails were legitimate and save time on deep web research. Her pain points were not knowing which outside requests to trust, wasting time searching for unfamiliar companies, and fear of clicking malicious links.</p>
+          <div class="case-gallery case-gallery--screens">
+            <figure>
+              <img src="assets/react-hunter-research.png" alt="Secondary research summary with problem statement, target users, persona, and design opportunities" loading="lazy">
+              <figcaption>Research summary — problem statement, target users, persona, and design opportunities</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/react-hunter-signup-mobile.png" alt="AmaliVerify mobile sign-up screen" loading="lazy">
+              <figcaption>Mobile sign-up with email or Google</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Design process</h2>
+          <ul>
+            <li>Summarised secondary research into a problem statement, four target user groups, and a primary persona</li>
+            <li>Turned findings into design opportunities: a domain checker, a name-plus-domain people match, a result summary card, and responsive layouts</li>
+            <li>Organised the app into three tabs — Verify domain, Verify people, and Favourites — so each job has one obvious starting point</li>
+            <li>Designed every search state: empty with guidance, checking, results, and expanded detail</li>
+            <li>Adapted the layouts for mobile, stacking result cards and making the search button full-width</li>
+          </ul>
+        </div>
+
+        <div class="case-gallery reveal">
+          <figure>
+            <img src="assets/react-hunter-signin.png" alt="AmaliVerify sign-in screen with email, password, and Google sign-in" loading="lazy">
+            <figcaption>Sign-in — email or Google, with a hint explaining what the tool checks</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Key features</h2>
+          <ul>
+            <li><strong>Domain verification</strong> — search a domain or company name and compare matching organisations by website, country, and employee count</li>
+            <li><strong>Company detail panel</strong> — a side panel with description, website, revenue, founding year, phone, socials, and industry, so results can be checked without leaving the list</li>
+            <li><strong>People verification</strong> — pair a full name with a company domain to confirm the person's company, role, email, and contact</li>
+            <li><strong>Profile detail panel</strong> — education, phone, socials, and skills for a quick credibility check</li>
+            <li><strong>Favourites</strong> — save verified companies and people to return to later</li>
+            <li><strong>Clear system states</strong> — an illustrated empty state that explains what to do, and a "Checking" overlay while results load</li>
+          </ul>
+        </div>
+
+        <div class="case-gallery reveal">
+          <figure>
+            <img src="assets/react-hunter-domain.png" alt="Verify domain tab empty state with search bar and illustration" loading="lazy">
+            <figcaption>Verify domain — empty state tells first-time users exactly what to enter</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/react-hunter-checking.png" alt="Checking overlay while a domain search runs" loading="lazy">
+            <figcaption>Checking state — the overlay confirms the search is running</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/react-hunter-domain-results.png" alt="Domain search results showing four companies matching hubtel.com" loading="lazy">
+            <figcaption>Domain results — similar-looking companies side by side, so the real one stands out</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/react-hunter-domain-detail.png" alt="Domain results with company detail panel open" loading="lazy">
+            <figcaption>Company detail — the full profile opens beside the results</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/react-hunter-people-results.png" alt="People search result with profile detail panel" loading="lazy">
+            <figcaption>People verification — name and domain match with education, contact, and skills</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-gallery case-gallery--screens reveal">
+          <figure>
+            <img src="assets/react-hunter-domain-results-mobile.png" alt="Mobile domain results with stacked result card" loading="lazy">
+            <figcaption>Mobile domain results — stacked cards with full-width actions</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/react-hunter-people-mobile.png" alt="Mobile people search empty state" loading="lazy">
+            <figcaption>Mobile people search — two inputs stacked above the Verify button</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Challenges solved</h2>
+          <p>The riskiest moment in verification is picking the wrong match: a search for one company can return several with nearly identical names in different countries. Each result shows website, country, and employee count in the same columns so the real organisation is easy to tell apart, and the detail panel opens beside the list instead of on a new page, so comparing never means losing your place. People search asks for a company domain alongside the name, which narrows results to the one person who matters instead of everyone who shares the name.</p>
+        </div>
+
+        <div class="case-block reveal delay-1">
+          <h2>Design outcomes</h2>
+          <p>A complete Figma file covering research, authentication, domain and people verification, detail panels, empty and loading states, and Favourites, with desktop and mobile layouts. A warm cream background, navy type, and a single orange action colour keep the interface calm and make the next step obvious on every screen.</p>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Skills demonstrated</h2>
+          <ul>
+            <li>Secondary research, problem framing, and persona development</li>
+            <li>Search and results UX for comparing similar records</li>
+            <li>Master–detail layouts for scanning without losing context</li>
+            <li>Empty, loading, and result state design</li>
+            <li>Responsive web and mobile UI</li>
+          </ul>
+        </div>
+
+        <div class="case-actions reveal">
+          <a href="work.html" class="btn btn-secondary">Back to work</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
