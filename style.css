@@ -2603,3 +2603,144 @@ h2 em {
     margin-top: 2rem;
   }
 }
+
+/* ============================================
+   LANDING PAGE INTERACTIONS
+============================================ */
+:root,
+html[data-theme="dark"] {
+  --spot: rgba(91, 155, 255, 0.16);
+  --grid-glow: rgba(91, 155, 255, 0.5);
+}
+
+html[data-theme="light"] {
+  --spot: rgba(29, 95, 209, 0.12);
+  --grid-glow: rgba(29, 95, 209, 0.38);
+}
+
+/* Static grid so the cursor glow lines up with it */
+.hero-bleed .hero-ux-grid {
+  inset: 0;
+  animation: none;
+}
+
+.hero-spotlight,
+.hero-grid-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.hero-spotlight {
+  background: radial-gradient(560px circle at var(--mx, 70%) var(--my, 40%), var(--spot), transparent 65%);
+}
+
+.hero-grid-glow {
+  background-image:
+    linear-gradient(var(--grid-glow) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-glow) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, 70%) var(--my, 40%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(200px circle at var(--mx, 70%) var(--my, 40%), #000 0%, transparent 100%);
+}
+
+.hero-bleed.is-pointer .hero-spotlight,
+.hero-bleed.is-pointer .hero-grid-glow { opacity: 1; }
+
+/* Headline: word-by-word reveal */
+.hero-title.is-split { animation: none; opacity: 1; }
+
+.hero-title .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  filter: blur(6px);
+  animation: wordIn 0.7s var(--ease) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.07s);
+}
+
+@keyframes wordIn {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Screenshot: entrance uses opacity/translate so transform stays free for the tilt */
+.hero-shot {
+  transform:
+    perspective(1100px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease), border-color 0.3s var(--ease), box-shadow 0.35s var(--ease);
+  will-change: transform;
+}
+
+.hero-shot:hover {
+  transform:
+    perspective(1100px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    translateZ(12px);
+  box-shadow: 0 40px 90px var(--card-shadow);
+}
+
+.hero-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 0%), rgba(255, 255, 255, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.hero-bleed.is-pointer .hero-shot::after { opacity: 1; }
+
+.hero-shot-enter {
+  animation: shotIn 1s var(--ease) 0.35s both;
+}
+
+@keyframes shotIn {
+  from { opacity: 0; translate: 0 40px; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* Floating badge */
+.hero-shot-label { animation: badgeFloat 4s ease-in-out 1.4s infinite alternate; }
+
+@keyframes badgeFloat {
+  from { translate: 0 0; }
+  to { translate: 0 -6px; }
+}
+
+/* Project cards: cursor glow */
+.project-card { position: relative; }
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--cx, 50%) var(--cy, 0%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+/* "How I work": active step */
+.focus-item { transition: opacity 0.4s var(--ease); }
+.focus-item .focus-index { transition: color 0.4s var(--ease), transform 0.4s var(--ease); }
+.focus-list:has(.is-active) .focus-item:not(.is-active) { opacity: 0.45; }
+.focus-item.is-active .focus-index { transform: scale(1.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .word,
+  .hero-shot-enter,
+  .hero-shot-label { animation: none !important; opacity: 1; transform: none; filter: none; }
+  .hero-shot { transform: none !important; }
+  .focus-list:has(.is-active) .focus-item:not(.is-active) { opacity: 1; }
+}

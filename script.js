@@ -535,3 +535,106 @@ if (form) {
   });
 }
 
+
+// ============================================
+//  Landing page interactions
+//  Spotlight + grid glow, 3D screenshot tilt,
+//  word-by-word headline, card glow, step highlight.
+//  All off for reduced-motion; pointer effects only
+//  on devices with a mouse or trackpad.
+// ============================================
+(function () {
+  const hero = document.querySelector('.hero-bleed');
+  if (!hero) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Headline: reveal word by word, keeping the <em> styling
+  const title = hero.querySelector('.hero-title');
+  if (title && !reduceMotion) {
+    let i = 0;
+    const wrapWords = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.style.setProperty('--i', i++);
+            span.textContent = part;
+            frag.appendChild(span);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          wrapWords(child);
+        }
+      });
+    };
+    title.setAttribute('aria-label', title.textContent.trim());
+    wrapWords(title);
+    title.querySelectorAll('.word').forEach((w) => w.setAttribute('aria-hidden', 'true'));
+    title.classList.add('is-split');
+  }
+
+  // "How I work" steps light up as they reach the middle of the screen
+  const steps = document.querySelectorAll('.focus-item');
+  if (steps.length && 'IntersectionObserver' in window) {
+    const stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-active', entry.isIntersecting));
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    steps.forEach((s) => stepObserver.observe(s));
+  }
+
+  if (reduceMotion || !finePointer) return;
+
+  // Spotlight and grid glow follow the pointer; the screenshot tilts toward it
+  const shot = hero.querySelector('.hero-shot');
+  let frame = null;
+  let last = null;
+
+  const update = () => {
+    frame = null;
+    if (!last) return;
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (last.x - r.left) + 'px');
+    hero.style.setProperty('--my', (last.y - r.top) + 'px');
+
+    if (shot) {
+      const s = shot.getBoundingClientRect();
+      const dx = (last.x - (s.left + s.width / 2)) / (r.width / 2);
+      const dy = (last.y - (s.top + s.height / 2)) / (r.height / 2);
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+      shot.style.setProperty('--ry', (clamp(dx) * 8).toFixed(2) + 'deg');
+      shot.style.setProperty('--rx', (clamp(-dy) * 6).toFixed(2) + 'deg');
+      shot.style.setProperty('--sx', ((last.x - s.left) / s.width * 100).toFixed(1) + '%');
+      shot.style.setProperty('--sy', ((last.y - s.top) / s.height * 100).toFixed(1) + '%');
+    }
+  };
+
+  hero.addEventListener('pointermove', (e) => {
+    last = { x: e.clientX, y: e.clientY };
+    hero.classList.add('is-pointer');
+    if (!frame) frame = requestAnimationFrame(update);
+  });
+
+  hero.addEventListener('pointerleave', () => {
+    hero.classList.remove('is-pointer');
+    last = null;
+    if (shot) {
+      shot.style.setProperty('--rx', '0deg');
+      shot.style.setProperty('--ry', '0deg');
+    }
+  });
+
+  // Project cards: a soft glow follows the cursor
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
