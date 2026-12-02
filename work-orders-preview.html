@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Orders — AOMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <style>
+    /* ==================================================================
+       AmaliTech Unified Experience Design System.
+       Token values read from the live Storybook build at
+       design-system.amalitech-dev.net (at-design-system.css).
+       ================================================================== */
+    :root {
+      /* primary */
+      --at-color-primary: #08283B;
+      --at-color-primary-50: #E6EAEB;  --at-color-primary-100: #B2BCC2;
+      --at-color-primary-200: #8D9CA5; --at-color-primary-300: #5A6F7C;
+      --at-color-primary-400: #395362; --at-color-primary-600: #072436;
+      --at-color-primary-700: #061C2A; --at-color-primary-800: #041620;
+      --at-color-primary-900: #031119;
+      /* neutral */
+      --at-color-neutral-50: #ECECEB;  --at-color-neutral-100: #C3C3C2;
+      --at-color-neutral-200: #A6A6A4; --at-color-neutral-400: #656461;
+      --at-color-neutral-700: #2C2B29; --at-color-neutral-800: #222220;
+      /* surface */
+      --at-color-surface-50: #FDFDFD;  --at-color-surface-100: #FBFBFB;
+      --at-color-surface-200: #F7F7F7; --at-color-surface-300: #E6E6E6;
+      /* status */
+      --at-color-error: #F05252;   --at-color-error-50: #FDF2F2;
+      --at-color-error-100: #FDE8E8; --at-color-error-200: #FBD5D5;
+      --at-color-error-700: #C81E1E; --at-color-error-800: #9B1C1C;
+      --at-color-success-100: #DEF7EC; --at-color-success-700: #046C4E;
+      --at-color-warning-100: #FFEBB0; --at-color-warning-700: #B48700;
+      --at-color-warning-900: #6B5000;
+      --at-color-info-50: #EFF7FE;  --at-color-info-100: #CDE6FC;
+      --at-color-info-200: #B4DAFB; --at-color-info-700: #427CAF;
+      --at-color-info-800: #336087;
+      --at-color-status-success-bg: #DEF7EC; --at-color-status-success-text: #046C4E;
+      --at-color-status-warning-bg: #FFEBB0; --at-color-status-warning-text: #6B5000;
+      --at-color-status-warning-stroke: #B48700;
+      /* text */
+      --at-color-heading-primary: #041620;   --at-color-heading-secondary: #395362;
+      --at-color-body-primary: #08283B;      --at-color-body-secondary: #395362;
+      --at-color-body-tertiary: #5A6F7C;     --at-color-body-white: #FDFDFD;
+      /* inputs */
+      --at-color-input-bg: #ECECEB;          --at-color-input-bg-readonly: #C3C3C2;
+      --at-color-input-border: #B2BCC2;      --at-color-input-border-focus: #041620;
+      --at-color-input-border-error: #C81E1E;--at-color-input-border-disabled: #B8B8B8;
+      --at-color-input-placeholder: #5A6F7C; --at-color-input-text-error: #C81E1E;
+      /* panels */
+      --at-color-panel-bg: #FDFDFD;          --at-color-panel-border: #E6EAEB;
+      --at-color-panel-item-hover: #E6EAEB;  --at-color-panel-item-active: #B2BCC2;
+      --at-color-panel-nav-item-active: #CDE6FC;
+      --at-color-panel-text: #08283B;        --at-color-panel-text-muted: #656461;
+      /* table */
+      --at-color-table-head-bg: #F7F7F7;     --at-color-table-cell-text: #395362;
+      --at-color-table-row-border: #E6EAEB;  --at-color-table-row-selected-bg: #ECECEB;
+      --at-color-tab-border: #E6EAEB;
+      /* controls */
+      --at-color-ctrl-action-bg: #08283B;    --at-color-ctrl-action-bg-hover: #041620;
+      --at-color-ctrl-action-bg-active: #072436;
+      --at-color-ctrl-action-text: #FDFDFD;  --at-color-ctrl-label: #08283B;
+      --at-color-ctrl-muted-text: #395362;   --at-color-ctrl-outline-border: #061C2A;
+      --at-color-ctrl-outline-hover: #E6EAEB;
+      --at-color-btn-outline-danger-fg: #C81E1E;
+      --at-color-btn-outline-dark-blue-hover: #08283B;
+      --at-color-btn-outline-dark-blue-hover-text: #FDFDFD;
+      --at-color-btn-disabled-bg: #E6E6E6;   --at-color-btn-disabled-text: #B8B8B8;
+      --at-color-focus-ring: #B4DAFB;
+      --at-color-icon-bg: #E6EAEB;           --at-color-icon-muted: #5A6F7C;
+
+      /* spacing */
+      --at-space-px: 1px;  --at-space-0_5: .125rem; --at-space-1: .25rem;
+      --at-space-1_5: .375rem; --at-space-2: .5rem; --at-space-2_5: .625rem;
+      --at-space-3: .75rem; --at-space-3_5: .875rem; --at-space-4: 1rem;
+      --at-space-5: 1.25rem; --at-space-6: 1.5rem; --at-space-7: 1.75rem;
+      --at-space-8: 2rem;  --at-space-10: 2.5rem; --at-space-12: 3rem; --at-space-16: 4rem;
+      /* type */
+      --at-font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --at-font-family-display: "Poppins", "Inter", sans-serif;
+      --at-font-size-xs: .75rem;    --at-font-size-xs-line-height: 1rem;
+      --at-font-size-sm: .875rem;   --at-font-size-sm-line-height: 1.25rem;
+      --at-font-size-base: 1rem;    --at-font-size-base-line-height: 1.5rem;
+      --at-font-size-lg: 1.125rem;  --at-font-size-lg-line-height: 1.75rem;
+      --at-font-size-xl: 1.25rem;   --at-font-size-xl-line-height: 1.75rem;
+      --at-font-size-2xl: 1.5rem;   --at-font-size-2xl-line-height: 2rem;
+      --at-font-size-3xl: 1.875rem; --at-font-size-3xl-line-height: 2.25rem;
+      --at-font-weight-normal: 400; --at-font-weight-medium: 500;
+      --at-font-weight-semibold: 600; --at-font-weight-bold: 700;
+      /* radius */
+      --at-radius-none: 0px; --at-radius-sm: .125rem; --at-radius: .25rem;
+      --at-radius-md: .375rem; --at-radius-lg: .5rem; --at-radius-xl: .75rem;
+      --at-radius-2xl: 1rem;  --at-radius-full: 9999px;
+      /* AOMS shell */
+      --sidebar-width: 300px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--at-font-family);
+      font-size: var(--at-font-size-sm);
+      line-height: var(--at-font-size-sm-line-height);
+      color: var(--at-color-body-secondary);
+      background: var(--at-color-surface-200);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4 { font-family: var(--at-font-family-display); margin: 0; }
+    :focus-visible { outline: 2px solid var(--at-color-focus-ring); outline-offset: 2px; }
+    .is-hidden { display: none !important; }
+    .at-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------------- at-button ---------------- */
+    .at-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--at-space-2);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      font-weight: var(--at-font-weight-medium);
+      padding: var(--at-space-2_5) var(--at-space-5);
+      border-radius: var(--at-radius-lg);
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+    .at-button[data-size="sm"] { padding: var(--at-space-2) var(--at-space-3); }
+    .at-button[data-variant="solid"] {
+      background: var(--at-color-ctrl-action-bg); color: var(--at-color-ctrl-action-text);
+    }
+    .at-button[data-variant="solid"]:hover { background: var(--at-color-ctrl-action-bg-hover); }
+    .at-button[data-variant="solid"]:active { background: var(--at-color-ctrl-action-bg-active); }
+    .at-button[data-variant="outline"] {
+      background: transparent; color: var(--at-color-ctrl-label);
+      border-color: var(--at-color-ctrl-outline-border);
+    }
+    .at-button[data-variant="outline"]:hover {
+      background: var(--at-color-btn-outline-dark-blue-hover);
+      color: var(--at-color-btn-outline-dark-blue-hover-text);
+    }
+    .at-button[data-variant="outline"][data-color="danger"] {
+      color: var(--at-color-btn-outline-danger-fg); border-color: var(--at-color-btn-outline-danger-fg);
+    }
+    .at-button[data-variant="outline"][data-color="danger"]:hover {
+      background: var(--at-color-error-800); color: var(--at-color-body-white);
+      border-color: var(--at-color-error-800);
+    }
+    .at-button[data-variant="ghost"] { background: transparent; color: var(--at-color-ctrl-label); }
+    .at-button[data-variant="ghost"]:hover { background: var(--at-color-ctrl-outline-hover); }
+    .at-button[data-variant="text"] {
+      background: transparent; border: 0; padding: 0;
+      color: var(--at-color-ctrl-label); font-weight: var(--at-font-weight-medium);
+    }
+    .at-button[data-variant="text"]:hover { color: var(--at-color-primary-300); }
+    .at-button[data-variant="icon"] {
+      padding: var(--at-space-2_5); border-radius: var(--at-radius-full);
+      background: transparent; color: var(--at-color-icon-muted);
+    }
+    .at-button[data-variant="icon"]:hover {
+      background: var(--at-color-icon-bg); color: var(--at-color-ctrl-label);
+    }
+    .at-button:disabled {
+      background: var(--at-color-btn-disabled-bg); color: var(--at-color-btn-disabled-text);
+      border-color: var(--at-color-input-border-disabled); cursor: not-allowed;
+    }
+    .at-button .lucide { width: 20px; height: 20px; }
+    .at-button[data-size="sm"] .lucide, .at-button[data-variant="icon"] .lucide { width: 16px; height: 16px; }
+
+    /* ---------------- at-badge ---------------- */
+    .at-badge {
+      display: inline-flex; align-items: center; gap: var(--at-space-1);
+      font-size: var(--at-font-size-xs); line-height: var(--at-font-size-xs-line-height);
+      font-weight: var(--at-font-weight-medium);
+      padding: var(--at-space-1) var(--at-space-2_5);
+      border-radius: var(--at-radius-md); border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .at-badge[data-pill="true"] { border-radius: var(--at-radius-full); padding-inline: var(--at-space-3); }
+    .at-badge[data-color="gray"]   { background: var(--at-color-primary-50);   color: var(--at-color-body-secondary);           border-color: var(--at-color-primary-100); }
+    .at-badge[data-color="info"]   { background: var(--at-color-info-100);     color: var(--at-color-info-800);                 border-color: var(--at-color-info-200); }
+    .at-badge[data-color="success"]{ background: var(--at-color-status-success-bg); color: var(--at-color-status-success-text); border-color: var(--at-color-status-success-text); }
+    .at-badge[data-color="warning"]{ background: var(--at-color-status-warning-bg); color: var(--at-color-status-warning-text); border-color: var(--at-color-status-warning-stroke); }
+    .at-badge[data-color="danger"] { background: var(--at-color-error-100);    color: var(--at-color-error-700);                border-color: var(--at-color-error-200); }
+    button.at-badge { cursor: pointer; }
+    button.at-badge:hover { filter: brightness(0.96); }
+
+    /* ---------------- at-text-input / at-select ---------------- */
+    .at-field { display: block; margin-bottom: var(--at-space-5); }
+    .at-field > label {
+      display: block; margin-bottom: var(--at-space-2);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      font-weight: var(--at-font-weight-medium); color: var(--at-color-ctrl-label);
+    }
+    .at-field .req { color: var(--at-color-error-700); }
+    .at-control {
+      display: block; width: 100%;
+      padding: var(--at-space-3) var(--at-space-4);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      background: var(--at-color-input-bg);
+      border: 1px solid var(--at-color-input-border);
+      border-radius: var(--at-radius-lg);
+      color: var(--at-color-ctrl-label);
+      outline: none;
+    }
+    .at-control::placeholder { color: var(--at-color-input-placeholder); }
+    .at-control:focus { border-color: var(--at-color-input-border-focus); }
+    .at-control[readonly] { background: var(--at-color-input-bg-readonly); cursor: not-allowed; }
+    .at-control:disabled {
+      background: var(--at-color-input-bg-readonly);
+      border-color: var(--at-color-input-border-disabled); cursor: not-allowed;
+    }
+    .at-control[data-invalid="true"] { border-color: var(--at-color-input-border-error); }
+    textarea.at-control { min-height: 110px; resize: vertical; }
+    select.at-control {
+      appearance: none; cursor: pointer; text-align: left;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235A6F7C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m4 6 4 4 4-4'/></svg>");
+      background-repeat: no-repeat; background-position: right var(--at-space-4) center;
+      padding-right: var(--at-space-10);
+    }
+    .at-helpertext {
+      display: block; margin-top: var(--at-space-2);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      color: var(--at-color-ctrl-muted-text);
+    }
+    .at-helpertext[data-color="danger"] { color: var(--at-color-input-text-error); }
+    .at-input-icon { position: relative; }
+    .at-input-icon > .lucide {
+      position: absolute; left: var(--at-space-3_5); top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--at-color-input-placeholder); pointer-events: none;
+    }
+    .at-input-icon .at-control { padding-left: var(--at-space-10); }
+
+    /* ---------------- AOMS shell ---------------- */
+    .shell { display: flex; min-height: 100vh; }
+    .at-sidebar {
+      width: var(--sidebar-width); flex: 0 0 var(--sidebar-width);
+      background: var(--at-color-panel-bg);
+      border-right: 1px solid var(--at-color-panel-border);
+      position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column; padding: 0 var(--at-space-3);
+    }
+    .at-sidebar-logo {
+      height: 80px; display: flex; align-items: center; padding-inline: var(--at-space-2);
+      font-family: var(--at-font-family-display);
+      font-weight: var(--at-font-weight-bold); letter-spacing: .18em;
+      font-size: var(--at-font-size-sm); color: var(--at-color-primary);
+    }
+    .at-sidebar-logo span { color: #B54000; }
+    .at-sidebar nav { display: flex; flex-direction: column; }
+    .at-nav-item {
+      display: flex; align-items: center; gap: var(--at-space-2_5);
+      height: 56px; padding: var(--at-space-2) var(--at-space-3);
+      border: 0; background: transparent; border-radius: var(--at-radius-lg);
+      color: var(--at-color-panel-text); font-size: var(--at-font-size-sm);
+      font-weight: var(--at-font-weight-medium); text-align: left; width: 100%;
+    }
+    .at-nav-item .lucide { width: 24px; height: 24px; flex: 0 0 24px; color: var(--at-color-icon-muted); }
+    .at-nav-item:hover { background: var(--at-color-panel-item-hover); }
+    .at-nav-item[aria-current="page"] {
+      background: var(--at-color-panel-nav-item-active);
+      color: var(--at-color-primary); font-weight: var(--at-font-weight-semibold);
+    }
+    .at-nav-item[aria-current="page"] .lucide { color: var(--at-color-primary); }
+    .at-nav-spacer { flex: 1; }
+
+    .at-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .at-navbar {
+      height: 80px; background: var(--at-color-panel-bg);
+      border-bottom: 1px solid var(--at-color-panel-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-inline: var(--at-space-6);
+    }
+    .at-office { display: inline-flex; align-items: center; gap: var(--at-space-3); border: 0; background: transparent; padding: 0; }
+    .at-office .chev {
+      width: 28px; height: 28px; border-radius: var(--at-radius-lg);
+      border: 1px solid var(--at-color-panel-border); display: grid; place-items: center;
+      color: var(--at-color-icon-muted);
+    }
+    .at-office .chev .lucide { width: 16px; height: 16px; }
+    .at-office-name {
+      font-family: var(--at-font-family-display);
+      font-size: var(--at-font-size-lg); font-weight: var(--at-font-weight-semibold);
+      color: var(--at-color-heading-primary);
+    }
+    .at-navbar-actions { display: flex; align-items: center; gap: var(--at-space-5); }
+    .at-avatar {
+      width: 36px; height: 36px; border-radius: var(--at-radius-full);
+      background: var(--at-color-icon-bg); color: var(--at-color-primary);
+      display: grid; place-items: center; font-weight: var(--at-font-weight-semibold);
+    }
+    .at-user { display: flex; align-items: center; gap: var(--at-space-2); font-weight: var(--at-font-weight-medium); color: var(--at-color-body-primary); }
+    .at-content { padding: var(--at-space-6) var(--at-space-10) var(--at-space-12); }
+
+    .at-page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--at-space-6); }
+    .at-page-head h1 {
+      font-size: var(--at-font-size-3xl); line-height: var(--at-font-size-3xl-line-height);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+    }
+    .at-page-head p { margin: var(--at-space-2) 0 0; color: var(--at-color-body-tertiary); max-width: 680px; }
+
+    .at-breadcrumb {
+      display: flex; align-items: center; gap: var(--at-space-2);
+      font-size: var(--at-font-size-sm); margin-bottom: var(--at-space-4);
+      color: var(--at-color-body-tertiary);
+    }
+    .at-breadcrumb button { border: 0; background: transparent; padding: 0; color: var(--at-color-body-primary); }
+    .at-breadcrumb button:hover { color: var(--at-color-primary-300); }
+    .at-breadcrumb .lucide { width: 14px; height: 14px; }
+    .at-breadcrumb [aria-current] { color: var(--at-color-body-tertiary); }
+
+    /* ---------------- tabs ---------------- */
+    .at-tabs { display: flex; gap: var(--at-space-2); margin-top: var(--at-space-6); border-bottom: 1px solid var(--at-color-tab-border); }
+    .at-tab {
+      position: relative; border: 0; background: transparent; height: 45px;
+      padding-inline: var(--at-space-4); color: var(--at-color-body-tertiary);
+      font-weight: var(--at-font-weight-medium);
+    }
+    .at-tab:hover { color: var(--at-color-body-primary); }
+    .at-tab[aria-selected="true"] { color: var(--at-color-primary); font-weight: var(--at-font-weight-semibold); }
+    .at-tab[aria-selected="true"]::after {
+      content: ""; position: absolute; inset-inline: var(--at-space-3); bottom: -1px;
+      height: 2px; background: var(--at-color-primary);
+    }
+    .at-filters { display: flex; gap: var(--at-space-4); margin: var(--at-space-5) 0; flex-wrap: wrap; }
+    .at-filters .search-wrap { width: 364px; }
+    .at-filters select.at-control { width: 174px; }
+
+    /* ---------------- at-advanced-table ---------------- */
+    .at-card {
+      background: var(--at-color-panel-bg);
+      border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-xl); overflow: hidden;
+    }
+    .at-table-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--at-space-4);
+      padding: var(--at-space-4) var(--at-space-6);
+      border-bottom: 1px solid var(--at-color-panel-border);
+    }
+    .at-table-toolbar h2 {
+      font-size: var(--at-font-size-lg); line-height: var(--at-font-size-lg-line-height);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+    }
+    .at-table-actions { display: flex; gap: var(--at-space-3); }
+    .at-table-scroll { overflow-x: auto; }
+    table.at-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 1012px; }
+    .at-table th {
+      background: var(--at-color-table-head-bg); color: var(--at-color-primary);
+      font-size: var(--at-font-size-xs); line-height: var(--at-font-size-xs-line-height);
+      font-weight: var(--at-font-weight-semibold);
+      text-transform: uppercase; letter-spacing: .04em;
+      text-align: left; padding: var(--at-space-4);
+    }
+    .at-table td {
+      padding: var(--at-space-4); vertical-align: middle;
+      border-top: 1px solid var(--at-color-table-row-border);
+      color: var(--at-color-table-cell-text);
+    }
+    .at-table tbody tr { cursor: pointer; }
+    .at-table tbody tr:hover td { background: var(--at-color-panel-item-hover); }
+    .at-table td:first-child { font-weight: var(--at-font-weight-medium); color: var(--at-color-body-primary); }
+    .at-table .cell-sub {
+      display: block; color: var(--at-color-panel-text-muted); font-size: var(--at-font-size-xs);
+      font-weight: var(--at-font-weight-normal);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .at-table .truncate { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .at-table th:nth-child(2), .at-table td:nth-child(2) { width: 84px; }
+    .at-table th:nth-child(3), .at-table td:nth-child(3) { width: 92px; }
+    .at-table th:nth-child(4), .at-table td:nth-child(4) { width: 96px; }
+    .at-table th:nth-child(5), .at-table td:nth-child(5) { width: 116px; white-space: nowrap; }
+    .at-table th:nth-child(6), .at-table td:nth-child(6) { width: 92px; white-space: nowrap; }
+    .at-table th:nth-child(7), .at-table td:nth-child(7) { width: 140px; }
+    .at-table th:nth-child(8), .at-table td:nth-child(8) { width: 152px; }
+    .at-table th:last-child, .at-table td:last-child {
+      width: 48px; padding-left: var(--at-space-1); padding-right: var(--at-space-2); text-align: right;
+    }
+    .at-table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--at-space-4) var(--at-space-6);
+      color: var(--at-color-body-tertiary); font-size: var(--at-font-size-sm);
+    }
+    .at-pagination { display: flex; align-items: center; gap: var(--at-space-2); }
+    .at-pagination button, .at-pagination span {
+      min-width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid var(--at-color-input-border); border-radius: var(--at-radius-lg);
+      background: var(--at-color-panel-bg); font-size: var(--at-font-size-sm);
+      color: var(--at-color-body-secondary);
+    }
+    .at-pagination .is-current {
+      background: var(--at-color-ctrl-action-bg); color: var(--at-color-ctrl-action-text);
+      border-color: var(--at-color-ctrl-action-bg); font-weight: var(--at-font-weight-semibold);
+    }
+    .at-pagination .lucide { width: 16px; height: 16px; }
+    .at-state-handler { padding: var(--at-space-12) var(--at-space-6); text-align: center; color: var(--at-color-body-tertiary); }
+    .at-state-handler strong { display: block; color: var(--at-color-heading-primary); margin-bottom: var(--at-space-1); }
+
+    /* ---------------- at-alert ---------------- */
+    .at-alert {
+      display: flex; align-items: flex-start; gap: var(--at-space-3);
+      padding: var(--at-space-4); border-radius: var(--at-radius-lg);
+      background: var(--at-color-status-success-bg);
+      border: 1px solid var(--at-color-status-success-text);
+      color: var(--at-color-status-success-text); margin-bottom: var(--at-space-5);
+    }
+    .at-alert .lucide { width: 20px; height: 20px; flex: 0 0 20px; margin-top: 1px; }
+
+    /* ---------------- at-dropdown ---------------- */
+    .at-menu {
+      position: fixed; min-width: 196px; z-index: 100;
+      background: var(--at-color-panel-bg); border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-lg); padding: var(--at-space-1);
+      box-shadow: 0 12px 32px rgb(8 40 59 / .14);
+    }
+    .at-menu button {
+      display: flex; align-items: center; gap: var(--at-space-2);
+      width: 100%; text-align: left; border: 0; background: transparent;
+      padding: var(--at-space-2) var(--at-space-3); border-radius: var(--at-radius-md);
+      font-size: var(--at-font-size-sm); color: var(--at-color-body-secondary);
+    }
+    .at-menu button:hover { background: var(--at-color-panel-item-hover); }
+    .at-menu button[data-danger] { color: var(--at-color-error-700); }
+    .at-menu .lucide { width: 16px; height: 16px; }
+
+    /* ---------------- at-modal / at-drawer ---------------- */
+    .at-overlay {
+      position: fixed; inset: 0; background: rgb(4 22 32 / .5); z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: var(--at-space-6);
+    }
+    .at-overlay[data-placement="end"] { justify-content: flex-end; padding: 0; }
+    .at-modal {
+      background: var(--at-color-panel-bg); border-radius: var(--at-radius-xl);
+      width: 100%; max-width: 560px; max-height: calc(100vh - 3rem);
+      display: flex; flex-direction: column; box-shadow: 0 24px 48px rgb(4 22 32 / .2);
+    }
+    .at-drawer {
+      background: var(--at-color-panel-bg); width: 100%; max-width: 560px; height: 100%;
+      display: flex; flex-direction: column; box-shadow: -12px 0 32px rgb(4 22 32 / .16);
+    }
+    .at-modal-header, .at-drawer-header {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--at-space-4);
+      padding: var(--at-space-5) var(--at-space-6);
+      border-bottom: 1px solid var(--at-color-panel-border);
+    }
+    .at-modal-header h3, .at-drawer-header h3 {
+      font-size: var(--at-font-size-lg); line-height: var(--at-font-size-lg-line-height);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+    }
+    .at-modal-body, .at-drawer-items { padding: var(--at-space-6); overflow-y: auto; flex: 1; }
+    .at-modal-footer, .at-drawer-footer {
+      display: flex; justify-content: flex-end; gap: var(--at-space-3);
+      padding: var(--at-space-4) var(--at-space-6);
+      border-top: 1px solid var(--at-color-panel-border);
+    }
+
+    /* ---------------- create page ---------------- */
+    .at-form-body { padding: var(--at-space-6); }
+    .at-form-actions {
+      display: flex; justify-content: flex-end; gap: var(--at-space-3);
+      padding: var(--at-space-4) var(--at-space-6);
+      border-top: 1px solid var(--at-color-panel-border);
+      background: var(--at-color-surface-100);
+    }
+    .at-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--at-space-4); }
+    .at-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 var(--at-space-4); }
+    .at-create-page .at-page-head { margin-bottom: var(--at-space-4); }
+    .at-create-page .at-field { margin-bottom: var(--at-space-4); }
+    .at-create-page textarea.at-control { min-height: 72px; }
+
+    /* ---------------- composed ---------------- */
+    .at-segment { display: flex; border: 1px solid var(--at-color-input-border); border-radius: var(--at-radius-lg); overflow: hidden; }
+    .at-segment button {
+      flex: 1; height: 46px; border: 0; background: var(--at-color-input-bg);
+      font-size: var(--at-font-size-sm); font-weight: var(--at-font-weight-medium);
+      color: var(--at-color-body-secondary);
+    }
+    .at-segment button + button { border-left: 1px solid var(--at-color-input-border); }
+    .at-segment button:hover { background: var(--at-color-panel-item-hover); }
+    .at-segment button[aria-pressed="true"] {
+      background: var(--at-color-panel-nav-item-active); color: var(--at-color-primary);
+      font-weight: var(--at-font-weight-semibold);
+    }
+    .at-listbox {
+      border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-lg);
+      overflow: hidden; margin-top: var(--at-space-2); background: var(--at-color-panel-bg);
+    }
+    .at-listbox button {
+      display: block; width: 100%; text-align: left; border: 0; background: transparent;
+      padding: var(--at-space-3) var(--at-space-4);
+      border-bottom: 1px solid var(--at-color-panel-border);
+    }
+    .at-listbox button:last-child { border-bottom: 0; }
+    .at-listbox button:hover { background: var(--at-color-panel-item-hover); }
+    .at-listbox button[aria-selected="true"] { background: var(--at-color-panel-nav-item-active); }
+    .at-listbox strong { display: block; color: var(--at-color-body-primary); font-weight: var(--at-font-weight-medium); }
+    .at-listbox small { color: var(--at-color-body-tertiary); }
+    .at-panel {
+      background: var(--at-color-surface-200); border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-lg); padding: var(--at-space-4); margin-bottom: var(--at-space-5);
+    }
+    .at-panel strong { color: var(--at-color-body-primary); }
+    .at-section-title {
+      font-family: var(--at-font-family-display); font-size: var(--at-font-size-sm);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+      margin: var(--at-space-6) 0 var(--at-space-3);
+    }
+    .at-meta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--at-space-4) var(--at-space-6); }
+    .at-meta dt { color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-bottom: var(--at-space-1); }
+    .at-meta dd { margin: 0; font-weight: var(--at-font-weight-medium); color: var(--at-color-body-primary); }
+    .at-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--at-space-4); }
+    .at-timeline li { padding-left: var(--at-space-4); border-left: 2px solid var(--at-color-panel-border); }
+    .at-timeline time { display: block; color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-top: var(--at-space-1); }
+    .at-counter { text-align: right; color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-top: var(--at-space-1); }
+
+    @media (max-width: 1024px) { .at-sidebar { display: none; } }
+    @media (max-width: 768px) {
+      .at-content { padding: var(--at-space-4); }
+      .at-grid-2, .at-grid-3, .at-meta { grid-template-columns: 1fr; }
+      .at-page-head { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="at-sidebar">
+      <div class="at-sidebar-logo">AMAL<span>I</span>TECH</div>
+      <nav aria-label="Main menu">
+        <button class="at-nav-item" type="button"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="at-nav-item" type="button"><i data-lucide="calendar-check"></i>Attendance</button>
+        <button class="at-nav-item" type="button"><i data-lucide="armchair"></i>Seating</button>
+        <button class="at-nav-item" type="button"><i data-lucide="file-text"></i>Request</button>
+        <button class="at-nav-item" type="button"><i data-lucide="users"></i>Visitors</button>
+        <button class="at-nav-item" type="button" aria-current="page"><i data-lucide="package"></i>Assets and Supplies</button>
+        <button class="at-nav-item" type="button"><i data-lucide="calendar-days"></i>Events</button>
+        <button class="at-nav-item" type="button"><i data-lucide="triangle-alert"></i>Incidents</button>
+        <div class="at-nav-spacer"></div>
+        <button class="at-nav-item" type="button"><i data-lucide="bell"></i>Notifications</button>
+        <button class="at-nav-item" type="button"><i data-lucide="settings"></i>Settings</button>
+        <button class="at-nav-item" type="button"><i data-lucide="circle-help"></i>Help &amp; Support</button>
+      </nav>
+    </aside>
+
+    <main class="at-main">
+      <header class="at-navbar">
+        <button class="at-office" type="button">
+          <span class="chev"><i data-lucide="chevron-left"></i></span>
+          <span class="at-office-name">Takoradi Office</span>
+        </button>
+        <div class="at-navbar-actions">
+          <button class="at-button" data-variant="icon" type="button" aria-label="Switch theme"><i data-lucide="moon"></i></button>
+          <span class="at-user"><span class="at-avatar">H</span>Huda <i data-lucide="chevron-down" style="width:16px;height:16px"></i></span>
+        </div>
+      </header>
+
+      <div class="at-content">
+        <div id="alert" class="at-alert is-hidden" role="status">
+          <i data-lucide="circle-check"></i><span id="alert-text"></span>
+        </div>
+
+        <!-- ============ LIST VIEW ============ -->
+        <section id="view-list">
+          <div class="at-page-head">
+            <div>
+              <h1>Work Orders</h1>
+              <p>Raise a formal job for this office, then give it one owner — an internal technician or an approved vendor from the registry.</p>
+            </div>
+            <button class="at-button" data-variant="solid" id="go-create" type="button">
+              <i data-lucide="plus"></i>Create Work Order
+            </button>
+          </div>
+
+          <div class="at-tabs" role="tablist">
+            <button class="at-tab" role="tab" aria-selected="false" type="button">Assets &amp; Supplies</button>
+            <button class="at-tab" role="tab" aria-selected="false" type="button">Vendors</button>
+            <button class="at-tab" role="tab" aria-selected="true" type="button">Work Orders</button>
+          </div>
+
+          <div class="at-filters">
+            <div class="search-wrap at-input-icon">
+              <i data-lucide="search"></i>
+              <input class="at-control" id="q" type="search" placeholder="Search reference, title or zone" aria-label="Search work orders">
+            </div>
+            <select class="at-control" id="f-type" aria-label="Filter by type"><option value="">All types</option></select>
+            <select class="at-control" id="f-priority" aria-label="Filter by priority"><option value="">All priorities</option></select>
+            <select class="at-control" id="f-status" aria-label="Filter by status">
+              <option value="">All statuses</option><option>Open</option><option>Assigned</option>
+            </select>
+          </div>
+
+          <div class="at-card">
+            <div class="at-table-toolbar">
+              <h2>Work Order Queue</h2>
+              <div class="at-table-actions">
+                <button class="at-button" data-variant="outline" data-size="sm" type="button"><i data-lucide="download"></i>Export</button>
+                <button class="at-button" data-variant="outline" data-size="sm" type="button"><i data-lucide="columns-3"></i>Manage Columns</button>
+              </div>
+            </div>
+            <div class="at-table-scroll">
+              <table class="at-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Work Order</th><th scope="col">Type</th><th scope="col">Priority</th>
+                    <th scope="col">Status</th><th scope="col">Location</th><th scope="col">Due</th>
+                    <th scope="col">Assignee</th><th scope="col">Linked</th>
+                    <th scope="col"><span class="at-sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <div class="at-state-handler is-hidden" id="empty">
+              <strong>No work orders found</strong>No work orders match these filters.
+            </div>
+            <div class="at-table-footer">
+              <span id="row-range"></span>
+              <div class="at-pagination">
+                <button type="button" aria-label="Previous page"><i data-lucide="chevron-left"></i></button>
+                <span class="is-current">1</span>
+                <button type="button" aria-label="Next page"><i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CREATE PAGE (WRK-001) ============ -->
+        <section id="view-create" class="at-create-page is-hidden">
+          <nav class="at-breadcrumb" aria-label="Breadcrumb">
+            <button type="button" data-goto="list">Assets and Supplies</button>
+            <i data-lucide="chevron-right"></i>
+            <button type="button" data-goto="list">Work Orders</button>
+            <i data-lucide="chevron-right"></i>
+            <span aria-current="page">Create Work Order</span>
+          </nav>
+
+          <div class="at-page-head">
+            <div>
+              <h1>Create Work Order</h1>
+              <p>Raised for Takoradi Office in Open status. A reference is assigned when you save.</p>
+            </div>
+            <button class="at-button" data-variant="ghost" type="button" data-goto="list">
+              <i data-lucide="arrow-left"></i>Back to Work Orders
+            </button>
+          </div>
+
+          <form id="create-form" novalidate>
+            <div class="at-card">
+              <div class="at-form-body">
+                <div class="at-field">
+                  <label id="link-label">Link to an existing record</label>
+                  <div class="at-segment" id="link-kind" role="group" aria-labelledby="link-label">
+                    <button type="button" aria-pressed="true" data-kind="none">None</button>
+                    <button type="button" aria-pressed="false" data-kind="incident">Incident</button>
+                    <button type="button" aria-pressed="false" data-kind="maintenance">Maintenance task</button>
+                  </div>
+                  <span class="at-helpertext">Optional. Linking an incident copies its description and location, and does not change the incident's status.</span>
+                  <div id="link-search" class="is-hidden" style="margin-top:var(--at-space-3)">
+                    <div class="at-input-icon">
+                      <i data-lucide="search"></i>
+                      <input class="at-control" id="link-q" type="search" autocomplete="off" placeholder="Search by reference">
+                    </div>
+                    <div class="at-listbox is-hidden" id="link-results" role="listbox"></div>
+                  </div>
+                  <div class="at-panel is-hidden" id="prefill-note" style="margin-top:var(--at-space-3);margin-bottom:0"></div>
+                </div>
+
+                <div class="at-field">
+                  <label for="title">Title <span class="req">*</span></label>
+                  <input class="at-control" id="title" maxlength="150" placeholder="E.g. Replace ceiling light in meeting room 1B">
+                  <div class="at-counter"><span id="title-count">0</span>/150</div>
+                  <span class="at-helpertext is-hidden" data-color="danger" data-err="title"></span>
+                </div>
+
+                <div class="at-field">
+                  <label for="description">Description <span class="req">*</span></label>
+                  <textarea class="at-control" id="description" placeholder="Detailed scope of work"></textarea>
+                  <span class="at-helpertext is-hidden" data-color="danger" data-err="description"></span>
+                </div>
+
+                <div class="at-grid-3">
+                  <div class="at-field">
+                    <label for="type">Type <span class="req">*</span></label>
+                    <select class="at-control" id="type"><option value="">Select type</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="type"></span>
+                  </div>
+                  <div class="at-field">
+                    <label for="priority">Priority <span class="req">*</span></label>
+                    <select class="at-control" id="priority"><option value="">Select priority</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="priority"></span>
+                  </div>
+                  <div class="at-field">
+                    <label for="due">Estimated completion date <span class="req">*</span></label>
+                    <input class="at-control" id="due" type="date">
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="due"></span>
+                  </div>
+                </div>
+
+                <div class="at-grid-3">
+                  <div class="at-field" style="margin-bottom:0">
+                    <label for="office">Office</label>
+                    <input class="at-control" id="office" value="Takoradi Office" readonly>
+                  </div>
+                  <div class="at-field" style="margin-bottom:0">
+                    <label for="floor">Floor <span class="req">*</span></label>
+                    <select class="at-control" id="floor"><option value="">Select floor</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="floor"></span>
+                  </div>
+                  <div class="at-field" style="margin-bottom:0">
+                    <label for="zone">Zone <span class="req">*</span></label>
+                    <select class="at-control" id="zone"><option value="">Select zone</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="zone"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="at-form-actions">
+                <button class="at-button" data-variant="outline" type="button" data-goto="list">Cancel</button>
+                <button class="at-button" data-variant="solid" type="submit">Create Work Order</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- at-drawer: detail + assignment (WRK-002) -->
+  <div class="at-overlay is-hidden" data-placement="end" id="drawer-overlay">
+    <aside class="at-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="at-drawer-header">
+        <h3 id="drawer-title"></h3>
+        <button class="at-button" data-variant="icon" type="button" data-close="drawer-overlay" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="at-drawer-items" id="drawer-body"></div>
+      <div class="at-drawer-footer" id="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <script>
+    const TODAY = "2026-10-06";
+    const ACTOR = "Huda";
+    const TYPES = ["Repair", "Installation", "Inspection", "Cleaning", "Other"];
+    const PRIORITIES = ["Low", "Medium", "High", "Critical"];
+    const FLOORS = ["Ground Floor", "1st Floor", "2nd Floor", "3rd Floor"];
+    const ZONES = ["Zone A", "Zone B", "Zone C", "Reception", "Meeting rooms"];
+    const PRIORITY_COLOR = { Low: "gray", Medium: "info", High: "warning", Critical: "danger" };
+    const STATUS_COLOR = { Open: "info", Assigned: "success" };
+
+    const incidents = [
+      { id: "INC-20261002-0142", title: "Ceiling light out in meeting room 1B", status: "Open", floor: "2nd Floor", zone: "Zone B",
+        description: "Replace the failed ceiling light in meeting room 1B. The window side of the room is dark and cannot be used for client meetings." },
+      { id: "INC-20260918-0088", title: "HVAC blowing warm air", status: "Assigned", floor: "1st Floor", zone: "Zone A",
+        description: "The open-office HVAC unit is blowing warm air. Inspect and restore cooling before the afternoon shift." }
+    ];
+    const tasks = [
+      { id: "MNT-1042", title: "Quarterly HVAC filter inspection" },
+      { id: "MNT-1108", title: "Weekly floor cleaning — reception" }
+    ];
+    const people = [
+      { name: "Ama Serwaa", email: "ama.serwaa@amalitech.com" },
+      { name: "Kofi Mensah", email: "kofi.mensah@amalitech.com" },
+      { name: "Abena Boateng", email: "abena.boateng@amalitech.com" }
+    ];
+    const vendors = [
+      { company: "GreenClean Facilities", contact: "Efua Danso", email: "efua@greenclean.com", category: "Cleaning" },
+      { company: "CoolAir Systems", contact: "Kojo Owusu", email: "kojo@coolair.com", category: "HVAC" }
+    ];
+
+    let sequence = 12;
+    let orders = [
+      { ref: "WO-20261006-0011", title: "Restore cooling in the open office", type: "Repair", priority: "Critical",
+        status: "Open", floor: "1st Floor", zone: "Zone A", due: "2026-10-08", assignee: null,
+        link: { kind: "incident", id: "INC-20260918-0088" },
+        description: "Inspect the 1st floor HVAC unit reported as blowing warm air and restore cooling.",
+        activity: [{ text: "Created by Huda. Status set to Open.", at: "6 Oct 2026, 08:10" }] },
+      { ref: "WO-20261005-0008", title: "Install replacement task lighting", type: "Installation", priority: "High",
+        status: "Assigned", floor: "2nd Floor", zone: "Zone B", due: "2026-10-09",
+        assignee: { kind: "internal", name: "Ama Serwaa", email: "ama.serwaa@amalitech.com" },
+        link: { kind: "incident", id: "INC-20261002-0142" },
+        description: "Install the replacement ceiling fitting in meeting room 1B after the failed unit is removed.",
+        activity: [
+          { text: "Created by Huda. Status set to Open.", at: "5 Oct 2026, 11:02" },
+          { text: "Assigned to Ama Serwaa by Huda. Status moved from Open to Assigned.", at: "5 Oct 2026, 11:20" }] },
+      { ref: "WO-20261004-0002", title: "Deep clean reception after weekend works", type: "Cleaning", priority: "Low",
+        status: "Assigned", floor: "Ground Floor", zone: "Reception", due: "2026-10-07",
+        assignee: { kind: "vendor", company: "GreenClean Facilities", name: "Efua Danso", email: "efua@greenclean.com" },
+        link: { kind: "maintenance", id: "MNT-1108" },
+        description: "Clean reception and the ground-floor corridor after weekend maintenance.",
+        activity: [
+          { text: "Created by Huda. Status set to Open.", at: "4 Oct 2026, 15:40" },
+          { text: "Assigned to GreenClean Facilities by Huda. Status moved from Open to Assigned.", at: "4 Oct 2026, 16:05" }] }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let openMenu = null, activeRef = null;
+    let linkKind = "none", selectedLink = null;
+    let assignMode = "internal", pickedAssignee = null;
+
+    const icons = () => window.lucide && window.lucide.createIcons();
+    function fill(id, values) {
+      values.forEach((v) => $(id).insertAdjacentHTML("beforeend", `<option value="${v}">${v}</option>`));
+    }
+    fill("f-type", TYPES); fill("f-priority", PRIORITIES);
+    fill("type", TYPES); fill("priority", PRIORITIES);
+    fill("floor", FLOORS); fill("zone", ZONES);
+    $("due").min = TODAY;
+
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const formatDate = (iso) => { const [y,m,d] = iso.split("-"); return `${Number(d)} ${MONTHS[Number(m)-1]} ${y}`; };
+    const nowLabel = () => "6 Oct 2026, " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const badge = (color, label) => `<span class="at-badge" data-color="${color}">${label}</span>`;
+
+    function notify(message) {
+      $("alert-text").textContent = message;
+      $("alert").classList.remove("is-hidden");
+      icons();
+    }
+    function assigneeCell(a) {
+      if (!a) return `<span style="color:var(--at-color-body-tertiary)">Unassigned</span>`;
+      return a.kind === "vendor"
+        ? `${a.company}<small class="cell-sub">Vendor · ${a.name}</small>`
+        : `${a.name}<small class="cell-sub">${a.email}</small>`;
+    }
+
+    /* ---------- view routing ---------- */
+    function showView(name) {
+      $("view-list").classList.toggle("is-hidden", name !== "list");
+      $("view-create").classList.toggle("is-hidden", name !== "create");
+      window.scrollTo({ top: 0 });
+      icons();
+    }
+    document.addEventListener("click", (e) => {
+      const to = e.target.closest("[data-goto]")?.dataset.goto;
+      if (to) showView(to);
+    });
+    $("go-create").addEventListener("click", () => {
+      $("alert").classList.add("is-hidden");
+      resetCreate(); showView("create"); $("title").focus();
+    });
+
+    /* ---------- list ---------- */
+    function visibleOrders() {
+      const q = $("q").value.trim().toLowerCase();
+      const type = $("f-type").value, priority = $("f-priority").value, status = $("f-status").value;
+      return orders.filter((o) =>
+        (!q || `${o.ref} ${o.title} ${o.zone}`.toLowerCase().includes(q)) &&
+        (!type || o.type === type) && (!priority || o.priority === priority) && (!status || o.status === status));
+    }
+
+    function render() {
+      const list = visibleOrders();
+      $("rows").innerHTML = list.map((o) => `
+        <tr data-ref="${o.ref}">
+          <td><span class="truncate">${o.title}</span><small class="cell-sub">${o.ref}</small></td>
+          <td>${o.type}</td>
+          <td>${badge(PRIORITY_COLOR[o.priority], o.priority)}</td>
+          <td>${badge(STATUS_COLOR[o.status], o.status)}</td>
+          <td>${o.floor}<small class="cell-sub">${o.zone}</small></td>
+          <td>${formatDate(o.due)}</td>
+          <td>${assigneeCell(o.assignee)}</td>
+          <td>${o.link ? `<button class="at-badge" data-color="info" data-open-link="${o.link.id}">${o.link.id}</button>` : `<span style="color:var(--at-color-body-tertiary)">—</span>`}</td>
+          <td><button class="at-button" data-variant="icon" type="button" data-menu="${o.ref}" aria-label="Actions for ${o.ref}"><i data-lucide="ellipsis-vertical"></i></button></td>
+        </tr>`).join("");
+      $("empty").classList.toggle("is-hidden", list.length > 0);
+      $("row-range").textContent = list.length
+        ? `Showing 1-${list.length} of ${list.length} work ${list.length === 1 ? "order" : "orders"}`
+        : "Showing 0 work orders";
+      icons();
+      if (activeRef && !$("drawer-overlay").classList.contains("is-hidden")) renderDrawer();
+    }
+
+    const closeMenu = () => { if (openMenu) { openMenu.remove(); openMenu = null; } };
+    document.addEventListener("click", closeMenu);
+
+    $("rows").addEventListener("click", (e) => {
+      const menuBtn = e.target.closest("[data-menu]");
+      const linkBtn = e.target.closest("[data-open-link]");
+      const row = e.target.closest("tr");
+      if (menuBtn) {
+        e.stopPropagation();
+        const ref = menuBtn.dataset.menu;
+        const wasOpen = openMenu && openMenu.dataset.for === ref;
+        closeMenu();
+        if (wasOpen) return;
+        const order = orders.find((o) => o.ref === ref);
+        const menu = document.createElement("div");
+        menu.className = "at-menu";
+        menu.dataset.for = ref;
+        menu.innerHTML = `
+          <button type="button" data-act="view"><i data-lucide="eye"></i>View details</button>
+          <button type="button" data-act="assign"><i data-lucide="user-plus"></i>${order.assignee ? "Reassign" : "Assign"}</button>
+          ${order.assignee ? `<button type="button" data-danger data-act="unassign"><i data-lucide="user-minus"></i>Unassign</button>` : ""}`;
+        menu.addEventListener("click", (ev) => {
+          const act = ev.target.closest("[data-act]")?.dataset.act;
+          if (!act) return;
+          ev.stopPropagation(); closeMenu();
+          if (act === "unassign") unassign(ref); else openDrawer(ref);
+        });
+        const r = menuBtn.getBoundingClientRect();
+        menu.style.top = `${r.bottom + 6}px`;
+        menu.style.left = `${Math.max(8, r.right - 196)}px`;
+        document.body.appendChild(menu);
+        openMenu = menu; icons();
+        return;
+      }
+      if (linkBtn) { e.stopPropagation(); openDrawer(row.dataset.ref); return; }
+      if (row) openDrawer(row.dataset.ref);
+    });
+
+    /* ---------- drawer (WRK-002) ---------- */
+    function openDrawer(ref) {
+      activeRef = ref; assignMode = "internal"; pickedAssignee = null;
+      $("drawer-overlay").classList.remove("is-hidden");
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const o = orders.find((x) => x.ref === activeRef);
+      if (!o) return;
+      const linked = o.link ? (o.link.kind === "incident" ? incidents : tasks).find((x) => x.id === o.link.id) : null;
+      const incidentStatus = o.link?.kind === "incident" ? linked?.status : null;
+      $("drawer-title").textContent = o.ref;
+      $("drawer-body").innerHTML = `
+        <div style="display:flex;gap:var(--at-space-2);margin-bottom:var(--at-space-3)">
+          ${badge(STATUS_COLOR[o.status], o.status)}${badge(PRIORITY_COLOR[o.priority], o.priority)}
+        </div>
+        <h3 style="font-family:var(--at-font-family-display);font-size:var(--at-font-size-xl);color:var(--at-color-heading-primary)">${o.title}</h3>
+        <dl class="at-meta" style="margin-top:var(--at-space-5)">
+          <div><dt>Type</dt><dd>${o.type}</dd></div>
+          <div><dt>Estimated completion</dt><dd>${formatDate(o.due)}</dd></div>
+          <div><dt>Floor</dt><dd>${o.floor}</dd></div>
+          <div><dt>Zone</dt><dd>${o.zone}</dd></div>
+          <div><dt>Office</dt><dd>Takoradi Office</dd></div>
+          <div><dt>Assignee</dt><dd>${o.assignee ? (o.assignee.kind === "vendor" ? o.assignee.company : o.assignee.name) : "Unassigned"}</dd></div>
+        </dl>
+        <h4 class="at-section-title">Description</h4>
+        <p style="margin:0">${o.description}</p>
+        <h4 class="at-section-title">Linked record</h4>
+        ${o.link ? `
+          <button class="at-badge" data-color="info">${o.link.id}</button>
+          <div class="at-panel" style="margin-top:var(--at-space-3)">
+            <strong>${linked ? linked.title : o.link.id}</strong>
+            <span class="at-helpertext">${incidentStatus
+              ? `Incident status is ${incidentStatus}. Linking this work order does not change it.`
+              : `Linked maintenance task. Description and location were not copied from the task.`}</span>
+          </div>` : `<p style="margin:0;color:var(--at-color-body-tertiary)">Not linked to an incident or maintenance task.</p>`}
+
+        <h4 class="at-section-title">${o.assignee ? "Reassign" : "Assign"}</h4>
+        <span class="at-helpertext" style="margin-bottom:var(--at-space-3)">
+          One assignee at a time. A new owner replaces the current one and is emailed the work order.
+        </span>
+        <div class="at-segment" id="assign-toggle" role="group" aria-label="Assignee type">
+          <button type="button" data-mode="internal" aria-pressed="${assignMode === "internal"}">Internal user</button>
+          <button type="button" data-mode="vendor" aria-pressed="${assignMode === "vendor"}">Vendor</button>
+        </div>
+        <div class="at-field" style="margin-top:var(--at-space-4)">
+          <label for="assign-q">${assignMode === "internal" ? "Search by name or email" : "Search active vendors at this location"}</label>
+          <div class="at-input-icon">
+            <i data-lucide="search"></i>
+            <input class="at-control" id="assign-q" type="search" autocomplete="off"
+                   placeholder="${assignMode === "internal" ? "Name or email" : "Company name"}">
+          </div>
+          <div class="at-listbox" id="assign-results" role="listbox"></div>
+        </div>
+        <div id="vendor-lock"></div>
+        <h4 class="at-section-title">Activity</h4>
+        <ul class="at-timeline">
+          ${[...o.activity].reverse().map((a) => `<li>${a.text}<time>${a.at}</time></li>`).join("")}
+        </ul>`;
+      $("drawer-footer").innerHTML = `
+        ${o.assignee ? `<button class="at-button" data-variant="outline" data-color="danger" type="button" id="do-unassign">Unassign</button>` : ""}
+        <button class="at-button" data-variant="solid" type="button" id="do-assign">${o.assignee ? "Reassign" : "Assign"}</button>`;
+      renderAssignResults("");
+      $("assign-q").addEventListener("input", (e) => renderAssignResults(e.target.value));
+      $("assign-toggle").addEventListener("click", (e) => {
+        const mode = e.target.closest("[data-mode]")?.dataset.mode;
+        if (!mode || mode === assignMode) return;
+        assignMode = mode; pickedAssignee = null; renderDrawer();
+      });
+      $("do-assign").addEventListener("click", () => confirmAssign(o.ref));
+      $("do-unassign")?.addEventListener("click", () => unassign(o.ref));
+      icons();
+    }
+
+    function renderAssignResults(query) {
+      const box = $("assign-results");
+      if (!box) return;
+      const q = query.trim().toLowerCase();
+      const items = assignMode === "internal"
+        ? people.filter((p) => !q || `${p.name} ${p.email}`.toLowerCase().includes(q))
+        : vendors.filter((v) => !q || `${v.company} ${v.category}`.toLowerCase().includes(q));
+      box.innerHTML = items.map((item, i) => {
+        const selected = pickedAssignee && (assignMode === "internal"
+          ? pickedAssignee.email === item.email : pickedAssignee.company === item.company);
+        const label = assignMode === "internal"
+          ? `<strong>${item.name}</strong><small>${item.email}</small>`
+          : `<strong>${item.company}</strong><small>${item.category} · ${item.contact}</small>`;
+        return `<button type="button" role="option" aria-selected="${!!selected}" data-i="${i}">${label}</button>`;
+      }).join("") || `<div style="padding:var(--at-space-3) var(--at-space-4)"><span class="at-helpertext" style="margin:0">No matches at Takoradi Office.</span></div>`;
+      box.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+        pickedAssignee = items[Number(btn.dataset.i)];
+        renderAssignResults(query);
+        const lock = $("vendor-lock");
+        lock.innerHTML = assignMode === "vendor" && pickedAssignee ? `
+          <div class="at-grid-2">
+            <div class="at-field"><label>Contact name</label><input class="at-control" readonly value="${pickedAssignee.contact}"></div>
+            <div class="at-field"><label>Contact email</label><input class="at-control" readonly value="${pickedAssignee.email}"></div>
+          </div>
+          <span class="at-helpertext" style="margin-top:0">From the vendor profile. Change these on the vendor record, not here.</span>` : "";
+      }));
+    }
+
+    function confirmAssign(ref) {
+      const o = orders.find((x) => x.ref === ref);
+      if (!pickedAssignee) { notify("Choose one internal user or one vendor before assigning."); return; }
+      const next = assignMode === "internal"
+        ? { kind: "internal", name: pickedAssignee.name, email: pickedAssignee.email }
+        : { kind: "vendor", company: pickedAssignee.company, name: pickedAssignee.contact, email: pickedAssignee.email };
+      if (o.assignee && o.assignee.email === next.email && (o.assignee.company || "") === (next.company || "")) {
+        notify("That is already the assignee."); return;
+      }
+      const label = next.kind === "vendor" ? next.company : next.name;
+      if (o.assignee) {
+        const prev = o.assignee.kind === "vendor" ? o.assignee.company : o.assignee.name;
+        o.activity.push({ text: `Reassigned from ${prev} to ${label} by ${ACTOR}.`, at: nowLabel() });
+      } else {
+        o.activity.push({ text: `Assigned to ${label} by ${ACTOR}. Status moved from Open to Assigned.`, at: nowLabel() });
+      }
+      o.assignee = next; o.status = "Assigned"; pickedAssignee = null;
+      notify(`${label} will be emailed ${o.ref}, the title, description, priority, location, due date and a link to this work order.`);
+      render();
+    }
+
+    function askConfirm(title, message, confirmLabel) {
+      return new Promise((resolve) => {
+        const overlay = document.createElement("div");
+        overlay.className = "at-overlay";
+        overlay.style.zIndex = "400";
+        overlay.innerHTML = `
+          <div class="at-modal" style="max-width:448px" role="dialog" aria-modal="true">
+            <div class="at-modal-header"><h3>${title}</h3></div>
+            <div class="at-modal-body"><p style="margin:0">${message}</p></div>
+            <div class="at-modal-footer">
+              <button class="at-button" data-variant="outline" type="button" data-no>Cancel</button>
+              <button class="at-button" data-variant="solid" type="button" data-yes>${confirmLabel}</button>
+            </div>
+          </div>`;
+        document.body.appendChild(overlay);
+        overlay.querySelector("[data-yes]").onclick = () => { overlay.remove(); resolve(true); };
+        overlay.querySelector("[data-no]").onclick = () => { overlay.remove(); resolve(false); };
+      });
+    }
+
+    async function unassign(ref) {
+      const o = orders.find((x) => x.ref === ref);
+      if (!o.assignee) return;
+      const prev = o.assignee.kind === "vendor" ? o.assignee.company : o.assignee.name;
+      const ok = await askConfirm(`Unassign ${o.ref}`,
+        `This returns the work order to Open. ${prev} will not be notified.`, "Unassign");
+      if (!ok) return;
+      o.activity.push({ text: `Unassigned by ${ACTOR}. Status returned to Open. ${prev} was not notified.`, at: nowLabel() });
+      o.assignee = null; o.status = "Open";
+      notify(`${o.ref} is Open again. ${prev} was not notified.`);
+      render();
+    }
+
+    /* ---------- create page (WRK-001) ---------- */
+    function resetCreate() {
+      $("create-form").reset();
+      linkKind = "none"; selectedLink = null;
+      $("title-count").textContent = "0";
+      $("link-search").classList.add("is-hidden");
+      $("prefill-note").classList.add("is-hidden");
+      $("link-results").classList.add("is-hidden");
+      $("link-kind").querySelectorAll("button").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.kind === "none")));
+      document.querySelectorAll("[data-err]").forEach((el) => { el.classList.add("is-hidden"); el.textContent = ""; });
+      document.querySelectorAll('[data-invalid="true"]').forEach((el) => el.removeAttribute("data-invalid"));
+    }
+
+    $("title").addEventListener("input", (e) => { $("title-count").textContent = e.target.value.length; });
+
+    $("link-kind").addEventListener("click", (e) => {
+      const kind = e.target.closest("[data-kind]")?.dataset.kind;
+      if (!kind) return;
+      linkKind = kind; selectedLink = null;
+      $("link-kind").querySelectorAll("button").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
+      $("link-search").classList.toggle("is-hidden", kind === "none");
+      $("prefill-note").classList.add("is-hidden");
+      $("link-results").classList.add("is-hidden");
+      $("link-q").value = "";
+      $("link-q").placeholder = kind === "incident" ? "Search incident reference" : "Search maintenance task ID";
+      icons();
+    });
+
+    $("link-q").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const source = linkKind === "incident" ? incidents : tasks;
+      const matches = source.filter((item) => `${item.id} ${item.title}`.toLowerCase().includes(q));
+      const box = $("link-results");
+      box.classList.remove("is-hidden");
+      box.innerHTML = matches.map((item) =>
+        `<button type="button" role="option" aria-selected="false" data-id="${item.id}"><strong>${item.id}</strong><small>${item.title}</small></button>`
+      ).join("") || `<div style="padding:var(--at-space-3) var(--at-space-4)"><span class="at-helpertext" style="margin:0">No records at Takoradi Office.</span></div>`;
+      box.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => chooseLink(btn.dataset.id)));
+    });
+
+    function chooseLink(id) {
+      const source = linkKind === "incident" ? incidents : tasks;
+      selectedLink = source.find((item) => item.id === id);
+      $("link-q").value = `${selectedLink.id} — ${selectedLink.title}`;
+      $("link-results").classList.add("is-hidden");
+      const note = $("prefill-note");
+      note.classList.remove("is-hidden");
+      if (linkKind === "incident") {
+        $("description").value = selectedLink.description;
+        $("floor").value = selectedLink.floor;
+        $("zone").value = selectedLink.zone;
+        note.innerHTML = `<strong>Filled from ${selectedLink.id}</strong>
+          <span class="at-helpertext">Description, floor and zone were copied and stay editable.
+          The incident remains <strong>${selectedLink.status}</strong>.</span>`;
+      } else {
+        note.innerHTML = `<strong>${selectedLink.id} will be linked</strong>
+          <span class="at-helpertext">Only incidents pre-fill the description and location.</span>`;
+      }
+    }
+
+    function setError(name, message) {
+      const el = document.querySelector(`[data-err="${name}"]`);
+      const field = $(name);
+      el.textContent = message;
+      el.classList.toggle("is-hidden", !message);
+      if (message) field.setAttribute("data-invalid", "true");
+      else field.removeAttribute("data-invalid");
+    }
+
+    $("create-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = $("title").value.trim();
+      const description = $("description").value.trim();
+      const type = $("type").value, priority = $("priority").value;
+      const floor = $("floor").value, zone = $("zone").value, due = $("due").value;
+      setError("title", title ? "" : "Title is required.");
+      setError("description", description ? "" : "Description is required.");
+      setError("type", type ? "" : "Select a type.");
+      setError("priority", priority ? "" : "Select a priority.");
+      setError("floor", floor ? "" : "Select a floor.");
+      setError("zone", zone ? "" : "Select a zone.");
+      setError("due", !due ? "Estimated completion date is required."
+        : due < TODAY ? "Choose today or a future date." : "");
+      if (!title || !description || !type || !priority || !floor || !zone || !due || due < TODAY) {
+        const first = document.querySelector('[data-invalid="true"]');
+        if (first) { first.focus(); first.scrollIntoView({ block: "center" }); }
+        return;
+      }
+      if (linkKind !== "none" && !selectedLink) {
+        notify("Select a record from the search results, or choose None."); return;
+      }
+      sequence += 1;
+      const ref = `WO-20261006-${String(sequence).padStart(4, "0")}`;
+      orders.unshift({
+        ref, title, description, type, priority, status: "Open", floor, zone, due, assignee: null,
+        link: linkKind === "none" ? null : { kind: linkKind, id: selectedLink.id },
+        activity: [{ text: `Created by ${ACTOR}. Status set to Open.`, at: nowLabel() }]
+      });
+      showView("list");
+      notify(`${ref} created as Open for Takoradi Office.`);
+      render();
+    });
+
+    /* ---------- overlays ---------- */
+    document.querySelectorAll("[data-close]").forEach((btn) =>
+      btn.addEventListener("click", () => $(btn.dataset.close).classList.add("is-hidden")));
+    document.querySelectorAll(".at-overlay").forEach((ov) =>
+      ov.addEventListener("click", (e) => { if (e.target === ov) ov.classList.add("is-hidden"); }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      $("drawer-overlay").classList.add("is-hidden");
+      closeMenu();
+    });
+
+    ["q", "f-type", "f-priority", "f-status"].forEach((id) => $(id).addEventListener("input", render));
+    render(); icons();
+    const launchView = new URLSearchParams(location.search).get("view");
+    if (launchView === "create") showView("create");
+    if (launchView === "assign") openDrawer("WO-20261006-0011");
+  </script>
+</body>
+</html>

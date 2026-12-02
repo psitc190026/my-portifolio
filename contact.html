@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Maxwell Ahiable</title>
+  <meta name="description" content="Get in touch with Maxwell Ahiable — let's create something great together.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Maxwell Ahiable<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <span class="eyebrow fade-up">Contact</span>
+      <h1 class="fade-up d1">Let's create<br>something <span class="gradient-text">great</span></h1>
+    </section>
+
+    <section class="container">
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <p>Have a project, a question, or just want to say hi? Drop me a message and I'll get back to you within a day or two.</p>
+          <div class="contact-methods">
+            <a href="mailto:mahiable@stu.ucc.edu.gh" class="contact-method">
+              <span class="icon">✉️</span>
+              <span><span class="label">Email</span><br><span class="value">mahiable@stu.ucc.edu.gh</span></span>
+            </a>
+            <a href="tel:+233544109504" class="contact-method">
+              <span class="icon">📞</span>
+              <span><span class="label">Phone</span><br><span class="value">+233 544 109 504</span></span>
+            </a>
+            <a href="https://wa.me/233544109504" target="_blank" rel="noopener" class="contact-method">
+              <span class="icon">💬</span>
+              <span><span class="label">WhatsApp</span><br><span class="value">+233 544 109 504</span></span>
+            </a>
+            <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener" class="contact-method">
+              <span class="icon">💼</span>
+              <span><span class="label">LinkedIn</span><br><span class="value">Maxwell Ahiable</span></span>
+            </a>
+            <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener" class="contact-method">
+              <span class="icon">🎨</span>
+              <span><span class="label">Behance</span><br><span class="value">@Maxllin</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Web3Forms — works on any host. Get a free access key at https://web3forms.com (enter your email, paste the key below). -->
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form reveal delay-1">
+          <input type="hidden" name="access_key" value="c31c7948-9bed-41ac-bf4f-9afdaa4eaca0">
+          <input type="hidden" name="subject" value="New message from your portfolio">
+          <input type="hidden" name="from_name" value="Portfolio Contact Form">
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
+          <p style="display:none;">
+            <label>Don't fill this out: <input name="bot-field"></label>
+          </p>
+
+          <div class="form-success">✅ Thanks! Your message has been sent — I'll be in touch soon.</div>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message &rarr;</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

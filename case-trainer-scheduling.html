@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Scheduling &amp; Cohort Management — Maxwell Ahiable</title>
+  <meta name="description" content="Case study: Trainer Scheduling and Cohort Management Tool by Maxwell Ahiable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Maxwell Ahiable<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html" class="active">Work</a></li>
+          <li><a href="playground.html">Playground</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container case-topbar">
+      <a href="work.html" class="btn btn-secondary">&larr; Back to work</a>
+    </div>
+    <article class="case">
+      <section class="case-hero">
+        <div class="case-hero-media" aria-hidden="true">
+          <img src="assets/trainer-scheduling-dashboard.png" alt="">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="case-hero-content container">
+          <a href="work.html" class="case-back fade-up">← All work</a>
+          <h1 class="fade-up d1">Trainer Scheduling &amp; Cohort Management</h1>
+          <p class="lead fade-up d2">A web platform for planning training cohorts, assigning trainers, detecting schedule conflicts, and tracking session progress in real time.</p>
+        </div>
+      </section>
+
+      <section class="container case-meta reveal">
+        <div><span>Role</span><strong>UI / UX Design</strong></div>
+        <div><span>Type</span><strong>Web application</strong></div>
+        <div><span>Year</span><strong>2026</strong></div>
+        <div><span>Tools</span><strong>Figma · FigJam</strong></div>
+      </section>
+
+      <section class="container case-body">
+        <div class="case-block reveal">
+          <h2>Project overview</h2>
+          <p>The Trainer Scheduling &amp; Cohort Management Tool helps training organisations run their delivery pipeline end to end — from creating cohorts and assigning qualified trainers, to scheduling sessions without double-booking, and reporting on progress and workload. Requirements were shaped by user interviews with one Admin (Head of Training) and five Trainers, plus workflow analysis of existing pain points. The product serves three roles: <strong>Admin</strong>, <strong>Manager</strong>, and <strong>Trainer</strong>, each with a permission-aware experience.</p>
+        </div>
+
+        <div class="case-block reveal delay-1">
+          <h2>My role</h2>
+          <p>UI / UX Designer — designed the Admin and Trainer flows in Figma, mapped the product structure in FigJam, and translated Jira epics and acceptance criteria into clear screens for authentication, cohort lifecycle, scheduling, session tracking, and reporting.</p>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Research &amp; discovery</h2>
+          <p>Before any screens, I ran a discovery phase in FigJam to ground the product in real needs. I interviewed one <strong>Admin</strong> (Head of Training) and five <strong>Trainers</strong>, then synthesised the findings into interview summaries, a thematic analysis, a pain-point analysis, and two primary personas.</p>
+          <ul>
+            <li><strong>Thematic analysis</strong> — clustered insights across scheduling &amp; coordination, current tools &amp; systems, challenges &amp; pain points, desired features, and technology environment.</li>
+            <li><strong>Pain-point analysis</strong> — mapped Admin and Trainer frustrations to evidence quotes: fragmented tooling (Excel, Teams, SharePoint), manual scheduling with no conflict detection, poor schedule visibility, and time-consuming reporting.</li>
+            <li><strong>Personas</strong> — <em>Kofi Mensah</em>, Admin/Head of Training juggling multiple tools to plan cohorts, and <em>Lois Antse</em>, a Technical Trainer needing one reliable place to see her schedule and materials.</li>
+            <li><strong>Representative quotes</strong> — e.g. "We have to share instructors weekly for attendance uploads to our tracking scripts," and "SharePoint navigation is difficult when files are buried in multiple folder areas."</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Design process</h2>
+          <ul>
+            <li>Captured Admin/Manager and Trainer journey maps and requirements in FigJam from interview findings</li>
+            <li>Mapped Admin vs Trainer information architecture — login, dashboard, cohorts, schedule, trainers, reports, notifications, and AI assistant</li>
+            <li>Aligned screens to delivery epics: Authentication, Cohort Management, Trainer Assignment &amp; Scheduling, Schedule Visibility, Session Tracking, Reporting</li>
+            <li>Designed conflict detection UX so double-booked trainers surface immediately when scheduling</li>
+            <li>Separated role-gated surfaces — trainers see personal calendars; admins/managers manage cohorts, users, and reports</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal delay-3">
+          <h2>Key features</h2>
+          <ul>
+            <li><strong>Admin dashboard</strong> — active cohorts, trainer workload, and session metrics at a glance</li>
+            <li><strong>Schedule management</strong> — week/month/day calendar with cohort filters and session scheduling</li>
+            <li><strong>Reporting</strong> — trainer workload analysis, cohort progress, and exportable performance views</li>
+            <li><strong>User management</strong> — role-based access control for Admin, Manager, and Trainer accounts</li>
+            <li><strong>AI assistant</strong> — conversational help for scheduling, conflicts, and workload queries</li>
+          </ul>
+        </div>
+
+        <div class="case-gallery reveal">
+          <figure>
+            <img src="assets/trainer-scheduling-overview.png" alt="Trainer Scheduling Admin and Trainer flow overview in Figma">
+            <figcaption>UI map — Admin flow (dashboard, cohorts, schedule, trainers, reports) and Trainer flow in Figma</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/trainer-scheduling-dashboard.png" alt="AmaliTech Trainer Scheduling admin dashboard">
+            <figcaption>Dashboard — active cohorts, trainer workload, and session summary cards</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/trainer-scheduling-schedule.png" alt="Schedule Management weekly calendar view">
+            <figcaption>Schedule management — weekly calendar with cohort filters and session blocks</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/trainer-scheduling-reports.png" alt="Reporting dashboard with trainer workload chart">
+            <figcaption>Reporting — trainer workload analysis with capacity vs scheduled hours</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/trainer-scheduling-users.png" alt="User management with role-based access control">
+            <figcaption>User management — accounts, roles, and active/inactive status controls</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/trainer-scheduling-ai.png" alt="AI assistant for scheduling and assignments">
+            <figcaption>AI assistant — quick actions and chat for scheduling, conflicts, and workload</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Design system &amp; style guide</h2>
+          <p>A shared design system keeps every screen consistent — colour palettes, typography, form fields, buttons, tables, calendars, and modal patterns documented as reusable components so the Admin and Trainer surfaces stay coherent as the product grows.</p>
+        </div>
+
+        <div class="case-gallery reveal">
+          <figure>
+            <img src="assets/trainer-scheduling-design-system.jpg" alt="Trainer Scheduling design system and style guide in Figma" loading="lazy">
+            <figcaption>Design system &amp; style guide — colours, typography, components, tables, and calendar patterns</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Challenges solved</h2>
+          <p>Interviews showed admins wasting time switching between Excel, Teams, and SharePoint to plan cohorts, compare trainer availability, push schedule changes, and build reports. Trainers struggled with scattered resource folders, checking multiple apps for dates, and manually marking session completion. The design responds with conflict-aware scheduling, a unified trainer calendar with reminders, one-click session status updates, smart notifications for changes, and role-scoped reporting — so progress and workload live in one place.</p>
+        </div>
+
+        <div class="case-block reveal delay-1">
+          <h2>Design outcomes</h2>
+          <p>A complete Admin and Trainer experience covering authentication, cohort lifecycle, trainer management, schedule conflict handling, session status updates, notifications, reporting, and an AI assistant exploration. The UI system supports dense operational tables and calendar views while staying role-aware — so each user only sees the actions they can take.</p>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Skills demonstrated</h2>
+          <ul>
+            <li>Multi-role product design (Admin, Manager, Trainer)</li>
+            <li>Information architecture for training operations tools</li>
+            <li>Scheduling UX — conflict detection, availability, and calendar views</li>
+            <li>FigJam flow mapping → high-fidelity Figma screens</li>
+            <li>Translating user stories and acceptance criteria into UI</li>
+          </ul>
+        </div>
+
+        <div class="case-actions reveal">
+          <a href="work.html" class="btn btn-secondary">Back to work</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

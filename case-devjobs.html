@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevJobs Web App — Maxwell Ahiable</title>
+  <meta name="description" content="Case study: DevJobs developer job board web app by Maxwell Ahiable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Maxwell Ahiable<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html" class="active">Work</a></li>
+          <li><a href="playground.html">Playground</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container case-topbar">
+      <a href="work.html" class="btn btn-secondary">&larr; Back to work</a>
+    </div>
+    <article class="case">
+      <section class="case-hero">
+        <div class="case-hero-media" aria-hidden="true">
+          <img src="assets/devjobs-home.png" alt="">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="case-hero-content container">
+          <a href="work.html" class="case-back fade-up">← All work</a>
+          <h1 class="fade-up d1">DevJobs Web App</h1>
+          <p class="lead fade-up d2">A developer job board web app — search and filter listings, explore job details, apply with a guided flow, and manage roles through separate job seeker and employer experiences.</p>
+        </div>
+      </section>
+
+      <section class="container case-meta reveal">
+        <div><span>Role</span><strong>UI / UX Design</strong></div>
+        <div><span>Type</span><strong>Web application</strong></div>
+        <div><span>Year</span><strong>2025</strong></div>
+        <div><span>Tools</span><strong>Figma</strong></div>
+      </section>
+
+      <section class="container case-body">
+        <div class="case-block reveal">
+          <h2>Project overview</h2>
+          <p>DevJobs helps developers discover tech roles through a searchable job board with filters for title, location, and contract type. Starting from the Frontend Mentor brief, the design was expanded into a full product vision — a marketing landing page, authentication for job seekers and employers, job detail and application flows, dashboards, and employer tooling to post jobs and review applicants.</p>
+          <p>The experience supports browsing without an account, while applying, saving progress, and managing listings require sign-in. Light and dark themes, responsive desktop and mobile layouts, and a shared component library keep the interface consistent across seeker and employer surfaces.</p>
+        </div>
+
+        <div class="case-block reveal delay-1">
+          <h2>My role</h2>
+          <p>UI / UX Designer — built the design system (Kumbh Sans, violet and navy palette), mapped information architecture for job seeker and employer journeys, and designed high-fidelity screens for landing, search, job details, multi-step applications, dashboards, job creation, and application management.</p>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Design process</h2>
+          <ul>
+            <li>Defined colour tokens, typography scale, buttons, inputs, checkboxes, and status components in a shared design library</li>
+            <li>Mapped core flows — sign up, login, password reset, job search, job detail, apply, and role-specific dashboards</li>
+            <li>Designed the job seeker path from search → detail → multi-step application (documents, experience, contact, confirmation)</li>
+            <li>Designed the employer path from dashboard → create job → manage listings → review, interview, and reject candidates</li>
+            <li>Built responsive layouts for desktop and mobile, including compact search and filter patterns on small screens</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal delay-3">
+          <h2>Key features</h2>
+          <ul>
+            <li><strong>Job search &amp; filters</strong> — filter by title, company, location, salary, and full-time roles from a persistent search bar</li>
+            <li><strong>Job listing cards</strong> — scannable cards with company logo, role, contract type, and location; load-more pagination pattern</li>
+            <li><strong>Job detail view</strong> — company header, requirements, responsibilities, and a clear apply action</li>
+            <li><strong>Authentication</strong> — sign up and login for job seekers and employers, with password reset and role switching</li>
+            <li><strong>Application flow</strong> — guided steps for uploads, experience, contact information, and submission confirmation</li>
+            <li><strong>Employer dashboard</strong> — post and manage jobs, review incoming applications, and update candidate status</li>
+            <li><strong>Profiles &amp; settings</strong> — job seeker and employer profile management with role-specific options</li>
+            <li><strong>Light &amp; dark themes</strong> — full theme support across listing, detail, and dashboard screens</li>
+          </ul>
+        </div>
+
+        <div class="case-gallery reveal">
+          <figure>
+            <img src="assets/devjobs-home.png" alt="DevJobs job listings with search filters in light and dark themes">
+            <figcaption>Job listings — searchable grid with title, location, and full-time filters in light and dark themes</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Challenges solved</h2>
+          <p>Job boards fail when search feels slow, filters are hidden, or applying requires too many decisions at once. DevJobs keeps discovery open to everyone while gating apply and employer actions behind clear auth. Search stays visible on listing and detail pages, filters map to how people actually look for work (role, place, contract type), and the application flow breaks uploads and profile data into steps so candidates are not overwhelmed. Employers get a separate dashboard so posting jobs and moving applicants through reviewed, interviewed, and rejected states does not clutter the public job search experience.</p>
+        </div>
+
+        <div class="case-block reveal delay-1">
+          <h2>Design outcomes</h2>
+          <p>A complete Figma file covering the design system, authentication, job search and detail, multi-step applications, job seeker and employer dashboards, job creation, application review, and profile settings — with desktop and mobile layouts throughout. The UI uses a violet accent on navy and neutral surfaces, rounded cards, and clear hierarchy so listings stay easy to scan whether the user is browsing ten roles or managing fifty applicants.</p>
+        </div>
+
+        <div class="case-block reveal delay-2">
+          <h2>Skills demonstrated</h2>
+          <ul>
+            <li>Design system creation — colour, type, and reusable form components</li>
+            <li>Dual-audience product design (job seekers and employers)</li>
+            <li>Search, filter, and listing UX for content-heavy web apps</li>
+            <li>Multi-step form and application flow design</li>
+            <li>Light/dark theme and responsive web UI</li>
+          </ul>
+        </div>
+
+        <div class="case-actions reveal">
+          <a href="work.html" class="btn btn-secondary">Back to work</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

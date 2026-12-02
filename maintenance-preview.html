@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facility items — AOMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <style>
+    /* ==================================================================
+       AmaliTech Unified Experience Design System.
+       Token values read from the live Storybook build at
+       design-system.amalitech-dev.net (at-design-system.css).
+       ================================================================== */
+    :root {
+      /* primary */
+      --at-color-primary: #08283B;
+      --at-color-primary-50: #E6EAEB;  --at-color-primary-100: #B2BCC2;
+      --at-color-primary-200: #8D9CA5; --at-color-primary-300: #5A6F7C;
+      --at-color-primary-400: #395362; --at-color-primary-600: #072436;
+      --at-color-primary-700: #061C2A; --at-color-primary-800: #041620;
+      --at-color-primary-900: #031119;
+      /* neutral */
+      --at-color-neutral-50: #ECECEB;  --at-color-neutral-100: #C3C3C2;
+      --at-color-neutral-200: #A6A6A4; --at-color-neutral-400: #656461;
+      --at-color-neutral-700: #2C2B29; --at-color-neutral-800: #222220;
+      /* surface */
+      --at-color-surface-50: #FDFDFD;  --at-color-surface-100: #FBFBFB;
+      --at-color-surface-200: #F7F7F7; --at-color-surface-300: #E6E6E6;
+      /* status */
+      --at-color-error: #F05252;   --at-color-error-50: #FDF2F2;
+      --at-color-error-100: #FDE8E8; --at-color-error-200: #FBD5D5;
+      --at-color-error-700: #C81E1E; --at-color-error-800: #9B1C1C;
+      --at-color-success-100: #DEF7EC; --at-color-success-700: #046C4E;
+      --at-color-warning-100: #FFEBB0; --at-color-warning-700: #B48700;
+      --at-color-warning-900: #6B5000;
+      --at-color-info-50: #EFF7FE;  --at-color-info-100: #CDE6FC;
+      --at-color-info-200: #B4DAFB; --at-color-info-700: #427CAF;
+      --at-color-info-800: #336087;
+      --at-color-status-success-bg: #DEF7EC; --at-color-status-success-text: #046C4E;
+      --at-color-status-warning-bg: #FFEBB0; --at-color-status-warning-text: #6B5000;
+      --at-color-status-warning-stroke: #B48700;
+      /* text */
+      --at-color-heading-primary: #041620;   --at-color-heading-secondary: #395362;
+      --at-color-body-primary: #08283B;      --at-color-body-secondary: #395362;
+      --at-color-body-tertiary: #5A6F7C;     --at-color-body-white: #FDFDFD;
+      /* inputs */
+      --at-color-input-bg: #ECECEB;          --at-color-input-bg-readonly: #C3C3C2;
+      --at-color-input-border: #B2BCC2;      --at-color-input-border-focus: #041620;
+      --at-color-input-border-error: #C81E1E;--at-color-input-border-disabled: #B8B8B8;
+      --at-color-input-placeholder: #5A6F7C; --at-color-input-text-error: #C81E1E;
+      /* panels */
+      --at-color-panel-bg: #FDFDFD;          --at-color-panel-border: #E6EAEB;
+      --at-color-panel-item-hover: #E6EAEB;  --at-color-panel-item-active: #B2BCC2;
+      --at-color-panel-nav-item-active: #CDE6FC;
+      --at-color-panel-text: #08283B;        --at-color-panel-text-muted: #656461;
+      /* table */
+      --at-color-table-head-bg: #F7F7F7;     --at-color-table-cell-text: #395362;
+      --at-color-table-row-border: #E6EAEB;  --at-color-table-row-selected-bg: #ECECEB;
+      --at-color-tab-border: #E6EAEB;
+      /* controls */
+      --at-color-ctrl-action-bg: #08283B;    --at-color-ctrl-action-bg-hover: #041620;
+      --at-color-ctrl-action-bg-active: #072436;
+      --at-color-ctrl-action-text: #FDFDFD;  --at-color-ctrl-label: #08283B;
+      --at-color-ctrl-muted-text: #395362;   --at-color-ctrl-outline-border: #061C2A;
+      --at-color-ctrl-outline-hover: #E6EAEB;
+      --at-color-btn-outline-danger-fg: #C81E1E;
+      --at-color-btn-outline-dark-blue-hover: #08283B;
+      --at-color-btn-outline-dark-blue-hover-text: #FDFDFD;
+      --at-color-btn-disabled-bg: #E6E6E6;   --at-color-btn-disabled-text: #B8B8B8;
+      --at-color-focus-ring: #B4DAFB;
+      --at-color-icon-bg: #E6EAEB;           --at-color-icon-muted: #5A6F7C;
+
+      /* spacing */
+      --at-space-px: 1px;  --at-space-0_5: .125rem; --at-space-1: .25rem;
+      --at-space-1_5: .375rem; --at-space-2: .5rem; --at-space-2_5: .625rem;
+      --at-space-3: .75rem; --at-space-3_5: .875rem; --at-space-4: 1rem;
+      --at-space-5: 1.25rem; --at-space-6: 1.5rem; --at-space-7: 1.75rem;
+      --at-space-8: 2rem;  --at-space-10: 2.5rem; --at-space-12: 3rem; --at-space-16: 4rem;
+      /* type */
+      --at-font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --at-font-family-display: "Poppins", "Inter", sans-serif;
+      --at-font-size-xs: .75rem;    --at-font-size-xs-line-height: 1rem;
+      --at-font-size-sm: .875rem;   --at-font-size-sm-line-height: 1.25rem;
+      --at-font-size-base: 1rem;    --at-font-size-base-line-height: 1.5rem;
+      --at-font-size-lg: 1.125rem;  --at-font-size-lg-line-height: 1.75rem;
+      --at-font-size-xl: 1.25rem;   --at-font-size-xl-line-height: 1.75rem;
+      --at-font-size-2xl: 1.5rem;   --at-font-size-2xl-line-height: 2rem;
+      --at-font-size-3xl: 1.875rem; --at-font-size-3xl-line-height: 2.25rem;
+      --at-font-weight-normal: 400; --at-font-weight-medium: 500;
+      --at-font-weight-semibold: 600; --at-font-weight-bold: 700;
+      /* radius */
+      --at-radius-none: 0px; --at-radius-sm: .125rem; --at-radius: .25rem;
+      --at-radius-md: .375rem; --at-radius-lg: .5rem; --at-radius-xl: .75rem;
+      --at-radius-2xl: 1rem;  --at-radius-full: 9999px;
+      /* AOMS shell */
+      --sidebar-width: 300px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--at-font-family);
+      font-size: var(--at-font-size-sm);
+      line-height: var(--at-font-size-sm-line-height);
+      color: var(--at-color-body-secondary);
+      background: var(--at-color-surface-200);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4 { font-family: var(--at-font-family-display); margin: 0; }
+    :focus-visible { outline: 2px solid var(--at-color-focus-ring); outline-offset: 2px; }
+    .is-hidden { display: none !important; }
+    .at-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------------- at-button ---------------- */
+    .at-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--at-space-2);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      font-weight: var(--at-font-weight-medium);
+      padding: var(--at-space-2_5) var(--at-space-5);
+      border-radius: var(--at-radius-lg);
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+    .at-button[data-size="sm"] { padding: var(--at-space-2) var(--at-space-3); }
+    .at-button[data-variant="solid"] {
+      background: var(--at-color-ctrl-action-bg); color: var(--at-color-ctrl-action-text);
+    }
+    .at-button[data-variant="solid"]:hover { background: var(--at-color-ctrl-action-bg-hover); }
+    .at-button[data-variant="solid"]:active { background: var(--at-color-ctrl-action-bg-active); }
+    .at-button[data-variant="outline"] {
+      background: transparent; color: var(--at-color-ctrl-label);
+      border-color: var(--at-color-ctrl-outline-border);
+    }
+    .at-button[data-variant="outline"]:hover {
+      background: var(--at-color-btn-outline-dark-blue-hover);
+      color: var(--at-color-btn-outline-dark-blue-hover-text);
+    }
+    .at-button[data-variant="outline"][data-color="danger"] {
+      color: var(--at-color-btn-outline-danger-fg); border-color: var(--at-color-btn-outline-danger-fg);
+    }
+    .at-button[data-variant="outline"][data-color="danger"]:hover {
+      background: var(--at-color-error-800); color: var(--at-color-body-white);
+      border-color: var(--at-color-error-800);
+    }
+    .at-button[data-variant="ghost"] { background: transparent; color: var(--at-color-ctrl-label); }
+    .at-button[data-variant="ghost"]:hover { background: var(--at-color-ctrl-outline-hover); }
+    .at-button[data-variant="text"] {
+      background: transparent; border: 0; padding: 0;
+      color: var(--at-color-ctrl-label); font-weight: var(--at-font-weight-medium);
+    }
+    .at-button[data-variant="text"]:hover { color: var(--at-color-primary-300); }
+    .at-button[data-variant="icon"] {
+      padding: var(--at-space-2_5); border-radius: var(--at-radius-full);
+      background: transparent; color: var(--at-color-icon-muted);
+    }
+    .at-button[data-variant="icon"]:hover {
+      background: var(--at-color-icon-bg); color: var(--at-color-ctrl-label);
+    }
+    .at-button:disabled {
+      background: var(--at-color-btn-disabled-bg); color: var(--at-color-btn-disabled-text);
+      border-color: var(--at-color-input-border-disabled); cursor: not-allowed;
+    }
+    .at-button .lucide { width: 20px; height: 20px; }
+    .at-button[data-size="sm"] .lucide, .at-button[data-variant="icon"] .lucide { width: 16px; height: 16px; }
+
+    /* ---------------- at-badge ---------------- */
+    .at-badge {
+      display: inline-flex; align-items: center; gap: var(--at-space-1);
+      font-size: var(--at-font-size-xs); line-height: var(--at-font-size-xs-line-height);
+      font-weight: var(--at-font-weight-medium);
+      padding: var(--at-space-1) var(--at-space-2_5);
+      border-radius: var(--at-radius-md); border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .at-badge[data-pill="true"] { border-radius: var(--at-radius-full); padding-inline: var(--at-space-3); }
+    .at-badge[data-color="gray"]   { background: var(--at-color-primary-50);   color: var(--at-color-body-secondary);           border-color: var(--at-color-primary-100); }
+    .at-badge[data-color="info"]   { background: var(--at-color-info-100);     color: var(--at-color-info-800);                 border-color: var(--at-color-info-200); }
+    .at-badge[data-color="success"]{ background: var(--at-color-status-success-bg); color: var(--at-color-status-success-text); border-color: var(--at-color-status-success-text); }
+    .at-badge[data-color="warning"]{ background: var(--at-color-status-warning-bg); color: var(--at-color-status-warning-text); border-color: var(--at-color-status-warning-stroke); }
+    .at-badge[data-color="danger"] { background: var(--at-color-error-100);    color: var(--at-color-error-700);                border-color: var(--at-color-error-200); }
+    button.at-badge { cursor: pointer; }
+    button.at-badge:hover { filter: brightness(0.96); }
+
+    /* ---------------- at-text-input / at-select ---------------- */
+    .at-field { display: block; margin-bottom: var(--at-space-5); }
+    .at-field > label {
+      display: block; margin-bottom: var(--at-space-2);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      font-weight: var(--at-font-weight-medium); color: var(--at-color-ctrl-label);
+    }
+    .at-field .req { color: var(--at-color-error-700); }
+    .at-control {
+      display: block; width: 100%;
+      padding: var(--at-space-3) var(--at-space-4);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      background: var(--at-color-input-bg);
+      border: 1px solid var(--at-color-input-border);
+      border-radius: var(--at-radius-lg);
+      color: var(--at-color-ctrl-label);
+      outline: none;
+    }
+    .at-control::placeholder { color: var(--at-color-input-placeholder); }
+    .at-control:focus { border-color: var(--at-color-input-border-focus); }
+    .at-control[readonly] { background: var(--at-color-input-bg-readonly); cursor: not-allowed; }
+    .at-control:disabled {
+      background: var(--at-color-input-bg-readonly);
+      border-color: var(--at-color-input-border-disabled); cursor: not-allowed;
+    }
+    .at-control[data-invalid="true"] { border-color: var(--at-color-input-border-error); }
+    textarea.at-control { min-height: 110px; resize: vertical; }
+    select.at-control {
+      appearance: none; cursor: pointer; text-align: left;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235A6F7C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m4 6 4 4 4-4'/></svg>");
+      background-repeat: no-repeat; background-position: right var(--at-space-4) center;
+      padding-right: var(--at-space-10);
+    }
+    .at-helpertext {
+      display: block; margin-top: var(--at-space-2);
+      font-size: var(--at-font-size-sm); line-height: var(--at-font-size-sm-line-height);
+      color: var(--at-color-ctrl-muted-text);
+    }
+    .at-helpertext[data-color="danger"] { color: var(--at-color-input-text-error); }
+    .at-input-icon { position: relative; }
+    .at-input-icon > .lucide {
+      position: absolute; left: var(--at-space-3_5); top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--at-color-input-placeholder); pointer-events: none;
+    }
+    .at-input-icon .at-control { padding-left: var(--at-space-10); }
+
+    /* ---------------- AOMS shell ---------------- */
+    .shell { display: flex; min-height: 100vh; }
+    .at-sidebar {
+      width: var(--sidebar-width); flex: 0 0 var(--sidebar-width);
+      background: var(--at-color-panel-bg);
+      border-right: 1px solid var(--at-color-panel-border);
+      position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column; padding: 0 var(--at-space-3);
+    }
+    .at-sidebar-logo {
+      height: 80px; display: flex; align-items: center; padding-inline: var(--at-space-2);
+      font-family: var(--at-font-family-display);
+      font-weight: var(--at-font-weight-bold); letter-spacing: .18em;
+      font-size: var(--at-font-size-sm); color: var(--at-color-primary);
+    }
+    .at-sidebar-logo span { color: #B54000; }
+    .at-sidebar nav { display: flex; flex-direction: column; }
+    .at-nav-item {
+      display: flex; align-items: center; gap: var(--at-space-2_5);
+      height: 56px; padding: var(--at-space-2) var(--at-space-3);
+      border: 0; background: transparent; border-radius: var(--at-radius-lg);
+      color: var(--at-color-panel-text); font-size: var(--at-font-size-sm);
+      font-weight: var(--at-font-weight-medium); text-align: left; width: 100%;
+    }
+    .at-nav-item .lucide { width: 24px; height: 24px; flex: 0 0 24px; color: var(--at-color-icon-muted); }
+    .at-nav-item:hover { background: var(--at-color-panel-item-hover); }
+    .at-nav-item[aria-current="page"] {
+      background: var(--at-color-panel-nav-item-active);
+      color: var(--at-color-primary); font-weight: var(--at-font-weight-semibold);
+    }
+    .at-nav-item[aria-current="page"] .lucide { color: var(--at-color-primary); }
+    .at-nav-spacer { flex: 1; }
+
+    .at-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .at-navbar {
+      height: 80px; background: var(--at-color-panel-bg);
+      border-bottom: 1px solid var(--at-color-panel-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-inline: var(--at-space-6);
+    }
+    .at-office { display: inline-flex; align-items: center; gap: var(--at-space-3); border: 0; background: transparent; padding: 0; }
+    .at-office .chev {
+      width: 28px; height: 28px; border-radius: var(--at-radius-lg);
+      border: 1px solid var(--at-color-panel-border); display: grid; place-items: center;
+      color: var(--at-color-icon-muted);
+    }
+    .at-office .chev .lucide { width: 16px; height: 16px; }
+    .at-office-name {
+      font-family: var(--at-font-family-display);
+      font-size: var(--at-font-size-lg); font-weight: var(--at-font-weight-semibold);
+      color: var(--at-color-heading-primary);
+    }
+    .at-navbar-actions { display: flex; align-items: center; gap: var(--at-space-5); }
+    .at-avatar {
+      width: 36px; height: 36px; border-radius: var(--at-radius-full);
+      background: var(--at-color-icon-bg); color: var(--at-color-primary);
+      display: grid; place-items: center; font-weight: var(--at-font-weight-semibold);
+    }
+    .at-user { display: flex; align-items: center; gap: var(--at-space-2); font-weight: var(--at-font-weight-medium); color: var(--at-color-body-primary); }
+    .at-content { padding: var(--at-space-6) var(--at-space-10) var(--at-space-12); }
+
+    .at-page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--at-space-6); }
+    .at-page-head h1 {
+      font-size: var(--at-font-size-3xl); line-height: var(--at-font-size-3xl-line-height);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+    }
+    .at-page-head p { margin: var(--at-space-2) 0 0; color: var(--at-color-body-tertiary); max-width: 680px; }
+
+    .at-breadcrumb {
+      display: flex; align-items: center; gap: var(--at-space-2);
+      font-size: var(--at-font-size-sm); margin-bottom: var(--at-space-4);
+      color: var(--at-color-body-tertiary);
+    }
+    .at-breadcrumb button { border: 0; background: transparent; padding: 0; color: var(--at-color-body-primary); }
+    .at-breadcrumb button:hover { color: var(--at-color-primary-300); }
+    .at-breadcrumb .lucide { width: 14px; height: 14px; }
+    .at-breadcrumb [aria-current] { color: var(--at-color-body-tertiary); }
+
+    /* ---------------- tabs ---------------- */
+    .at-tabs { display: flex; gap: var(--at-space-2); margin-top: var(--at-space-6); border-bottom: 1px solid var(--at-color-tab-border); }
+    .at-tab {
+      position: relative; border: 0; background: transparent; height: 45px;
+      padding-inline: var(--at-space-4); color: var(--at-color-body-tertiary);
+      font-weight: var(--at-font-weight-medium);
+    }
+    .at-tab:hover { color: var(--at-color-body-primary); }
+    .at-tab[aria-selected="true"] { color: var(--at-color-primary); font-weight: var(--at-font-weight-semibold); }
+    .at-tab[aria-selected="true"]::after {
+      content: ""; position: absolute; inset-inline: var(--at-space-3); bottom: -1px;
+      height: 2px; background: var(--at-color-primary);
+    }
+    .at-filters { display: flex; gap: var(--at-space-4); margin: var(--at-space-5) 0; flex-wrap: wrap; }
+    .at-filters .search-wrap { width: 364px; }
+    .at-filters select.at-control { width: 174px; }
+
+    /* ---------------- at-advanced-table ---------------- */
+    .at-card {
+      background: var(--at-color-panel-bg);
+      border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-xl); overflow: hidden;
+    }
+    .at-table-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--at-space-4);
+      padding: var(--at-space-4) var(--at-space-6);
+      border-bottom: 1px solid var(--at-color-panel-border);
+    }
+    .at-table-toolbar h2 {
+      font-size: var(--at-font-size-lg); line-height: var(--at-font-size-lg-line-height);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+    }
+    .at-table-actions { display: flex; gap: var(--at-space-3); }
+    .at-table-scroll { overflow-x: auto; }
+    table.at-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 1012px; }
+    .at-table th {
+      background: var(--at-color-table-head-bg); color: var(--at-color-primary);
+      font-size: var(--at-font-size-xs); line-height: var(--at-font-size-xs-line-height);
+      font-weight: var(--at-font-weight-semibold);
+      text-transform: uppercase; letter-spacing: .04em;
+      text-align: left; padding: var(--at-space-4);
+    }
+    .at-table td {
+      padding: var(--at-space-4); vertical-align: middle;
+      border-top: 1px solid var(--at-color-table-row-border);
+      color: var(--at-color-table-cell-text);
+    }
+    .at-table tbody tr { cursor: pointer; }
+    .at-table tbody tr:hover td { background: var(--at-color-panel-item-hover); }
+    .at-table td:first-child { font-weight: var(--at-font-weight-medium); color: var(--at-color-body-primary); }
+    .at-table .cell-sub {
+      display: block; color: var(--at-color-panel-text-muted); font-size: var(--at-font-size-xs);
+      font-weight: var(--at-font-weight-normal);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .at-table .truncate { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .at-table th:nth-child(2), .at-table td:nth-child(2) { width: 84px; }
+    .at-table th:nth-child(3), .at-table td:nth-child(3) { width: 92px; }
+    .at-table th:nth-child(4), .at-table td:nth-child(4) { width: 96px; }
+    .at-table th:nth-child(5), .at-table td:nth-child(5) { width: 116px; white-space: nowrap; }
+    .at-table th:nth-child(6), .at-table td:nth-child(6) { width: 92px; white-space: nowrap; }
+    .at-table th:nth-child(7), .at-table td:nth-child(7) { width: 140px; }
+    .at-table th:nth-child(8), .at-table td:nth-child(8) { width: 152px; }
+    .at-table th:last-child, .at-table td:last-child {
+      width: 48px; padding-left: var(--at-space-1); padding-right: var(--at-space-2); text-align: right;
+    }
+    .at-table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--at-space-4) var(--at-space-6);
+      color: var(--at-color-body-tertiary); font-size: var(--at-font-size-sm);
+    }
+    .at-pagination { display: flex; align-items: center; gap: var(--at-space-2); }
+    .at-pagination button, .at-pagination span {
+      min-width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid var(--at-color-input-border); border-radius: var(--at-radius-lg);
+      background: var(--at-color-panel-bg); font-size: var(--at-font-size-sm);
+      color: var(--at-color-body-secondary);
+    }
+    .at-pagination .is-current {
+      background: var(--at-color-ctrl-action-bg); color: var(--at-color-ctrl-action-text);
+      border-color: var(--at-color-ctrl-action-bg); font-weight: var(--at-font-weight-semibold);
+    }
+    .at-pagination .lucide { width: 16px; height: 16px; }
+    .at-state-handler { padding: var(--at-space-12) var(--at-space-6); text-align: center; color: var(--at-color-body-tertiary); }
+    .at-state-handler strong { display: block; color: var(--at-color-heading-primary); margin-bottom: var(--at-space-1); }
+
+    /* ---------------- at-alert ---------------- */
+    .at-alert {
+      display: flex; align-items: flex-start; gap: var(--at-space-3);
+      padding: var(--at-space-4); border-radius: var(--at-radius-lg);
+      background: var(--at-color-status-success-bg);
+      border: 1px solid var(--at-color-status-success-text);
+      color: var(--at-color-status-success-text); margin-bottom: var(--at-space-5);
+    }
+    .at-alert .lucide { width: 20px; height: 20px; flex: 0 0 20px; margin-top: 1px; }
+
+    /* ---------------- at-dropdown ---------------- */
+    .at-menu {
+      position: fixed; min-width: 196px; z-index: 100;
+      background: var(--at-color-panel-bg); border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-lg); padding: var(--at-space-1);
+      box-shadow: 0 12px 32px rgb(8 40 59 / .14);
+    }
+    .at-menu button {
+      display: flex; align-items: center; gap: var(--at-space-2);
+      width: 100%; text-align: left; border: 0; background: transparent;
+      padding: var(--at-space-2) var(--at-space-3); border-radius: var(--at-radius-md);
+      font-size: var(--at-font-size-sm); color: var(--at-color-body-secondary);
+    }
+    .at-menu button:hover { background: var(--at-color-panel-item-hover); }
+    .at-menu button[data-danger] { color: var(--at-color-error-700); }
+    .at-menu .lucide { width: 16px; height: 16px; }
+
+    /* ---------------- at-modal / at-drawer ---------------- */
+    .at-overlay {
+      position: fixed; inset: 0; background: rgb(4 22 32 / .5); z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: var(--at-space-6);
+    }
+    .at-overlay[data-placement="end"] { justify-content: flex-end; padding: 0; }
+    .at-modal {
+      background: var(--at-color-panel-bg); border-radius: var(--at-radius-xl);
+      width: 100%; max-width: 560px; max-height: calc(100vh - 3rem);
+      display: flex; flex-direction: column; box-shadow: 0 24px 48px rgb(4 22 32 / .2);
+    }
+    .at-drawer {
+      background: var(--at-color-panel-bg); width: 100%; max-width: 560px; height: 100%;
+      display: flex; flex-direction: column; box-shadow: -12px 0 32px rgb(4 22 32 / .16);
+    }
+    .at-modal-header, .at-drawer-header {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--at-space-4);
+      padding: var(--at-space-5) var(--at-space-6);
+      border-bottom: 1px solid var(--at-color-panel-border);
+    }
+    .at-modal-header h3, .at-drawer-header h3 {
+      font-size: var(--at-font-size-lg); line-height: var(--at-font-size-lg-line-height);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+    }
+    .at-modal-body, .at-drawer-items { padding: var(--at-space-6); overflow-y: auto; flex: 1; }
+    .at-modal-footer, .at-drawer-footer {
+      display: flex; justify-content: flex-end; gap: var(--at-space-3);
+      padding: var(--at-space-4) var(--at-space-6);
+      border-top: 1px solid var(--at-color-panel-border);
+    }
+
+    /* ---------------- create page ---------------- */
+    .at-form-body { padding: var(--at-space-6); }
+    .at-form-actions {
+      display: flex; justify-content: flex-end; gap: var(--at-space-3);
+      padding: var(--at-space-4) var(--at-space-6);
+      border-top: 1px solid var(--at-color-panel-border);
+      background: var(--at-color-surface-100);
+    }
+    .at-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--at-space-4); }
+    .at-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 var(--at-space-4); }
+    .at-create-page .at-page-head { margin-bottom: var(--at-space-4); }
+    .at-create-page .at-field { margin-bottom: var(--at-space-4); }
+    .at-create-page textarea.at-control { min-height: 72px; }
+
+    /* ---------------- composed ---------------- */
+    .at-segment { display: flex; border: 1px solid var(--at-color-input-border); border-radius: var(--at-radius-lg); overflow: hidden; }
+    .at-segment button {
+      flex: 1; height: 46px; border: 0; background: var(--at-color-input-bg);
+      font-size: var(--at-font-size-sm); font-weight: var(--at-font-weight-medium);
+      color: var(--at-color-body-secondary);
+    }
+    .at-segment button + button { border-left: 1px solid var(--at-color-input-border); }
+    .at-segment button:hover { background: var(--at-color-panel-item-hover); }
+    .at-segment button[aria-pressed="true"] {
+      background: var(--at-color-panel-nav-item-active); color: var(--at-color-primary);
+      font-weight: var(--at-font-weight-semibold);
+    }
+    .at-listbox {
+      border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-lg);
+      overflow: hidden; margin-top: var(--at-space-2); background: var(--at-color-panel-bg);
+    }
+    .at-listbox button {
+      display: block; width: 100%; text-align: left; border: 0; background: transparent;
+      padding: var(--at-space-3) var(--at-space-4);
+      border-bottom: 1px solid var(--at-color-panel-border);
+    }
+    .at-listbox button:last-child { border-bottom: 0; }
+    .at-listbox button:hover { background: var(--at-color-panel-item-hover); }
+    .at-listbox button[aria-selected="true"] { background: var(--at-color-panel-nav-item-active); }
+    .at-listbox strong { display: block; color: var(--at-color-body-primary); font-weight: var(--at-font-weight-medium); }
+    .at-listbox small { color: var(--at-color-body-tertiary); }
+    .at-panel {
+      background: var(--at-color-surface-200); border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-lg); padding: var(--at-space-4); margin-bottom: var(--at-space-5);
+    }
+    .at-panel strong { color: var(--at-color-body-primary); }
+    .at-section-title {
+      font-family: var(--at-font-family-display); font-size: var(--at-font-size-sm);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+      margin: var(--at-space-6) 0 var(--at-space-3);
+    }
+    .at-meta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--at-space-4) var(--at-space-6); }
+    .at-meta dt { color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-bottom: var(--at-space-1); }
+    .at-meta dd { margin: 0; font-weight: var(--at-font-weight-medium); color: var(--at-color-body-primary); }
+    .at-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--at-space-4); }
+    .at-timeline li { padding-left: var(--at-space-4); border-left: 2px solid var(--at-color-panel-border); }
+    .at-timeline time { display: block; color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-top: var(--at-space-1); }
+    .at-counter { text-align: right; color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-top: var(--at-space-1); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--at-space-4); margin: var(--at-space-5) 0; }
+    .kpi { background: var(--at-color-panel-bg); border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-xl); padding: var(--at-space-5); }
+    .kpi dt { color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); text-transform: uppercase; letter-spacing: .04em; margin-bottom: var(--at-space-2); }
+    .kpi dd { margin: 0; font-family: var(--at-font-family-display); font-size: var(--at-font-size-2xl); font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary); }
+    .kpi[data-tone="danger"] dd { color: var(--at-color-error-700); }
+    .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--at-space-4); }
+    .board-col { background: var(--at-color-panel-bg); border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-xl); min-height: 280px; }
+    .board-col h2 { font-size: var(--at-font-size-sm); padding: var(--at-space-4) var(--at-space-5); border-bottom: 1px solid var(--at-color-panel-border); display: flex; justify-content: space-between; }
+    .board-col ul { list-style: none; margin: 0; padding: var(--at-space-3); display: flex; flex-direction: column; gap: var(--at-space-3); }
+    .task-card { width: 100%; text-align: left; border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-lg); background: var(--at-color-surface-50); padding: var(--at-space-4); }
+    .task-card:hover { background: var(--at-color-panel-item-hover); }
+    .task-card[data-overdue="true"] { border-color: var(--at-color-error-200); background: var(--at-color-error-50); }
+    .task-card strong { display: block; color: var(--at-color-heading-primary); margin-bottom: var(--at-space-1); }
+    .task-card small { display: block; color: var(--at-color-body-tertiary); }
+    .task-card .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+    .cal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--at-space-4); padding: var(--at-space-4) var(--at-space-6); border-bottom: 1px solid var(--at-color-panel-border); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .cal-dow, .cal-day { min-height: 112px; border-right: 1px solid var(--at-color-panel-border); border-bottom: 1px solid var(--at-color-panel-border); padding: var(--at-space-2); }
+    .cal-dow { min-height: 36px; background: var(--at-color-table-head-bg); font-size: var(--at-font-size-xs); font-weight: var(--at-font-weight-semibold); color: var(--at-color-primary); text-transform: uppercase; }
+    .cal-day[data-muted="true"] { background: var(--at-color-surface-200); color: var(--at-color-body-tertiary); }
+    .cal-day[data-today="true"] { outline: 2px solid var(--at-color-info-200); outline-offset: -2px; }
+    .cal-event { display: block; width: 100%; text-align: left; border: 0; border-radius: var(--at-radius); padding: 2px 6px; margin-top: 4px; font-size: 11px; background: var(--at-color-info-50); color: var(--at-color-info-800); }
+    .cal-event[data-overdue="true"] { background: var(--at-color-error-100); color: var(--at-color-error-700); }
+    .cal-event[data-done="true"] { background: var(--at-color-primary-50); color: var(--at-color-body-tertiary); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: var(--at-space-4); padding: var(--at-space-4); border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-lg); background: var(--at-color-surface-50); }
+    .switch { width: 44px; height: 24px; border-radius: 999px; border: 0; background: var(--at-color-primary-100); position: relative; }
+    .switch[aria-pressed="true"] { background: var(--at-color-primary); }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+    .switch[aria-pressed="true"]::after { left: 23px; }
+    .warn-dot { display: block; margin-top: 4px; color: var(--at-color-warning-900); font-size: var(--at-font-size-xs); font-weight: var(--at-font-weight-medium); }
+    #tab-items table.at-table, #tab-tasks table.at-table { table-layout: auto; min-width: 980px; }
+    #tab-items table.at-table th, #tab-items table.at-table td,
+    #tab-tasks table.at-table th, #tab-tasks table.at-table td { width: auto; white-space: normal; }
+    .week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--at-space-3); padding: var(--at-space-4); }
+    .week-col { border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-lg); min-height: 220px; padding: var(--at-space-3); }
+    .day-view { padding: var(--at-space-6); }
+    .day-hero { display: flex; align-items: baseline; justify-content: space-between; gap: var(--at-space-4); margin-bottom: var(--at-space-6); }
+    .day-hero h3 { font-size: var(--at-font-size-2xl); color: var(--at-color-heading-primary); }
+    .day-hero p { margin: var(--at-space-1) 0 0; color: var(--at-color-body-tertiary); }
+    .day-section + .day-section { margin-top: var(--at-space-6); }
+    .day-section h4 {
+      font-family: var(--at-font-family-display); font-size: var(--at-font-size-sm);
+      font-weight: var(--at-font-weight-semibold); color: var(--at-color-heading-primary);
+      margin: 0 0 var(--at-space-3); display: flex; justify-content: space-between;
+    }
+    .day-row {
+      display: grid; grid-template-columns: 1fr 120px 140px 140px 160px;
+      gap: var(--at-space-3); align-items: center; width: 100%;
+      text-align: left; border: 1px solid var(--at-color-panel-border);
+      border-radius: var(--at-radius-lg); background: var(--at-color-surface-50);
+      padding: var(--at-space-4); margin-bottom: var(--at-space-3);
+    }
+    .day-row:hover { background: var(--at-color-panel-item-hover); }
+    .day-row[data-overdue="true"] { border-color: var(--at-color-error-200); background: var(--at-color-error-50); }
+    .day-row strong { display: block; color: var(--at-color-heading-primary); }
+    .day-row small { color: var(--at-color-body-tertiary); }
+    .day-empty { padding: var(--at-space-8); text-align: center; color: var(--at-color-body-tertiary); }
+    .history-item { width: 100%; text-align: left; border: 1px solid var(--at-color-panel-border); border-radius: var(--at-radius-lg); background: var(--at-color-surface-50); padding: var(--at-space-4); margin-bottom: var(--at-space-3); }
+    .history-item:hover { background: var(--at-color-panel-item-hover); }
+    .history-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--at-space-4); margin-top: var(--at-space-3); }
+    .history-meta dt { color: var(--at-color-body-tertiary); font-size: var(--at-font-size-xs); margin-bottom: 4px; }
+    .history-meta dd { margin: 0; color: var(--at-color-body-primary); font-weight: var(--at-font-weight-medium); }
+    #tab-compliance table.at-table, #tab-history table.at-table { table-layout: auto; min-width: 980px; }
+    #tab-compliance table.at-table th, #tab-compliance table.at-table td,
+    #tab-history table.at-table th, #tab-history table.at-table td { width: auto; white-space: normal; }
+    @media (max-width: 1024px) { .at-sidebar { display: none; } .kpi-grid, .board { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) {
+      .at-content { padding: var(--at-space-4); }
+      .at-grid-2, .at-grid-3, .at-meta { grid-template-columns: 1fr; }
+      .at-page-head { flex-direction: column; }
+      .day-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="at-sidebar">
+      <div class="at-sidebar-logo">AMAL<span>I</span>TECH</div>
+      <nav aria-label="Main menu">
+        <button class="at-nav-item" type="button"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="at-nav-item" type="button"><i data-lucide="calendar-check"></i>Attendance</button>
+        <button class="at-nav-item" type="button"><i data-lucide="armchair"></i>Seating</button>
+        <button class="at-nav-item" type="button"><i data-lucide="file-text"></i>Request</button>
+        <button class="at-nav-item" type="button"><i data-lucide="users"></i>Visitors</button>
+        <button class="at-nav-item" type="button" aria-current="page"><i data-lucide="package"></i>Assets and Supplies</button>
+        <button class="at-nav-item" type="button"><i data-lucide="calendar-days"></i>Events</button>
+        <button class="at-nav-item" type="button"><i data-lucide="triangle-alert"></i>Incidents</button>
+        <div class="at-nav-spacer"></div>
+        <button class="at-nav-item" type="button"><i data-lucide="bell"></i>Notifications</button>
+        <button class="at-nav-item" type="button"><i data-lucide="settings"></i>Settings</button>
+        <button class="at-nav-item" type="button"><i data-lucide="circle-help"></i>Help &amp; Support</button>
+      </nav>
+    </aside>
+
+    <main class="at-main">
+      <header class="at-navbar">
+        <button class="at-office" type="button">
+          <span class="chev"><i data-lucide="chevron-left"></i></span>
+          <span class="at-office-name">Takoradi Office</span>
+        </button>
+        <div class="at-navbar-actions">
+          <button class="at-button" data-variant="icon" type="button" aria-label="Switch theme"><i data-lucide="moon"></i></button>
+          <span class="at-user"><span class="at-avatar">H</span>Huda <i data-lucide="chevron-down" style="width:16px;height:16px"></i></span>
+        </div>
+      </header>
+
+      <div class="at-content">
+        <div id="alert" class="at-alert is-hidden" role="status">
+          <i data-lucide="circle-check"></i><span id="alert-text"></span>
+        </div>
+
+        <section id="view-hub">
+          <div class="at-page-head">
+            <div>
+              <h1>Facility items</h1>
+              <p>Shared building infrastructure for Takoradi Office. History and compliance sit here, next to the inventory, calendar, and tasks. Employee devices stay on Assets.</p>
+            </div>
+            <div style="display:flex;gap:12px">
+              <button class="at-button" data-variant="outline" type="button" id="go-oneoff"><i data-lucide="calendar-plus"></i>One-off task</button>
+              <button class="at-button" data-variant="solid" type="button" id="go-item"><i data-lucide="plus"></i>Register facility item</button>
+            </div>
+          </div>
+          <div class="at-tabs" role="tablist">
+            <button class="at-tab" role="tab" aria-selected="true" data-tab="dashboard" type="button">Dashboard</button>
+            <button class="at-tab" role="tab" aria-selected="false" data-tab="calendar" type="button">Calendar</button>
+            <button class="at-tab" role="tab" aria-selected="false" data-tab="tasks" type="button">Tasks</button>
+            <button class="at-tab" role="tab" aria-selected="false" data-tab="items" type="button">Inventory</button>
+            <button class="at-tab" role="tab" aria-selected="false" data-tab="history" type="button">History</button>
+            <button class="at-tab" role="tab" aria-selected="false" data-tab="compliance" type="button">Compliance</button>
+          </div>
+          <div id="tab-dashboard"></div>
+          <div id="tab-calendar" class="is-hidden"></div>
+          <div id="tab-tasks" class="is-hidden"></div>
+          <div id="tab-items" class="is-hidden"></div>
+          <div id="tab-history" class="is-hidden"></div>
+          <div id="tab-compliance" class="is-hidden"></div>
+        </section>
+
+        <section id="view-item" class="at-create-page is-hidden">
+          <nav class="at-breadcrumb" aria-label="Breadcrumb">
+            <button type="button" data-goto="hub">Facility items</button>
+            <i data-lucide="chevron-right"></i>
+            <button type="button" data-goto="hub" data-opentab="items">Facility items</button>
+            <i data-lucide="chevron-right"></i>
+            <span aria-current="page" id="item-crumb">Register facility item</span>
+          </nav>
+          <div class="at-page-head">
+            <div>
+              <h1 id="item-title">Register facility item</h1>
+              <p>Shared building infrastructure for Takoradi Office. Laptops and monitors stay on Assets.</p>
+            </div>
+            <button class="at-button" data-variant="ghost" type="button" data-goto="hub" data-opentab="items"><i data-lucide="arrow-left"></i>Back to facility items</button>
+          </div>
+          <form id="item-form" novalidate>
+            <div class="at-card">
+              <div class="at-form-body">
+                <div class="at-grid-2">
+                  <div class="at-field">
+                    <label for="iname">Name <span class="req">*</span></label>
+                    <input class="at-control" id="iname" maxlength="80" placeholder="E.g. Roof HVAC Unit 2">
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="iname"></span>
+                  </div>
+                  <div class="at-field">
+                    <label for="itype">Type <span class="req">*</span></label>
+                    <select class="at-control" id="itype">
+                      <option value="">Select type</option>
+                      <option>HVAC</option><option>Elevator</option><option>Generator</option>
+                      <option>Fire System</option><option>Plumbing</option><option>Electrical</option><option>Other</option>
+                    </select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="itype"></span>
+                  </div>
+                </div>
+                <div class="at-grid-3">
+                  <div class="at-field"><label for="imake">Make</label><input class="at-control" id="imake" placeholder="Daikin"></div>
+                  <div class="at-field"><label for="imodel">Model</label><input class="at-control" id="imodel" placeholder="VRV IV"></div>
+                  <div class="at-field">
+                    <label for="iserial">Serial number</label>
+                    <input class="at-control" id="iserial" placeholder="Optional, unique at this office">
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="iserial"></span>
+                  </div>
+                </div>
+                <div class="at-grid-3">
+                  <div class="at-field"><label for="iinstall">Installation date</label><input class="at-control" id="iinstall" type="date"></div>
+                  <div class="at-field"><label for="iwarranty">Warranty expiry</label><input class="at-control" id="iwarranty" type="date"></div>
+                  <div class="at-field">
+                    <label for="iinterval">Service interval (days) <span class="req">*</span></label>
+                    <input class="at-control" id="iinterval" type="number" min="1" placeholder="90">
+                    <span class="at-helpertext">Changing this does not move tasks already generated.</span>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="iinterval"></span>
+                  </div>
+                </div>
+                <div class="at-grid-3">
+                  <div class="at-field" style="margin-bottom:0"><label for="ioffice">Office</label><input class="at-control" id="ioffice" value="Takoradi Office" readonly></div>
+                  <div class="at-field" style="margin-bottom:0">
+                    <label for="ifloor">Floor <span class="req">*</span></label>
+                    <select class="at-control" id="ifloor"><option value="">Select floor</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="ifloor"></span>
+                  </div>
+                  <div class="at-field" style="margin-bottom:0">
+                    <label for="izone">Zone <span class="req">*</span></label>
+                    <select class="at-control" id="izone"><option value="">Select zone</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="izone"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="at-form-actions">
+                <button class="at-button" data-variant="outline" type="button" data-goto="hub" data-opentab="items">Cancel</button>
+                <button class="at-button" data-variant="solid" type="submit" id="item-save">Save facility item</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section id="view-oneoff" class="at-create-page is-hidden">
+          <nav class="at-breadcrumb" aria-label="Breadcrumb">
+            <button type="button" data-goto="hub">Facility items</button>
+            <i data-lucide="chevron-right"></i>
+            <span aria-current="page">One-off task</span>
+          </nav>
+          <div class="at-page-head">
+            <div>
+              <h1>Create one-off task</h1>
+              <p>Unscheduled work on a registered item. This does not change the recurring interval.</p>
+            </div>
+            <button class="at-button" data-variant="ghost" type="button" data-goto="hub"><i data-lucide="arrow-left"></i>Back</button>
+          </div>
+          <form id="oneoff-form" novalidate>
+            <div class="at-card">
+              <div class="at-form-body">
+                <div class="at-field">
+                  <label for="otitle">Task name <span class="req">*</span></label>
+                  <input class="at-control" id="otitle" placeholder="Inspect rooftop HVAC after power cut">
+                  <span class="at-helpertext is-hidden" data-color="danger" data-err="otitle"></span>
+                </div>
+                <div class="at-grid-2">
+                  <div class="at-field">
+                    <label for="oitem">Facility item <span class="req">*</span></label>
+                    <select class="at-control" id="oitem"><option value="">Select an active item</option></select>
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="oitem"></span>
+                  </div>
+                  <div class="at-field">
+                    <label for="odue">Due date <span class="req">*</span></label>
+                    <input class="at-control" id="odue" type="date">
+                    <span class="at-helpertext is-hidden" data-color="danger" data-err="odue"></span>
+                  </div>
+                </div>
+                <div class="at-field" style="margin-bottom:0">
+                  <label for="onotes">Scope</label>
+                  <textarea class="at-control" id="onotes" placeholder="What should be done"></textarea>
+                </div>
+              </div>
+              <div class="at-form-actions">
+                <button class="at-button" data-variant="outline" type="button" data-goto="hub">Cancel</button>
+                <button class="at-button" data-variant="solid" type="submit">Create task</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="at-overlay is-hidden" data-placement="end" id="drawer-overlay">
+    <aside class="at-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="at-drawer-header">
+        <h3 id="drawer-title"></h3>
+        <button class="at-button" data-variant="icon" type="button" data-close="drawer-overlay" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="at-drawer-items" id="drawer-body"></div>
+      <div class="at-drawer-footer" id="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <div class="at-overlay is-hidden" id="confirm-overlay">
+    <div class="at-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="at-modal-header"><h3 id="confirm-title">Deactivate facility item</h3>
+        <button class="at-button" data-variant="icon" type="button" data-close="confirm-overlay" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="at-modal-body"><p id="confirm-text" style="margin:0"></p></div>
+      <div class="at-modal-footer">
+        <button class="at-button" data-variant="outline" type="button" data-close="confirm-overlay">Cancel</button>
+        <button class="at-button" data-variant="outline" data-color="danger" type="button" id="confirm-go">Deactivate</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TODAY = "2026-10-15";
+    const ACTOR = "Huda";
+    const FLOORS = ["Ground Floor", "1st Floor", "2nd Floor", "3rd Floor"];
+    const ZONES = ["Zone A", "Zone B", "Zone C", "Reception", "Meeting rooms"];
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const STATUS_COLOR = { Pending: "warning", Assigned: "info", "In Progress": "warning", Completed: "gray" };
+    const $ = (id) => document.getElementById(id);
+    const icons = () => window.lucide && window.lucide.createIcons();
+    const formatDate = (iso) => { if (!iso) return "—"; const [y,m,d] = iso.split("-"); return `${Number(d)} ${MONTHS[Number(m)-1]} ${y}`; };
+    const daysUntil = (iso) => Math.round((new Date(iso + "T00:00:00") - new Date(TODAY + "T00:00:00")) / 86400000);
+    const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); };
+    const nowLabel = () => "15 Oct 2026, " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const badge = (color, label) => `<span class="at-badge" data-color="${color}">${label}</span>`;
+    const isOverdue = (t) => t.status !== "Completed" && t.due < TODAY;
+    const displayStatus = (t) => t.status === "Pending" && t.assignee ? "Assigned" : t.status;
+    const HISTORY_COLOR = { Completed: "gray", "Completed Late": "warning", "In Progress": "warning", Missed: "danger", Pending: "warning", Assigned: "info" };
+    function historyLabel(t) {
+      if (t.status === "Completed") return (t.completed && t.completed > t.due) ? "Completed Late" : "Completed";
+      if (t.status === "In Progress") return "In Progress";
+      if (t.due < TODAY) return "Missed";
+      return displayStatus(t);
+    }
+    function assigneeName(t) {
+      if (!t.assignee) return "Unassigned";
+      return t.assignee.kind === "vendor" ? t.assignee.company : t.assignee.name;
+    }
+    const warrantyWarn = (item) => item.warranty && daysUntil(item.warranty) <= 30;
+
+    const people = [
+      { name: "Ama Serwaa", email: "ama.serwaa@amalitech.com" },
+      { name: "Kofi Mensah", email: "kofi.mensah@amalitech.com" }
+    ];
+    const vendors = [
+      { company: "CoolAir Systems", contact: "Kojo Owusu", email: "kojo@coolair.com", category: "HVAC" },
+      { company: "LiftCare Ghana", contact: "Efua Danso", email: "efua@liftcare.com", category: "Elevator" }
+    ];
+
+    let items = [
+      { id: "FI-001", name: "Roof HVAC Unit 2", type: "HVAC", make: "Daikin", model: "VRV IV", serial: "HVAC-TKD-014",
+        install: "2026-01-08", warranty: "2026-10-22", interval: 90, floor: "2nd Floor", zone: "Zone B",
+        active: true, recurring: true },
+      { id: "FI-002", name: "Passenger Elevator A", type: "Elevator", make: "Schindler", model: "3300", serial: "ELV-TKD-001",
+        install: "2024-03-12", warranty: "2027-03-12", interval: 180, floor: "Ground Floor", zone: "Reception",
+        active: true, recurring: true },
+      { id: "FI-003", name: "Backup Generator", type: "Generator", make: "Cummins", model: "C110D5", serial: "GEN-TKD-003",
+        install: "2025-06-01", warranty: "2026-06-01", interval: 60, floor: "Ground Floor", zone: "Zone C",
+        active: true, recurring: true },
+      { id: "FI-004", name: "Fire Alarm Panel", type: "Fire System", make: "Honeywell", model: "NFS2-640", serial: "FIRE-TKD-007",
+        install: "2023-11-20", warranty: "2028-11-20", interval: 365, floor: "Ground Floor", zone: "Reception",
+        active: true, recurring: false },
+      { id: "FI-005", name: "Old Chiller", type: "HVAC", make: "Carrier", model: "30XA", serial: "HVAC-TKD-002",
+        install: "2019-04-01", warranty: "2022-04-01", interval: 90, floor: "1st Floor", zone: "Zone A",
+        active: false, recurring: false },
+      { id: "FI-006", name: "Main Electrical Riser", type: "Electrical", make: "Schneider", model: "Prisma", serial: "ELC-TKD-009",
+        install: "2022-02-14", warranty: "2027-02-14", interval: 180, floor: "Ground Floor", zone: "Zone A",
+        active: true, recurring: true }
+    ];
+    let tasks = [
+      { id: "MT-1041", itemId: "FI-001", title: "Quarterly HVAC service", due: "2026-10-06", status: "Pending",
+        kind: "recurring", notes: "", hours: 0, assignee: null,
+        activity: [{ text: "Generated from the 90-day schedule after installation on 8 Jan 2026.", at: "8 Apr 2026, 00:00" }] },
+      { id: "MT-1048", itemId: "FI-002", title: "Biannual elevator inspection", due: "2026-10-15", status: "Pending",
+        kind: "recurring", notes: "", hours: 0,
+        assignee: { kind: "internal", name: "Ama Serwaa", email: "ama.serwaa@amalitech.com" },
+        activity: [
+          { text: "Generated from the 180-day schedule.", at: "12 Sep 2026, 00:00" },
+          { text: "Assigned to Ama Serwaa by Huda.", at: "6 Oct 2026, 09:12" }] },
+      { id: "MT-1033", itemId: "FI-003", title: "Generator load-bank test", due: "2026-10-03", status: "In Progress",
+        kind: "recurring", notes: "Fuel filter replaced. Load test booked for tomorrow.", hours: 2.5,
+        assignee: { kind: "vendor", company: "CoolAir Systems", name: "Kojo Owusu", email: "kojo@coolair.com" },
+        activity: [
+          { text: "Generated from the 60-day schedule.", at: "1 Aug 2026, 00:00" },
+          { text: "Assigned to CoolAir Systems by Huda.", at: "1 Oct 2026, 11:04" },
+          { text: "Kofi Mensah moved status from Pending to In Progress. 2.5 hours logged.", at: "7 Oct 2026, 16:40" }] },
+      { id: "MT-1102", itemId: "FI-004", title: "Panel battery replacement", due: "2026-10-20", status: "Pending",
+        kind: "one-off", notes: "Batteries are past the manufacturer date.", hours: 0, assignee: null,
+        activity: [{ text: "One-off task created by Huda.", at: "5 Oct 2026, 14:18" }] },
+      { id: "MT-0990", itemId: "FI-001", title: "Quarterly HVAC service", due: "2026-07-08", status: "Completed",
+        kind: "recurring", notes: "Coils cleaned. Next task generated from this completion date.", hours: 3,
+        assignee: { kind: "internal", name: "Kofi Mensah", email: "kofi.mensah@amalitech.com" },
+        completed: "2026-07-10",
+        activity: [{ text: "Kofi Mensah marked Completed. Next task due 8 Oct 2026.", at: "10 Jul 2026, 15:02" }] },
+      { id: "MT-1110", itemId: "FI-001", title: "Filter and coil check", due: "2026-10-08", status: "Pending",
+        kind: "one-off", notes: "After the power cut on 7 Oct.", hours: 0,
+        assignee: { kind: "internal", name: "Ama Serwaa", email: "ama.serwaa@amalitech.com" },
+        activity: [{ text: "One-off task created and assigned to Ama Serwaa by Huda.", at: "7 Oct 2026, 17:10" }] },
+      { id: "MT-1111", itemId: "FI-006", title: "Riser thermal scan", due: "2026-10-08", status: "Pending",
+        kind: "recurring", notes: "", hours: 0, assignee: null,
+        activity: [{ text: "Generated from the 180-day schedule.", at: "14 Apr 2026, 00:00" }] },
+      { id: "MT-0880", itemId: "FI-002", title: "Biannual elevator inspection", due: "2026-04-12", status: "Completed",
+        kind: "recurring", notes: "Doors and brakes passed. Next task generated from this completion date.", hours: 4,
+        assignee: { kind: "vendor", company: "LiftCare Ghana", name: "Efua Danso", email: "efua@liftcare.com" },
+        completed: "2026-04-10",
+        activity: [{ text: "Efua Danso marked Completed on time.", at: "10 Apr 2026, 11:20" }] },
+      { id: "MT-0871", itemId: "FI-004", title: "Annual fire panel service", due: "2025-11-20", status: "Completed",
+        kind: "recurring", notes: "Batteries and sounders tested.", hours: 2,
+        assignee: { kind: "internal", name: "Kofi Mensah", email: "kofi.mensah@amalitech.com" },
+        completed: "2025-11-18",
+        activity: [{ text: "Kofi Mensah marked Completed on time.", at: "18 Nov 2025, 16:05" }] }
+    ];
+    let historyItemId = "FI-001";
+    let report = null;
+
+    let tab = "dashboard", calCursor = "2026-10-01", calMode = "month", editingItem = null, activeTask = null;
+    let assignMode = "internal", pickedAssignee = null, pendingDeactivate = null;
+
+    function notify(message) {
+      $("alert-text").textContent = message;
+      $("alert").classList.remove("is-hidden");
+    }
+    function showView(name) {
+      ["hub","item","oneoff"].forEach((v) => $("view-" + v).classList.toggle("is-hidden", name !== v));
+      window.scrollTo({ top: 0 });
+      icons();
+    }
+    function openTab(name) {
+      tab = name;
+      document.querySelectorAll(".at-tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"));
+      ["dashboard","calendar","tasks","items","history","compliance"].forEach((t) => $("tab-" + t).classList.toggle("is-hidden", t !== name));
+      render();
+    }
+    function itemById(id) { return items.find((i) => i.id === id); }
+    function nextId(prefix, list) {
+      const max = list.reduce((n, row) => Math.max(n, Number(String(row.id).split("-")[1]) || 0), 1000);
+      return prefix + "-" + String(max + 1);
+    }
+
+    function render() {
+      renderDashboard(); renderCalendar(); renderTasks(); renderItems(); renderHistory(); renderCompliance();
+      icons();
+      if (activeTask && !$("drawer-overlay").classList.contains("is-hidden")) renderDrawer();
+    }
+
+    function renderDashboard() {
+      const open = tasks.filter((t) => t.status !== "Completed").sort((a,b) => (isOverdue(b) - isOverdue(a)) || a.due.localeCompare(b.due));
+      const overdue = open.filter(isOverdue);
+      const groups = { Pending: [], "In Progress": [], Assigned: [] };
+      open.forEach((t) => {
+        const s = displayStatus(t);
+        (groups[s] || groups.Pending).push(t);
+      });
+      $("tab-dashboard").innerHTML = `
+        <dl class="kpi-grid">
+          <div class="kpi"><dt>Open tasks</dt><dd>${open.length}</dd></div>
+          <div class="kpi" data-tone="danger"><dt>Overdue</dt><dd>${overdue.length}</dd></div>
+          <div class="kpi"><dt>Active items</dt><dd>${items.filter((i)=>i.active).length}</dd></div>
+          <div class="kpi"><dt>Warranties in 30 days</dt><dd>${items.filter((i)=>i.active && warrantyWarn(i)).length}</dd></div>
+        </dl>
+        <p class="at-helpertext" style="margin:0 0 16px">Overdue tasks sit at the top of each column and use a red card. Status still follows Pending → In Progress → Completed.</p>
+        <div class="board">
+          ${[["Pending","Pending"],["Assigned","Assigned — still Pending"],["In Progress","In Progress"]].map(([key,label]) => `
+            <section class="board-col">
+              <h2>${label}<span>${groups[key].length}</span></h2>
+              <ul>${groups[key].map(card).join("") || `<li class="at-helpertext" style="padding:12px">None</li>`}</ul>
+            </section>`).join("")}
+        </div>`;
+    }
+    function card(t) {
+      const item = itemById(t.itemId);
+      const overdue = isOverdue(t);
+      return `<li><button type="button" class="task-card" data-overdue="${overdue}" data-open="${t.id}">
+        <strong>${t.title}</strong>
+        <small>${item ? item.name : t.itemId} · ${item ? item.type : ""}</small>
+        <span class="row">${overdue ? badge("danger","Overdue") : ""} ${badge(STATUS_COLOR[displayStatus(t)], displayStatus(t))}<small>Due ${formatDate(t.due)}</small></span>
+        <small>${t.assignee ? (t.assignee.kind === "vendor" ? t.assignee.company : t.assignee.name) : "Unassigned"}</small>
+      </button></li>`;
+    }
+
+    function renderCalendar() {
+      const cursor = new Date(calCursor + "T00:00:00");
+      const label = calMode === "day" ? formatDate(calCursor) : `${MONTHS[cursor.getMonth()]} ${cursor.getFullYear()}`;
+      $("tab-calendar").innerHTML = `
+        <div class="at-card">
+          <div class="cal-toolbar">
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="at-button" data-variant="icon" type="button" id="cal-prev" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+              <strong>${label}</strong>
+              <button class="at-button" data-variant="icon" type="button" id="cal-next" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+            </div>
+            <div class="at-segment" id="cal-mode">
+              <button type="button" data-mode="day" aria-pressed="${calMode==="day"}">Day</button>
+              <button type="button" data-mode="week" aria-pressed="${calMode==="week"}">Week</button>
+              <button type="button" data-mode="month" aria-pressed="${calMode==="month"}">Month</button>
+            </div>
+          </div>
+          ${calMode === "month" ? monthGrid(cursor) : calMode === "week" ? weekGrid(cursor) : dayList(calCursor)}
+        </div>`;
+      $("cal-prev").onclick = () => shiftCal(-1);
+      $("cal-next").onclick = () => shiftCal(1);
+      $("cal-mode").onclick = (e) => {
+        const m = e.target.closest("[data-mode]")?.dataset.mode;
+        if (m) { calMode = m; renderCalendar(); icons(); }
+      };
+    }
+    function shiftCal(dir) {
+      const d = new Date(calCursor + "T00:00:00");
+      if (calMode === "month") d.setMonth(d.getMonth() + dir);
+      else d.setDate(d.getDate() + dir * (calMode === "week" ? 7 : 1));
+      calCursor = d.toISOString().slice(0,10);
+      renderCalendar(); icons();
+    }
+    function tasksOn(iso) { return tasks.filter((t) => t.due === iso); }
+    function eventBtn(t) {
+      const item = itemById(t.itemId);
+      return `<button type="button" class="cal-event" data-overdue="${isOverdue(t)}" data-done="${t.status==="Completed"}" data-open="${t.id}">${item ? item.name : t.title} · ${displayStatus(t)}</button>`;
+    }
+    function monthGrid(cursor) {
+      const start = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+      const pad = start.getDay();
+      const first = new Date(start); first.setDate(1 - pad);
+      let cells = DOW.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < 42; i++) {
+        const day = new Date(first); day.setDate(first.getDate() + i);
+        const iso = day.toISOString().slice(0,10);
+        const muted = day.getMonth() !== cursor.getMonth();
+        cells += `<div class="cal-day" data-muted="${muted}" data-today="${iso===TODAY}"><div>${day.getDate()}</div>${tasksOn(iso).map(eventBtn).join("")}</div>`;
+      }
+      return `<div class="cal-grid">${cells}</div>`;
+    }
+    function weekGrid(cursor) {
+      const start = new Date(cursor); start.setDate(cursor.getDate() - cursor.getDay());
+      return `<div class="week-grid">${[0,1,2,3,4,5,6].map((i) => {
+        const d = new Date(start); d.setDate(start.getDate() + i);
+        const iso = d.toISOString().slice(0,10);
+        return `<div class="week-col"><strong>${DOW[i]} ${d.getDate()}</strong>${tasksOn(iso).map(eventBtn).join("") || "<small class='at-helpertext'>None</small>"}</div>`;
+      }).join("")}</div>`;
+    }
+    function dayList(iso) {
+      const dueToday = tasksOn(iso).sort((a,b) => (isOverdue(b) - isOverdue(a)) || a.title.localeCompare(b.title));
+      const overdueOpen = iso === TODAY
+        ? tasks.filter((t) => isOverdue(t) && t.due !== iso).sort((a,b) => a.due.localeCompare(b.due))
+        : [];
+      const d = new Date(iso + "T00:00:00");
+      const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()];
+      return `<div class="day-view">
+        <div class="day-hero">
+          <div>
+            <h3>${weekday}</h3>
+            <p>${formatDate(iso)}${iso === TODAY ? " · Today" : ""}</p>
+          </div>
+          <span class="at-helpertext" style="margin:0">Each row shows item name, type, due date, and status. Overdue stays red.</span>
+        </div>
+        ${overdueOpen.length ? `
+          <section class="day-section">
+            <h4>Overdue, still open <span>${overdueOpen.length}</span></h4>
+            ${overdueOpen.map(dayRow).join("")}
+          </section>` : ""}
+        <section class="day-section">
+          <h4>Due this day <span>${dueToday.length}</span></h4>
+          ${dueToday.map(dayRow).join("") || `<p class="day-empty">No maintenance tasks due ${formatDate(iso)}.</p>`}
+        </section>
+      </div>`;
+    }
+    function dayRow(t) {
+      const item = itemById(t.itemId);
+      const overdue = isOverdue(t);
+      return `<button type="button" class="day-row" data-overdue="${overdue}" data-open="${t.id}">
+        <span><strong>${item ? item.name : t.title}</strong><small>${t.title}</small></span>
+        <span>${item ? item.type : "—"}</span>
+        <span>${formatDate(t.due)}</span>
+        <span>${overdue ? badge("danger","Overdue") : ""} ${badge(STATUS_COLOR[displayStatus(t)], displayStatus(t))}</span>
+        <span><small>${t.assignee ? (t.assignee.kind === "vendor" ? t.assignee.company : t.assignee.name) : "Unassigned"}</small></span>
+      </button>`;
+    }
+
+    function renderTasks() {
+      const q = ($("tq")?.value || "").toLowerCase();
+      const st = $("tstatus")?.value || "";
+      const list = tasks.filter((t) =>
+        (!q || `${t.title} ${t.id} ${itemById(t.itemId)?.name || ""}`.toLowerCase().includes(q)) &&
+        (!st || displayStatus(t) === st || (st === "Overdue" && isOverdue(t)))
+      ).sort((a,b) => (isOverdue(b) - isOverdue(a)) || a.due.localeCompare(b.due));
+      $("tab-tasks").innerHTML = `
+        <div class="at-filters">
+          <div class="search-wrap at-input-icon"><i data-lucide="search"></i>
+            <input class="at-control" id="tq" type="search" placeholder="Search task, item or reference" value="${$("tq")?.value || ""}">
+          </div>
+          <select class="at-control" id="tstatus">
+            <option value="">All statuses</option><option>Pending</option><option>Assigned</option>
+            <option>In Progress</option><option>Completed</option><option>Overdue</option>
+          </select>
+        </div>
+        <div class="at-card">
+          <div class="at-table-toolbar"><h2>Maintenance tasks</h2></div>
+          <div class="at-table-scroll">
+            <table class="at-table">
+              <thead><tr>
+                <th>Task</th><th>Item</th><th>Type</th><th>Status</th><th>Due</th><th>Assignee</th><th>Kind</th><th><span class="at-sr-only">Open</span></th>
+              </tr></thead>
+              <tbody>${list.map((t) => {
+                const item = itemById(t.itemId);
+                return `<tr data-open="${t.id}">
+                  <td><span class="truncate">${t.title}</span><small class="cell-sub">${t.id}</small></td>
+                  <td>${item ? item.name : t.itemId}</td>
+                  <td>${item ? item.type : "—"}</td>
+                  <td>${isOverdue(t) ? badge("danger","Overdue") : ""} ${badge(STATUS_COLOR[displayStatus(t)], displayStatus(t))}</td>
+                  <td>${formatDate(t.due)}</td>
+                  <td>${t.assignee ? (t.assignee.kind === "vendor" ? t.assignee.company : t.assignee.name) : `<span style="color:var(--at-color-body-tertiary)">Unassigned</span>`}</td>
+                  <td>${t.kind === "recurring" ? "Recurring" : "One-off"}</td>
+                  <td></td>
+                </tr>`;
+              }).join("")}</tbody>
+            </table>
+          </div>
+        </div>`;
+      $("tstatus").value = st;
+      $("tq").oninput = renderTasks;
+      $("tstatus").onchange = renderTasks;
+    }
+
+    function renderItems() {
+      const q = ($("iq")?.value || "").toLowerCase();
+      const type = $("itypef")?.value || "";
+      const state = $("istate")?.value || "active";
+      const list = items.filter((i) =>
+        (state === "all" || (state === "active" ? i.active : !i.active)) &&
+        (!type || i.type === type) &&
+        (!q || `${i.name} ${i.serial} ${i.type}`.toLowerCase().includes(q))
+      );
+      $("tab-items").innerHTML = `
+        <div class="at-filters">
+          <div class="search-wrap at-input-icon"><i data-lucide="search"></i>
+            <input class="at-control" id="iq" type="search" placeholder="Search name or serial" value="${$("iq")?.value || ""}">
+          </div>
+          <select class="at-control" id="itypef"><option value="">All types</option>
+            ${["HVAC","Elevator","Generator","Fire System","Plumbing","Electrical","Other"].map((t)=>`<option>${t}</option>`).join("")}
+          </select>
+          <select class="at-control" id="istate">
+            <option value="active">Active</option><option value="inactive">Deactivated</option><option value="all">All</option>
+          </select>
+        </div>
+        <div class="at-card">
+          <div class="at-table-toolbar"><h2>Facility inventory</h2>
+            <button class="at-button" data-variant="outline" data-size="sm" type="button" id="items-add"><i data-lucide="plus"></i>Register item</button>
+          </div>
+          <div class="at-table-scroll">
+            <table class="at-table">
+              <thead><tr>
+                <th>Item</th><th>Type</th><th>Interval</th><th>Schedule</th><th>Location</th><th>Warranty</th><th>Status</th><th><span class="at-sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody>${list.map((i) => {
+                const warn = warrantyWarn(i);
+                const days = i.warranty ? daysUntil(i.warranty) : null;
+                return `<tr data-item="${i.id}">
+                  <td><span class="truncate">${i.name}</span><small class="cell-sub">${i.serial || "No serial"} · ${i.make || ""} ${i.model || ""}</small></td>
+                  <td>${i.type}</td>
+                  <td>${i.interval} days</td>
+                  <td>${i.recurring && i.active ? badge("success","On") : badge("gray","Off")}</td>
+                  <td>${i.floor}<small class="cell-sub">${i.zone}</small></td>
+                  <td>${i.warranty ? `${formatDate(i.warranty)}${warn ? `<span class="warn-dot">${days < 0 ? "Expired" : days + " days left"}</span>` : ""}` : "—"}</td>
+                  <td>${i.active ? badge("success","Active") : badge("gray","Deactivated")}</td>
+                  <td><button class="at-button" data-variant="icon" type="button" data-imenu="${i.id}" aria-label="Actions for ${i.name}"><i data-lucide="ellipsis-vertical"></i></button></td>
+                </tr>`;
+              }).join("")}</tbody>
+            </table>
+          </div>
+        </div>`;
+      $("itypef").value = type; $("istate").value = state;
+      $("iq").oninput = renderItems; $("itypef").onchange = renderItems; $("istate").onchange = renderItems;
+      $("items-add").onclick = () => openItem();
+    }
+
+    function openHistory(id) {
+      historyItemId = id;
+      showView("hub");
+      openTab("history");
+    }
+
+    function renderHistory() {
+      const host = $("tab-history"); if (!host) return;
+      const item = itemById(historyItemId);
+      const rows = tasks.filter((t) => t.itemId === historyItemId)
+        .sort((a,b) => (b.completed || b.due).localeCompare(a.completed || a.due));
+      host.innerHTML = `
+        <div class="at-filters">
+          <div class="at-field" style="margin:0;min-width:320px">
+            <label for="hitem">Facility item</label>
+            <select class="at-control" id="hitem">${items.map((i) => `<option value="${i.id}" ${i.id===historyItemId?"selected":""}>${i.name}</option>`).join("")}</select>
+          </div>
+        </div>
+        ${item ? `<div class="at-card" style="margin-bottom:16px"><div class="at-form-body">
+          <strong>${item.name}</strong>
+          <span class="at-helpertext" style="margin:4px 0 0">${item.type} · ${item.floor}, ${item.zone} · Serial ${item.serial || "none"} · Interval ${item.interval} days</span>
+        </div></div>` : ""}
+        <div class="at-card">
+          <div class="at-table-toolbar"><h2>Maintenance history</h2>
+            <span class="at-helpertext" style="margin:0">${rows.length} task${rows.length===1?"":"s"} · newest first</span>
+          </div>
+          <div class="at-form-body">
+            ${rows.map((t) => {
+              const label = historyLabel(t);
+              return `<article class="history-item">
+                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                  <div><strong>${t.title}</strong><small class="cell-sub">${t.id} · ${t.kind === "recurring" ? "Recurring" : "One-off"}</small></div>
+                  ${badge(HISTORY_COLOR[label] || "gray", label === "Completed" && t.completed ? `Completed ${formatDate(t.completed)}` : label)}
+                </div>
+                <dl class="history-meta">
+                  <div><dt>Scheduled</dt><dd>${formatDate(t.due)}</dd></div>
+                  <div><dt>Completed</dt><dd>${t.completed ? formatDate(t.completed) : "—"}</dd></div>
+                  <div><dt>Assignee</dt><dd>${assigneeName(t)}</dd></div>
+                  <div><dt>Hours logged</dt><dd>${t.hours || 0}</dd></div>
+                </dl>
+                ${t.notes ? `<p class="at-helpertext" style="margin:12px 0 0">${t.notes}</p>` : ""}
+              </article>`;
+            }).join("") || `<p class="day-empty">No maintenance tasks for this item yet.</p>`}
+          </div>
+        </div>`;
+      $("hitem").onchange = (e) => { historyItemId = e.target.value; renderHistory(); icons(); };
+    }
+
+    function renderCompliance() {
+      const host = $("tab-compliance"); if (!host) return;
+      const from = $("cfrom")?.value || "2026-07-01";
+      const to = $("cto")?.value || TODAY;
+      const type = $("ctype")?.value || "";
+      const office = $("coffice")?.value || "Takoradi Office";
+      host.innerHTML = `
+        <div class="at-card" style="margin-bottom:16px">
+          <div class="at-form-body">
+            <p class="at-helpertext" style="margin:0 0 16px">Date range is required. Facilities Admin reports stay in this office. Super Admin can change location.</p>
+            <div class="at-grid-3">
+              <div class="at-field"><label for="cfrom">From <span class="req">*</span></label><input class="at-control" id="cfrom" type="date" value="${from}"></div>
+              <div class="at-field"><label for="cto">To <span class="req">*</span></label><input class="at-control" id="cto" type="date" value="${to}"></div>
+              <div class="at-field"><label for="coffice">Location</label>
+                <select class="at-control" id="coffice" disabled><option>Takoradi Office</option><option>Accra Office</option></select>
+                <span class="at-helpertext">Locked to ${office}.</span>
+              </div>
+            </div>
+            <div class="at-grid-2">
+              <div class="at-field" style="margin-bottom:0"><label for="ctype">Item type</label>
+                <select class="at-control" id="ctype"><option value="">All types</option>
+                  ${["HVAC","Elevator","Generator","Fire System","Plumbing","Electrical","Other"].map((t)=>`<option ${t===type?"selected":""}>${t}</option>`).join("")}
+                </select>
+              </div>
+              <div class="at-field" style="margin-bottom:0;display:flex;align-items:flex-end;gap:12px">
+                <button class="at-button" data-variant="solid" type="button" id="c-run">Generate report</button>
+                <button class="at-button" data-variant="outline" type="button" id="c-csv" ${report ? "" : "disabled"}>Export CSV</button>
+              </div>
+            </div>
+            <span class="at-helpertext is-hidden" data-color="danger" id="cerr"></span>
+          </div>
+        </div>
+        <div id="c-results">${report ? reportHtml(report) : `<p class="day-empty">Set a date range and generate the compliance report.</p>`}</div>`;
+      $("cfrom").value = from; $("cto").value = to; $("ctype").value = type;
+      $("c-run").onclick = () => {
+        const err = $("cerr");
+        if (!$("cfrom").value || !$("cto").value) { err.textContent = "Date range is required."; err.classList.remove("is-hidden"); return; }
+        if ($("cfrom").value > $("cto").value) { err.textContent = "From must be on or before To."; err.classList.remove("is-hidden"); return; }
+        report = buildReport($("cfrom").value, $("cto").value, $("ctype").value);
+        notify(`Compliance report ready for ${formatDate($("cfrom").value)} to ${formatDate($("cto").value)}.`);
+        renderCompliance();
+      };
+      $("c-csv").onclick = () => { if (report) exportCsv(report); };
+    }
+
+    function buildReport(from, to, type) {
+      const inRange = tasks.filter((t) => t.due >= from && t.due <= to && (!type || itemById(t.itemId)?.type === type));
+      const itemIds = [...new Set(inRange.map((t) => t.itemId))];
+      const rows = itemIds.map((id) => {
+        const item = itemById(id);
+        const list = inRange.filter((t) => t.itemId === id);
+        const labels = list.map(historyLabel);
+        return {
+          item, list,
+          scheduled: list.length,
+          onTime: labels.filter((l) => l === "Completed").length,
+          late: labels.filter((l) => l === "Completed Late").length,
+          missed: labels.filter((l) => l === "Missed").length,
+          open: labels.filter((l) => l === "In Progress" || l === "Pending" || l === "Assigned").length
+        };
+      });
+      return { from, to, type, office: "Takoradi Office", tasks: inRange, rows };
+    }
+
+    function reportHtml(r) {
+      const tot = r.rows.reduce((a, row) => ({
+        scheduled: a.scheduled + row.scheduled, onTime: a.onTime + row.onTime,
+        late: a.late + row.late, missed: a.missed + row.missed
+      }), { scheduled: 0, onTime: 0, late: 0, missed: 0 });
+      return `
+        <dl class="kpi-grid">
+          <div class="kpi"><dt>Scheduled</dt><dd>${tot.scheduled}</dd></div>
+          <div class="kpi"><dt>Completed on time</dt><dd>${tot.onTime}</dd></div>
+          <div class="kpi"><dt>Completed late</dt><dd>${tot.late}</dd></div>
+          <div class="kpi" data-tone="danger"><dt>Missed</dt><dd>${tot.missed}</dd></div>
+        </dl>
+        <div class="at-card">
+          <div class="at-table-toolbar"><h2>By facility item</h2>
+            <span class="at-helpertext" style="margin:0">${formatDate(r.from)} – ${formatDate(r.to)} · ${r.office}${r.type ? " · " + r.type : ""}</span>
+          </div>
+          <div class="at-table-scroll">
+            <table class="at-table">
+              <thead><tr><th>Item</th><th>Type</th><th>Scheduled</th><th>On time</th><th>Late</th><th>Missed</th><th>Open</th></tr></thead>
+              <tbody>${r.rows.map((row) => `<tr data-history="${row.item.id}">
+                <td>${row.item.name}</td><td>${row.item.type}</td><td>${row.scheduled}</td>
+                <td>${row.onTime}</td><td>${row.late}</td><td>${row.missed}</td><td>${row.open}</td>
+              </tr>`).join("")}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function exportCsv(r) {
+      const header = ["Task ID","Task name","Item","Type","Office","Floor","Zone","Scheduled date","Completion date","Outcome","Assignee","Hours","Notes","Kind"];
+      const lines = r.tasks.map((t) => {
+        const item = itemById(t.itemId);
+        const cells = [t.id, t.title, item?.name || "", item?.type || "", "Takoradi Office", item?.floor || "", item?.zone || "", t.due, t.completed || "", historyLabel(t), assigneeName(t), t.hours || 0, (t.notes || "").replace(/"/g, '""'), t.kind];
+        return cells.map((c) => `"${c}"`).join(",");
+      });
+      const blob = new Blob([[header.join(","), ...lines].join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `AOMS-maintenance-compliance-${r.from}-to-${r.to}.csv`;
+      a.click();
+      notify("CSV downloaded. One row per maintenance task.");
+    }
+
+    function openItem(id) {
+      editingItem = id ? itemById(id) : null;
+      $("item-crumb").textContent = $("item-title").textContent = editingItem ? "Edit facility item" : "Register facility item";
+      $("item-save").textContent = editingItem ? "Save changes" : "Save facility item";
+      $("iname").value = editingItem?.name || "";
+      $("itype").value = editingItem?.type || "";
+      $("imake").value = editingItem?.make || "";
+      $("imodel").value = editingItem?.model || "";
+      $("iserial").value = editingItem?.serial || "";
+      $("iinstall").value = editingItem?.install || "";
+      $("iwarranty").value = editingItem?.warranty || "";
+      $("iinterval").value = editingItem?.interval || "";
+      $("ifloor").value = editingItem?.floor || "";
+      $("izone").value = editingItem?.zone || "";
+      document.querySelectorAll("[data-err]").forEach((n) => n.classList.add("is-hidden"));
+      showView("item");
+    }
+
+    function askDeactivate(id) {
+      pendingDeactivate = id;
+      const item = itemById(id);
+      $("confirm-text").textContent = `${item.name} stays in history and is removed from the calendar, assignment pickers, and future schedule generation.`;
+      $("confirm-overlay").classList.remove("is-hidden");
+    }
+
+    function toggleSchedule(id) {
+      const item = itemById(id);
+      if (!item.active) { notify("Reactivate the item before turning the schedule on."); return; }
+      item.recurring = !item.recurring;
+      if (item.recurring) {
+        const due = addDays(item.install || TODAY, item.interval);
+        const exists = tasks.some((t) => t.itemId === item.id && t.kind === "recurring" && t.status !== "Completed");
+        if (!exists) {
+          tasks.unshift({
+            id: nextId("MT", tasks), itemId: item.id, title: `Scheduled ${item.type.toLowerCase()} service`,
+            due, status: "Pending", kind: "recurring", notes: "", hours: 0, assignee: null,
+            activity: [{ text: `Recurring schedule enabled by ${ACTOR}. First task due ${formatDate(due)} (install date + ${item.interval} days).`, at: nowLabel() }]
+          });
+        }
+        notify(`Schedule on for ${item.name}. First open task uses installation date plus ${item.interval} days.`);
+      } else notify(`Schedule off for ${item.name}. Existing tasks stay.`);
+      render();
+    }
+
+    function openDrawer(id) {
+      activeTask = tasks.find((t) => t.id === id);
+      assignMode = activeTask?.assignee?.kind === "vendor" ? "vendor" : "internal";
+      pickedAssignee = null;
+      $("drawer-overlay").classList.remove("is-hidden");
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const t = activeTask; if (!t) return;
+      const item = itemById(t.itemId);
+      const next = t.status === "Pending" ? "In Progress" : t.status === "In Progress" ? "Completed" : null;
+      $("drawer-title").textContent = t.id;
+      $("drawer-body").innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          ${isOverdue(t) ? badge("danger","Overdue") : ""}
+          ${badge(STATUS_COLOR[displayStatus(t)], displayStatus(t))}
+          ${badge("gray", t.kind === "recurring" ? "Recurring" : "One-off")}
+        </div>
+        <h3 style="font-family:var(--at-font-family-display);font-size:var(--at-font-size-xl);color:var(--at-color-heading-primary)">${t.title}</h3>
+        <dl class="at-meta" style="margin-top:20px">
+          <div><dt>Item</dt><dd>${item ? item.name : t.itemId}</dd></div>
+          <div><dt>Type</dt><dd>${item ? item.type : "—"}</dd></div>
+          <div><dt>Due</dt><dd>${formatDate(t.due)}</dd></div>
+          <div><dt>Location</dt><dd>${item ? item.floor + " · " + item.zone : "—"}</dd></div>
+          <div><dt>Assignee</dt><dd>${t.assignee ? (t.assignee.kind === "vendor" ? t.assignee.company : t.assignee.name) : "Unassigned"}</dd></div>
+          <div><dt>Hours logged</dt><dd>${t.hours || 0}</dd></div>
+        </dl>
+        ${t.notes ? `<h4 class="at-section-title">Latest note</h4><p style="margin:0">${t.notes}</p>` : ""}
+        ${item ? `<div class="toggle-row" style="margin-top:20px">
+          <div><strong>Recurring schedule</strong><span class="at-helpertext" style="margin:4px 0 0">Uses the ${item.interval}-day interval. Completing a recurring task creates the next one from the completion date.</span></div>
+          <button class="switch" type="button" aria-pressed="${item.recurring && item.active}" id="sched-switch" ${item.active ? "" : "disabled"} aria-label="Toggle recurring schedule"></button>
+        </div>` : ""}
+        <h4 class="at-section-title">${t.assignee ? "Reassign" : "Assign"}</h4>
+        <span class="at-helpertext">Internal user or a vendor from the registry. The new owner is emailed the task, item, due date, and location.</span>
+        <div class="at-segment" id="assign-toggle">
+          <button type="button" data-mode="internal" aria-pressed="${assignMode==="internal"}">Internal user</button>
+          <button type="button" data-mode="vendor" aria-pressed="${assignMode==="vendor"}">Vendor</button>
+        </div>
+        <div class="at-field" style="margin-top:16px">
+          <label for="assign-q">${assignMode==="internal" ? "Search by name or email" : "Search active vendors at this office"}</label>
+          <div class="at-input-icon"><i data-lucide="search"></i>
+            <input class="at-control" id="assign-q" type="search" placeholder="${assignMode==="internal" ? "Name or email" : "Company"}">
+          </div>
+          <div class="at-listbox" id="assign-results"></div>
+        </div>
+        ${next ? `
+          <h4 class="at-section-title">Update status</h4>
+          <span class="at-helpertext">Forward only: Pending → In Progress → Completed.</span>
+          <div class="at-field"><label for="prog-note">Progress note</label><textarea class="at-control" id="prog-note" placeholder="What changed"></textarea></div>
+          <div class="at-field"><label for="prog-hours">Hours spent</label><input class="at-control" id="prog-hours" type="number" min="0" step="0.5" placeholder="0"></div>
+        ` : `<p class="at-helpertext">This task is Completed. ${t.kind === "recurring" ? "The next recurring task was generated from the completion date plus the interval." : ""}</p>`}
+        <h4 class="at-section-title">Activity</h4>
+        <ul class="at-timeline">${[...t.activity].reverse().map((a) => `<li>${a.text}<time>${a.at}</time></li>`).join("")}</ul>`;
+      $("drawer-footer").innerHTML = `
+        ${t.assignee && t.status !== "Completed" ? `<button class="at-button" data-variant="outline" type="button" id="do-assign">${t.assignee ? "Reassign" : "Assign"}</button>` : `<button class="at-button" data-variant="solid" type="button" id="do-assign">${t.assignee ? "Reassign" : "Assign"}</button>`}
+        ${next ? `<button class="at-button" data-variant="solid" type="button" id="do-status">Move to ${next}</button>` : ""}`;
+      fillAssign("");
+      $("assign-q").oninput = (e) => fillAssign(e.target.value);
+      $("assign-toggle").onclick = (e) => {
+        const m = e.target.closest("[data-mode]")?.dataset.mode;
+        if (!m || m === assignMode) return;
+        assignMode = m; pickedAssignee = null; renderDrawer();
+      };
+      $("sched-switch")?.addEventListener("click", () => { toggleSchedule(item.id); renderDrawer(); });
+      $("do-assign").onclick = () => confirmAssign(t);
+      $("do-status")?.addEventListener("click", () => advanceStatus(t, next));
+      icons();
+    }
+
+    function fillAssign(query) {
+      const box = $("assign-results"); if (!box) return;
+      const q = query.trim().toLowerCase();
+      const rows = assignMode === "internal"
+        ? people.filter((p) => !q || `${p.name} ${p.email}`.toLowerCase().includes(q))
+        : vendors.filter((v) => !q || v.company.toLowerCase().includes(q));
+      box.innerHTML = rows.map((row, i) => {
+        const selected = pickedAssignee && (assignMode === "internal" ? pickedAssignee.email === row.email : pickedAssignee.company === row.company);
+        return `<button type="button" role="option" aria-selected="${!!selected}" data-i="${i}">
+          <strong>${assignMode === "internal" ? row.name : row.company}</strong>
+          <small>${assignMode === "internal" ? row.email : row.category + " · " + row.contact}</small>
+        </button>`;
+      }).join("") || `<div style="padding:12px 16px"><span class="at-helpertext" style="margin:0">No matches at Takoradi Office.</span></div>`;
+      box.querySelectorAll("button").forEach((btn) => btn.onclick = () => { pickedAssignee = rows[Number(btn.dataset.i)]; fillAssign(query); });
+    }
+
+    function confirmAssign(t) {
+      if (!pickedAssignee) { notify("Choose one internal user or one vendor."); return; }
+      const next = assignMode === "internal"
+        ? { kind: "internal", name: pickedAssignee.name, email: pickedAssignee.email }
+        : { kind: "vendor", company: pickedAssignee.company, name: pickedAssignee.contact, email: pickedAssignee.email };
+      const label = next.kind === "vendor" ? next.company : next.name;
+      if (t.assignee) t.activity.push({ text: `Reassigned from ${t.assignee.kind === "vendor" ? t.assignee.company : t.assignee.name} to ${label} by ${ACTOR}. Email sent to the new owner.`, at: nowLabel() });
+      else t.activity.push({ text: `Assigned to ${label} by ${ACTOR}. Email sent with the task, item, due date, location, and a link.`, at: nowLabel() });
+      t.assignee = next;
+      notify(`Assigned to ${label}. They get the task email.`);
+      render();
+    }
+
+    function advanceStatus(t, next) {
+      const note = $("prog-note")?.value.trim() || "";
+      const hours = Number($("prog-hours")?.value || 0);
+      t.status = next;
+      if (note) t.notes = note;
+      if (hours) t.hours = (t.hours || 0) + hours;
+      t.activity.push({ text: `${ACTOR} moved status to ${next}.${note ? " Note: " + note : ""}${hours ? " " + hours + " hours logged." : ""}`, at: nowLabel() });
+      if (next === "Completed") {
+        t.completed = TODAY;
+        const item = itemById(t.itemId);
+        if (t.kind === "recurring" && item?.recurring && item.active) {
+          const due = addDays(TODAY, item.interval);
+          tasks.unshift({
+            id: nextId("MT", tasks), itemId: item.id, title: t.title, due, status: "Pending",
+            kind: "recurring", notes: "", hours: 0, assignee: null,
+            activity: [{ text: `Auto-generated within the hour of completion. Due ${formatDate(due)} (completion date + ${item.interval} days).`, at: nowLabel() }]
+          });
+          notify(`${t.id} completed. Next recurring task is due ${formatDate(due)}.`);
+        } else notify(`${t.id} marked Completed.`);
+      } else notify(`${t.id} is now ${next}.`);
+      render();
+    }
+
+    FLOORS.forEach((v) => $("ifloor").insertAdjacentHTML("beforeend", `<option>${v}</option>`));
+    ZONES.forEach((v) => $("izone").insertAdjacentHTML("beforeend", `<option>${v}</option>`));
+
+    document.querySelectorAll(".at-tab").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab)));
+    $("go-item").onclick = () => openItem();
+    $("go-oneoff").onclick = () => {
+      $("oitem").innerHTML = `<option value="">Select an active item</option>` + items.filter((i)=>i.active).map((i)=>`<option value="${i.id}">${i.name}</option>`).join("");
+      $("otitle").value = ""; $("odue").value = ""; $("onotes").value = "";
+      $("odue").min = TODAY; showView("oneoff");
+    };
+    document.addEventListener("click", (e) => {
+      const to = e.target.closest("[data-goto]")?.dataset.goto;
+      if (to) {
+        const tabName = e.target.closest("[data-opentab]")?.dataset.opentab;
+        showView(to);
+        if (to === "hub") openTab(tabName || tab);
+      }
+      const open = e.target.closest("[data-open]")?.dataset.open;
+      if (open) openDrawer(open);
+      const hist = e.target.closest("[data-history]")?.dataset.history;
+      if (hist) openHistory(hist);
+      const menu = e.target.closest("[data-imenu]")?.dataset.imenu;
+      if (menu) {
+        e.stopPropagation();
+        document.querySelector(".at-menu")?.remove();
+        const item = itemById(menu);
+        const el = document.createElement("div");
+        el.className = "at-menu";
+        const r = e.target.closest("button").getBoundingClientRect();
+        el.style.top = r.bottom + 4 + "px"; el.style.left = (r.right - 196) + "px";
+        el.innerHTML = `
+          <button type="button" data-act="history">View history</button>
+          <button type="button" data-act="edit">Edit item</button>
+          <button type="button" data-act="sched">${item.recurring ? "Turn schedule off" : "Turn schedule on"}</button>
+          ${item.active ? `<button type="button" data-act="off" data-danger>Deactivate</button>` : ""}`;
+        document.body.appendChild(el);
+        el.onclick = (ev) => {
+          const act = ev.target.closest("[data-act]")?.dataset.act;
+          if (act === "history") openHistory(menu);
+          if (act === "edit") openItem(menu);
+          if (act === "sched") toggleSchedule(menu);
+          if (act === "off") askDeactivate(menu);
+          el.remove();
+        };
+      } else if (!e.target.closest(".at-menu")) document.querySelector(".at-menu")?.remove();
+    });
+
+    $("item-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("iname").value.trim(), type = $("itype").value, interval = Number($("iinterval").value);
+      const floor = $("ifloor").value, zone = $("izone").value, serial = $("iserial").value.trim();
+      const setErr = (id, msg) => { const n = document.querySelector(`[data-err="${id}"]`); n.textContent = msg; n.classList.toggle("is-hidden", !msg); $(id).dataset.invalid = msg ? "true" : "false"; };
+      setErr("iname", name ? "" : "Name is required.");
+      setErr("itype", type ? "" : "Select a type.");
+      setErr("iinterval", interval > 0 ? "" : "Enter an interval greater than 0.");
+      setErr("ifloor", floor ? "" : "Select a floor.");
+      setErr("izone", zone ? "" : "Select a zone.");
+      const dup = serial && items.some((i) => i.active && i.serial === serial && i.id !== editingItem?.id);
+      setErr("iserial", dup ? "That serial is already used on an active item at Takoradi Office." : "");
+      if (!name || !type || !(interval > 0) || !floor || !zone || dup) return;
+      if (editingItem) {
+        Object.assign(editingItem, { name, type, make: $("imake").value, model: $("imodel").value, serial, install: $("iinstall").value, warranty: $("iwarranty").value, interval, floor, zone });
+        notify(`${editingItem.name} updated. Existing tasks keep their due dates.`);
+      } else {
+        items.unshift({ id: nextId("FI", items), name, type, make: $("imake").value, model: $("imodel").value, serial, install: $("iinstall").value, warranty: $("iwarranty").value, interval, floor, zone, active: true, recurring: false });
+        notify(`${name} registered for Takoradi Office.`);
+      }
+      showView("hub"); openTab("items");
+    });
+
+    $("oneoff-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = $("otitle").value.trim(), itemId = $("oitem").value, due = $("odue").value;
+      const setErr = (id, msg) => { const n = document.querySelector(`[data-err="${id}"]`); n.textContent = msg; n.classList.toggle("is-hidden", !msg); };
+      setErr("otitle", title ? "" : "Task name is required.");
+      setErr("oitem", itemId ? "" : "Select a facility item.");
+      setErr("odue", due ? "" : "Pick a due date.");
+      if (!title || !itemId || !due) return;
+      tasks.unshift({
+        id: nextId("MT", tasks), itemId, title, due, status: "Pending", kind: "one-off",
+        notes: $("onotes").value.trim(), hours: 0, assignee: null,
+        activity: [{ text: `One-off task created by ${ACTOR}.`, at: nowLabel() }]
+      });
+      notify(`${title} created as Pending.`);
+      showView("hub"); openTab("tasks");
+    });
+
+    $("confirm-go").onclick = () => {
+      const item = itemById(pendingDeactivate);
+      if (item) { item.active = false; item.recurring = false; notify(`${item.name} deactivated. History is kept.`); }
+      $("confirm-overlay").classList.add("is-hidden");
+      render();
+    };
+    document.querySelectorAll("[data-close]").forEach((btn) =>
+      btn.addEventListener("click", () => $(btn.dataset.close).classList.add("is-hidden")));
+    document.querySelectorAll(".at-overlay").forEach((ov) =>
+      ov.addEventListener("click", (e) => { if (e.target === ov) ov.classList.add("is-hidden"); }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        $("drawer-overlay").classList.add("is-hidden");
+        $("confirm-overlay").classList.add("is-hidden");
+      }
+    });
+
+    const launch = new URLSearchParams(location.search);
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const param = (key) => launch.get(key) || hashParams.get(key);
+    if (param("date")) calCursor = param("date");
+    if (param("mode")) calMode = param("mode");
+    render();
+    if (param("item")) historyItemId = param("item");
+    if (param("tab") === "compliance") {
+      report = buildReport(param("from") || "2026-07-01", param("to") || TODAY, param("type") || "");
+    }
+    if (param("tab")) openTab(param("tab"));
+    if (param("view") === "item") openItem();
+    if (param("view") === "edit") openItem("FI-001");
+    if (param("view") === "oneoff") $("go-oneoff").click();
+    if (param("task")) openDrawer(param("task"));
+    icons();
+  </script>
+</body>
+</html>

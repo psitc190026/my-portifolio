@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playground — Maxwell</title>
+  <meta name="description" content="Playground — doodle, test your colour eye, and check your reflexes. A little interactive corner of Maxwell's portfolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Maxwell Ahiable<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="playground.html" class="active">Playground</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <span class="eyebrow fade-up">Playground</span>
+      <h1 class="fade-up d1">Play a <span class="gradient-text">little</span></h1>
+      <p class="lead fade-up d2">Pick a game and have some fun — no rules here. Design should feel playful.</p>
+    </section>
+
+    <section class="container">
+      <!-- FILTER TABS -->
+      <div class="pg-filters reveal" role="tablist">
+        <button class="pg-filter active" data-target="sketch" type="button">✏️ Sketchpad</button>
+        <button class="pg-filter" data-target="hex" type="button">🎨 Guess the Hex</button>
+        <button class="pg-filter" data-target="reaction" type="button">⚡ Reaction Test</button>
+      </div>
+
+      <!-- PANEL: SKETCHPAD -->
+      <div class="pg-panel active" data-panel="sketch">
+        <div class="sketchpad">
+          <div class="sketch-toolbar">
+            <div class="swatches" role="group" aria-label="Pen colour">
+              <button class="swatch active" data-color="#2b2b2b" style="background:#2b2b2b" aria-label="Graphite"></button>
+              <button class="swatch" data-color="#e63329" style="background:#e63329" aria-label="Red"></button>
+              <button class="swatch" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+              <button class="swatch" data-color="#16a34a" style="background:#16a34a" aria-label="Green"></button>
+              <button class="swatch" data-color="#eab308" style="background:#eab308" aria-label="Yellow"></button>
+            </div>
+            <div class="sketch-actions">
+              <span class="stroke-count" id="strokeCount">0 strokes</span>
+              <button class="btn btn-secondary sketch-clear" id="sketchClear" type="button">Clear</button>
+            </div>
+          </div>
+          <canvas id="sketch" aria-label="Drawing canvas"></canvas>
+          <p class="sketch-hint" id="sketchHint">✏️ Click and drag to draw — try it!</p>
+        </div>
+      </div>
+
+      <!-- PANEL: GUESS THE HEX -->
+      <div class="pg-panel" data-panel="hex">
+        <div class="hexgame" id="hexGame">
+          <div class="hex-stats">
+            <div class="hex-stat"><span class="hex-num" id="hexScore">0</span><small>Score</small></div>
+            <div class="hex-stat"><span class="hex-num" id="hexStreak">0</span><small>Streak</small></div>
+            <div class="hex-stat"><span class="hex-num" id="hexBest">0</span><small>Best streak</small></div>
+          </div>
+          <div class="hex-swatch" id="hexSwatch"></div>
+          <div class="hex-options" id="hexOptions">
+            <button class="hex-option" type="button"></button>
+            <button class="hex-option" type="button"></button>
+            <button class="hex-option" type="button"></button>
+          </div>
+          <p class="hex-feedback" id="hexFeedback">👆 Tap the hex code that matches the colour</p>
+        </div>
+      </div>
+
+      <!-- PANEL: REACTION TEST -->
+      <div class="pg-panel" data-panel="reaction">
+        <div class="reactiongame">
+          <div class="reaction" id="reactionBox">
+            <span id="reactionText">Click to start</span>
+          </div>
+          <div class="hex-stats">
+            <div class="hex-stat"><span class="hex-num" id="rxLast">—</span><small>Last (ms)</small></div>
+            <div class="hex-stat"><span class="hex-num" id="rxBest">—</span><small>Best (ms)</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-banner reveal">
+        <h2>Enjoyed that?</h2>
+        <p>Let's channel that creativity into your next project.</p>
+        <a href="contact.html" class="btn btn-primary">Get In Touch &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
