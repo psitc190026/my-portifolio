@@ -689,12 +689,13 @@ if (form) {
   box.innerHTML =
     '<div class="lightbox-bar"><span class="lightbox-caption"></span>' +
     '<button type="button" class="lightbox-close" aria-label="Close">×</button></div>' +
-    '<div class="lightbox-stage"><img alt=""></div>' +
+    '<div class="lightbox-stage"></div>' +
     '<p class="lightbox-tip">Drag to look around · pinch to zoom</p>';
   document.body.appendChild(box);
 
   const stage = box.querySelector('.lightbox-stage');
-  const big = stage.querySelector('img');
+  const big = document.createElement('img');
+  big.alt = '';
   const caption = box.querySelector('.lightbox-caption');
   const closeBtn = box.querySelector('.lightbox-close');
   const tip = box.querySelector('.lightbox-tip');
@@ -704,6 +705,7 @@ if (form) {
 
   const open = (img) => {
     opener = img;
+    if (!big.parentNode) stage.appendChild(big);
     big.src = img.currentSrc || img.src;
     big.alt = img.alt || '';
     const cap = img.closest('figure')?.querySelector('figcaption');
