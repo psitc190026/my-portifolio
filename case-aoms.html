@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AOMS — Maxwell Ahiable</title>
+  <meta name="description" content="Case study: AOMS, an office management platform; designing the Facility Items and Work Orders modules, by Maxwell Ahiable.">
+  <meta name="theme-color" content="#0e1117">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxwell Ahiable">
+  <meta property="og:title" content="AOMS — Maxwell Ahiable">
+  <meta property="og:description" content="Case study: AOMS, an office management platform; designing the Facility Items and Work Orders modules, by Maxwell Ahiable.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="style.css?v=20261203">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Maxwell Ahiable<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html" class="active">Work</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="container case-topbar page-back" aria-label="Back">
+      <a href="index.html" class="btn-tertiary"><span class="btn-tertiary-arrow" aria-hidden="true">&larr;</span> Back to home</a>
+      <a href="work.html" class="btn-tertiary">All work</a>
+    </nav>
+    <article class="case">
+      <section class="case-hero">
+        <div class="case-hero-media" aria-hidden="true">
+          <img src="assets/aoms-facility-board.webp" alt="">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="case-hero-content container">
+          <h1 class="fade-up d1">AOMS</h1>
+          <p class="lead fade-up d2">An office management platform used across every AmaliTech office — attendance, seating, visitors, events, assets and maintenance in one system.</p>
+        </div>
+      </section>
+
+      <section class="container case-meta reveal">
+        <div><span>Role</span><strong>UI/UX designer</strong></div>
+        <div><span>Type</span><strong>Internal web platform</strong></div>
+        <div><span>Year</span><strong>2026</strong></div>
+        <div><span>Tools</span><strong>Figma</strong></div>
+      </section>
+
+      <section class="container case-body">
+        <div class="case-tldr reveal">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Problem</dt><dd>Attendance, seating, visitors, assets and building upkeep were run through scattered manual processes, different in every office.</dd></div>
+            <div><dt>What I did</dt><dd>UI/UX designer on the platform, and its sole designer from October 2026. This case study focuses on two operations modules I designed: Facility Items and Work Orders.</dd></div>
+            <div><dt>Team</dt><dd>Product owner, scrum master, frontend, backend, data engineering, DevOps and QA.</dd></div>
+            <div><dt>Status</dt><dd>Phase 1 went live in production on 12 October 2026; Phase 2 operations features followed.</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The platform</h2>
+          <p>AOMS replaces fragmented manual processes across AmaliTech's offices with one auditable system. Each office runs independently — people only see data for the office they are working in — while super admins can see across all of them.</p>
+          <p>Phase 1 covered attendance from door-badge data, hot-desk and permanent seating, remote-day and offsite requests, and role-based access. Phase 2 added visitor management, office events, supplies and assets, and the facilities work below.</p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The problem</h2>
+          <p>Shared building infrastructure — air conditioning, elevators, generators, fire systems, plumbing and electrics — needs servicing on a schedule, plus one-off repairs when something breaks. Facilities teams were tracking this outside the system, so overdue services were easy to miss, there was no maintenance history per item, and repairs had no single owner.</p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Key decisions</h2>
+          <h3>1. Building equipment lives apart from employee devices</h3>
+          <p>Laptops and monitors are assigned to people; a backup generator is not. Facility Items holds only shared building infrastructure, and the page says so in its description, so facilities staff and IT don't end up maintaining the same thing in two places.</p>
+
+          <h3>2. Everything about an item in one place</h3>
+          <p>The module groups a dashboard, calendar, task list, inventory, maintenance history and compliance reports under one set of tabs, so the facilities admin never has to leave to answer "when was this last serviced?"</p>
+
+          <h3>3. Overdue work can't hide</h3>
+          <p>The dashboard is a board of tasks by status. Overdue tasks rise to the top of each column and turn red, while their status still reads Pending, Assigned or In Progress — so lateness is visible without being confused with progress.</p>
+
+          <h3>4. Change the schedule without rewriting the past</h3>
+          <p>Each item has a service interval that generates recurring tasks. Changing the interval, or adding a one-off task for unscheduled work, never moves tasks that already exist, and the forms say so right beside the field.</p>
+
+          <h3>5. One owner per job</h3>
+          <p>A work order is a formal job with exactly one owner: an internal technician or an approved vendor from the vendor registry. It can link to an incident or a maintenance task; linking an incident copies its description and location but leaves the incident's own status untouched.</p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Facility Items</h2>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/aoms-facility-board.webp" alt="AOMS Facility Items dashboard with task board" loading="lazy" decoding="async">
+              <figcaption>Dashboard — open, overdue and active counts, warranties expiring soon, and a task board where overdue work turns red</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/aoms-facility-calendar.webp" alt="AOMS Facility Items maintenance calendar" loading="lazy" decoding="async">
+              <figcaption>Calendar — scheduled services for the month, colour-coded by status</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/aoms-facility-inventory.webp" alt="AOMS facility inventory table" loading="lazy" decoding="async">
+              <figcaption>Inventory — each item with type, service interval, location, warranty and status</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/aoms-facility-history.webp" alt="AOMS maintenance history for one facility item" loading="lazy" decoding="async">
+              <figcaption>History — every task for one item, newest first, including missed services</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/aoms-facility-register.webp" alt="AOMS register facility item form" loading="lazy" decoding="async">
+              <figcaption>Register — make, model, warranty, service interval and location; the interval note explains what changing it does</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Work Orders</h2>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/aoms-work-orders.webp" alt="AOMS work order queue" loading="lazy" decoding="async">
+              <figcaption>Work order queue — type, priority, status, location, due date, owner and linked record, filterable by type, priority and status</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/aoms-work-order-create.webp" alt="AOMS create work order form" loading="lazy" decoding="async">
+              <figcaption>Create work order — optionally link an incident or maintenance task, then set scope, priority, due date and location</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What I'd do next</h2>
+          <p>Watch facilities admins use the board during a busy week to see whether overdue work gets picked up faster, and test the work order flow with vendors to check that a single owner per job keeps repairs moving.</p>
+        </div>
+
+        <div class="case-actions reveal">
+          <a href="maintenance-preview.html" target="_blank" rel="noopener" class="btn btn-primary">Try the Facility Items prototype</a>
+          <a href="work-orders-preview.html" target="_blank" rel="noopener" class="btn btn-secondary">Try the Work Orders prototype</a>
+        </div>
+        <a href="case-devjobs.html" class="next-project reveal">
+          <span class="next-label">Next project</span>
+          <span class="next-title">DevJobs Web App</span>
+        </a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copy">&copy; 2026 Maxwell Ahiable. All rights reserved.</span>
+      <div class="socials">
+        <a href="mailto:mahiable@stu.ucc.edu.gh">Email</a>
+        <a href="https://www.linkedin.com/in/maxwell-ahiable-558555325/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/Maxllin" target="_blank" rel="noopener">Behance</a>
+        <a href="assets/Maxwell-Ahiable-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="playground.html">Playground</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js?v=20261203"></script>
+</body>
+</html>
