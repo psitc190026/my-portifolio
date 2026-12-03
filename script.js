@@ -669,3 +669,88 @@ if (form) {
     });
   });
 })();
+
+// ============================================
+//  Case study images: tap to enlarge
+//  Opens a full-screen viewer; on phones the image is
+//  shown wider than the screen so it can be panned and
+//  pinch-zoomed. Closes with ×, Escape, Back or a tap
+//  outside the image.
+// ============================================
+(function () {
+  const images = document.querySelectorAll('.case-gallery figure img');
+  if (!images.length) return;
+
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Enlarged image');
+  box.innerHTML =
+    '<div class="lightbox-bar"><span class="lightbox-caption"></span>' +
+    '<button type="button" class="lightbox-close" aria-label="Close">×</button></div>' +
+    '<div class="lightbox-stage"></div>' +
+    '<p class="lightbox-tip">Drag to look around · pinch to zoom</p>';
+  document.body.appendChild(box);
+
+  const stage = box.querySelector('.lightbox-stage');
+  const big = document.createElement('img');
+  big.alt = '';
+  const caption = box.querySelector('.lightbox-caption');
+  const closeBtn = box.querySelector('.lightbox-close');
+  const tip = box.querySelector('.lightbox-tip');
+  let opener = null;
+
+  const isPhone = () => window.matchMedia('(max-width: 720px)').matches;
+
+  const open = (img) => {
+    opener = img;
+    if (!big.parentNode) stage.appendChild(big);
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt || '';
+    const cap = img.closest('figure')?.querySelector('figcaption');
+    caption.textContent = cap ? cap.textContent.split(' — ')[0] : '';
+    const wide = img.naturalWidth >= img.naturalHeight * 0.9;
+    box.classList.toggle('is-phone', isPhone() && wide);
+    tip.hidden = !(isPhone() && wide);
+    box.classList.add('open');
+    document.body.classList.add('menu-open');
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+    history.pushState({ lightbox: true }, '');
+    closeBtn.focus({ preventScroll: true });
+  };
+
+  const close = (fromHistory) => {
+    if (!box.classList.contains('open')) return;
+    box.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    if (!fromHistory && history.state && history.state.lightbox) history.back();
+    if (opener) opener.focus({ preventScroll: true });
+  };
+
+  images.forEach((img) => {
+    const fig = img.closest('figure');
+    if (fig && !fig.querySelector('.zoom-hint')) {
+      const hint = document.createElement('span');
+      hint.className = 'zoom-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+      fig.appendChild(hint);
+    }
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + ' — ' : '') + 'enlarge image');
+    img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+
+  closeBtn.addEventListener('click', () => close(false));
+  stage.addEventListener('click', (e) => {
+    if (e.target === stage || (!box.classList.contains('is-phone') && e.target === big)) close(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(false); });
+  window.addEventListener('popstate', () => close(true));
+})();

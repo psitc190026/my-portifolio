@@ -2920,3 +2920,155 @@ html[data-theme="light"] {
 
 .case-topbar.page-back { justify-content: flex-start; }
 .case-back { display: none !important; }
+
+/* ============================================
+   MOBILE POLISH (Dec 2026)
+============================================ */
+
+/* Tap-to-enlarge screenshots */
+.case-gallery figure img { cursor: zoom-in; }
+
+.case-gallery figure { position: relative; }
+
+.zoom-hint {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(14, 17, 23, 0.72);
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+.case-gallery figure:hover .zoom-hint { opacity: 1; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 10, 14, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease), visibility 0s linear 0.25s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s var(--ease), visibility 0s;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+  color: #c9d1de;
+  font-size: 0.9rem;
+}
+
+.lightbox-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+  display: grid;
+  place-items: center;
+  padding: 0 1rem 1.5rem;
+}
+
+.lightbox-stage img {
+  max-width: min(100%, 1600px);
+  max-height: calc(100dvh - 6rem);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-out;
+}
+
+/* Phones: show screenshots at full width so details are readable when scrolled */
+.lightbox.is-phone .lightbox-stage { place-items: start center; }
+.lightbox.is-phone .lightbox-stage img {
+  max-width: none;
+  max-height: none;
+  width: 170vw;
+  cursor: auto;
+}
+
+.lightbox-tip {
+  padding: 0 1.25rem 1rem;
+  color: #98a3b6;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  /* Bigger menu button */
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-right: -8px;
+  }
+
+  /* Full-screen menu: large, easy-to-tap links */
+  .nav-links { gap: 0.5rem; }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 1.25rem;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    letter-spacing: 0;
+  }
+
+  /* Zoom hint always visible on touch screens */
+  .zoom-hint { opacity: 1; width: 30px; height: 30px; }
+
+  /* Small labels a touch larger */
+  .timeline-tag { font-size: 0.75rem; }
+  .cert-issuer,
+  .case-meta span,
+  .project-meta { font-size: 0.8rem; }
+
+  /* Footer links: even spacing, easy to tap */
+  .footer-inner .socials { gap: 0 0.25rem; margin-left: -0.6rem; }
+  .footer-inner .socials a { padding: 0 0.6rem; }
+
+  /* Playground controls */
+  .swatch { width: 40px; height: 40px; }
+  .sketch-clear { min-height: 44px; }
+
+  /* Case galleries breathe a little less on small screens */
+  .case-gallery { gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { transition: none; }
+}
