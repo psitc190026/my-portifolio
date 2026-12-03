@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261203">
 </head>
 <body>
   <header>
@@ -40,9 +40,10 @@
   </header>
 
   <main>
-    <div class="container case-topbar">
-      <a href="work.html" class="btn btn-secondary">&larr; Back to work</a>
-    </div>
+    <nav class="container case-topbar page-back" aria-label="Back">
+      <a href="index.html" class="btn-tertiary"><span class="btn-tertiary-arrow" aria-hidden="true">&larr;</span> Back to home</a>
+      <a href="work.html" class="btn-tertiary">All work</a>
+    </nav>
     <article class="case">
       <section class="case-hero">
         <div class="case-hero-media" aria-hidden="true">
@@ -50,7 +51,6 @@
           <div class="hero-scrim"></div>
         </div>
         <div class="case-hero-content container">
-          <a href="work.html" class="case-back fade-up">← All work</a>
           <h1 class="fade-up d1">Voting Hub</h1>
           <p class="lead fade-up d2">A clean, trustworthy interface concept for an online voting platform.</p>
         </div>
@@ -131,6 +131,6 @@
       </div>
     </div>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261203"></script>
 </body>
 </html>

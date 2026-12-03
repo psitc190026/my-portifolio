@@ -2874,3 +2874,49 @@ html[data-theme="light"] {
 .page-hero:has(+ .container .work-filters),
 .page-hero + .container:has(.work-filters) { padding-bottom: 0; }
 .work-filters { margin-top: 2rem; }
+
+/* ============================================
+   BACK TO HOME (tertiary buttons)
+============================================ */
+.page-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.page-back + .page-hero { padding-top: 2.5rem; }
+
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.btn-tertiary:hover { color: var(--accent); }
+
+.btn-tertiary-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+.btn-tertiary:hover .btn-tertiary-arrow { transform: translateX(-4px); }
+
+@media (max-width: 720px) {
+  .page-back { padding-top: 0.75rem; }
+  .page-back + .page-hero { padding-top: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tertiary:hover .btn-tertiary-arrow { transform: none; }
+}
+
+.case-topbar.page-back { justify-content: flex-start; }
+.case-back { display: none !important; }
