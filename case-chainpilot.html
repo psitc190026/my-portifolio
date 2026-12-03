@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ChainPilot — Maxwell Ahiable</title>
-  <meta name="description" content="Case study: ChainPilot multi-tenant inventory management platform by Maxwell Ahiable.">
+  <meta name="description" content="Case study: ChainPilot, an operations platform covering inventory, production, procurement and sales, designed end to end by Maxwell Ahiable.">
   <meta name="theme-color" content="#0e1117">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Maxwell Ahiable">
   <meta property="og:title" content="ChainPilot — Maxwell Ahiable">
-  <meta property="og:description" content="Case study: ChainPilot multi-tenant inventory management platform by Maxwell Ahiable.">
+  <meta property="og:description" content="Case study: ChainPilot, an operations platform covering inventory, production, procurement and sales, designed end to end by Maxwell Ahiable.">
   <meta property="og:image" content="assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -52,105 +52,146 @@
         <div class="case-hero-content container">
           <a href="work.html" class="case-back fade-up">← All work</a>
           <h1 class="fade-up d1">ChainPilot</h1>
-          <p class="lead fade-up d2">A multi-tenant inventory management web platform — designing the Management Console for warehouse, production, and access-control workflows.</p>
+          <p class="lead fade-up d2">An end-to-end operations platform for a manufacturer — one connected system for inventory, production, procurement and sales, replacing spreadsheets and word of mouth.</p>
         </div>
       </section>
 
       <section class="container case-meta reveal">
-        <div><span>Role</span><strong>UI / UX Design</strong></div>
-        <div><span>Type</span><strong>Web application</strong></div>
+        <div><span>Role</span><strong>UI/UX designer</strong></div>
+        <div><span>Scope</span><strong>4 apps + admin console</strong></div>
         <div><span>Year</span><strong>2026</strong></div>
         <div><span>Tools</span><strong>Figma</strong></div>
       </section>
 
       <section class="container case-body">
+        <div class="case-tldr reveal">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Problem</dt><dd>A wood-processing factory ran everything in Excel. Stock drifted, production losses went unnoticed, and the managing director had to ask around to know where the business stood.</dd></div>
+            <div><dt>What I did</dt><dd>Designed the whole platform: the Management Console and all four apps — Inventory, Production, Procurement and Sales — plus the design system behind them.</dd></div>
+            <div><dt>Team</dt><dd>Sole designer working with a product owner and backend, frontend and data engineers, in two-week sprints.</dd></div>
+            <div><dt>Result</dt><dd>60+ screens designed in the first four sprints alone, with 50 built and shipped by the end of sprint three; Production and Sales followed.</dd></div>
+          </dl>
+        </div>
+
         <div class="case-block reveal">
-          <h2>Project overview</h2>
-          <p>ChainPilot is a multi-tenant inventory management platform built for organisations that need to track materials from registration through intake, storage, movement, production, and sales. I design the <strong>Management Console</strong> — the primary web surface where tenant admins, store officers, and directors manage catalogue data, stock operations, suppliers, and role-based access.</p>
+          <h2>The problem</h2>
+          <p>The client is a manufacturer turning raw timber into MDF boards, veneers and other wood products. Raw materials arriving, production runs, finished goods leaving, supplier payments and sales were all tracked by hand, mostly in spreadsheets, and shared one person at a time.</p>
+          <p>The result was poor stock control, unclear payment records and production losses nobody caught in time. Nothing linked a batch of raw material to the finished goods it became, so tracing a quality problem back to its source meant piecing together spreadsheet rows. Management wanted one system where they could see the state of the business at any moment, without chasing anyone.</p>
         </div>
 
-        <div class="case-block reveal delay-1">
-          <h2>My role</h2>
-          <p>UI/UX designer for the ChainPilot Management Console — owning information architecture, interaction patterns, and high-fidelity screens across authentication, catalogue, stock operations, production, and access control modules.</p>
-        </div>
-
-        <div class="case-block reveal delay-2">
-          <h2>Design process</h2>
+        <div class="case-block reveal">
+          <h2>Who it's for</h2>
           <ul>
-            <li>Mapped information architecture across auth, catalogue, stock operations, suppliers, and access control</li>
-            <li>Designed permission-driven navigation — hide features users cannot access, don't just disable them</li>
-            <li>Built flows for stock intake, batch traceability, production conversions, and low-stock alerts</li>
-            <li>Used progressive disclosure — show conditional fields only when item capabilities require them</li>
-            <li>Established recurring patterns: searchable tables, status badges, master-detail, and confirmation modals</li>
+            <li><strong>Store officer</strong> — records deliveries, stock movements and production runs every day; needs fast, hard-to-get-wrong forms.</li>
+            <li><strong>Accountant</strong> — records and verifies payments; needs clear money trails and exports.</li>
+            <li><strong>Managing director</strong> — approves and oversees; needs visibility without hunting for it.</li>
+            <li><strong>Tenant administrator</strong> — sets up the organisation, roles and team members.</li>
           </ul>
         </div>
 
-        <div class="case-block reveal delay-3">
-          <h2>Key features</h2>
+        <div class="case-block reveal">
+          <h2>One platform, four apps</h2>
+          <p>Instead of one giant menu, I split the product into focused apps that share one sign-in, one catalogue and one stock ledger. People land on a workspace that shows only the apps their role can use.</p>
+          <ul>
+            <li><strong>Management Console</strong> — sign-in, onboarding, roles, team members and organisation settings.</li>
+            <li><strong>Inventory</strong> — item catalogue, stock locations, stock intake, live stock levels, adjustments, write-offs, transfers, movement history, and low-stock and expiry alerts.</li>
+            <li><strong>Production</strong> — production runs that convert raw materials into finished or intermediate goods.</li>
+            <li><strong>Procurement</strong> — the supplier registry and the materials each supplier is approved to deliver.</li>
+            <li><strong>Sales</strong> — clients, sales orders, tax, payment recording and verification, and dispatch.</li>
+          </ul>
           <div class="case-gallery">
             <figure>
-              <img src="assets/chainpilot-auth.png" alt="ChainPilot Sign In screen" loading="lazy" decoding="async">
-              <figcaption>Authentication — sign in and secure access to the Management Console</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/chainpilot-home.png" alt="ChainPilot workspace home with application cards" loading="lazy" decoding="async">
-              <figcaption>Workspace home — role-based landing with Inventory, Production, Procurement, and Sales applications</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/chainpilot-inventory.png" alt="ChainPilot Inventory Catalogue screen" loading="lazy" decoding="async">
-              <figcaption>Inventory — item catalogue with searchable tables and status management</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/chainpilot-sales.png" alt="ChainPilot Sales order detail with payment recording" loading="lazy" decoding="async">
-              <figcaption>Sales — order detail with dispatch status, VAT/commission breakdown, payment recording, and order lines</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/chainpilot-production-list.png" alt="ChainPilot Production Orders conversions list" loading="lazy" decoding="async">
-              <figcaption>Production — conversions list with inputs, outputs, tags, and search</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/chainpilot-production-detail.png" alt="ChainPilot conversion detail with input and output records" loading="lazy" decoding="async">
-              <figcaption>Production — conversion detail with consumed inputs, produced outputs, notes, and linked transactions</figcaption>
+              <img src="assets/chainpilot-home.png" alt="ChainPilot workspace showing Inventory, Production, Procurement and Sales app cards" loading="lazy" decoding="async">
+              <figcaption>Workspace — each person sees only the apps their role gives them</figcaption>
             </figure>
           </div>
         </div>
 
-        <div class="case-block reveal delay-3">
+        <div class="case-block reveal">
+          <h2>Key decisions</h2>
+
+          <h3>1. Only ask for what an item needs</h3>
+          <p>Items behave differently: some expire, some come in grades, some need extra details at intake, like a vehicle registration or a moisture reading. A single form with every field would have been long and error-prone. The intake form instead adapts to the chosen item, showing an expiry date, grade picker, unit price or custom fields only when that item is set up to need them.</p>
+
+          <h3>2. A production run as a four-step wizard</h3>
+          <p>A single run can consume several raw-material batches and produce several outputs. I broke recording it into four steps: details, inputs consumed, outputs produced, then review. Each step checks its own fields before moving on, so a store officer can't reach outputs with an impossible input quantity, and the review step shows exactly what will leave and enter stock before anything is saved. The whole run saves at once or not at all, so stock never ends up half-updated.</p>
+
+          <h3>3. History you can't quietly change</h3>
+          <p>To make the numbers trustworthy, the movement history is read-only: corrections are recorded as new entries with a reason, never edits. Suspended items, locations, suppliers and users disappear from pickers but stay visible in records, so the audit trail stays complete.</p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Inventory</h2>
+          <p>The heart of the platform. Every delivery becomes a traceable batch linked to its supplier and location, and stock can be followed from summary, to item, to batch, to each movement. Rows below their reorder level are flagged, and batches close to expiry stand out from those already expired.</p>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/chainpilot-inventory.png" alt="ChainPilot inventory catalogue with alerts and stock status" loading="lazy" decoding="async">
+              <figcaption>Item catalogue — expiring-batch and low-stock alerts sit above the table, with status badges per item</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Production</h2>
+          <p>Each production run gets one reference that ties together everything consumed and everything produced, so a finished board can be traced back to the raw batches it came from.</p>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/chainpilot-production.png" alt="ChainPilot production orders list" loading="lazy" decoding="async">
+              <figcaption>Production orders — runs with duration, who recorded them, inputs, outputs and tags</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/chainpilot-production-detail.png" alt="ChainPilot production run detail with inputs and outputs" loading="lazy" decoding="async">
+              <figcaption>Run detail — consumed inputs and produced outputs side by side, with notes and linked stock movements</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Sales</h2>
+          <p>Sales follows the order from creation through payment to dispatch. Payments are recorded against the order and then verified, and for clients who aren't on trusted terms, an order can only be dispatched once its payment is verified.</p>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/chainpilot-sales.png" alt="ChainPilot sales order detail with payments and order lines" loading="lazy" decoding="async">
+              <figcaption>Sales order — dispatch status, tax and commission breakdown, payment records and order lines on one page</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Procurement</h2>
+          <p>Procurement holds the supplier registry: contact details, the materials each supplier is approved to deliver, and suspension when a supplier is paused. Suspended suppliers drop out of intake and ordering pickers, so stock can't be recorded against them by mistake.</p>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/chainpilot-procurement.webp" alt="ChainPilot Procurement supplier list with status and approved materials" loading="lazy" decoding="async">
+              <figcaption>Suppliers — status, contact person and approved materials at a glance, filterable by material type and status</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
           <h2>Design system</h2>
-          <p>The Management Console is built on a structured Figma design system — colour tokens, typography, spacing, containers, and reusable components — so every screen stays consistent as the product scales.</p>
+          <p>With four apps sharing one set of patterns, consistency had to be built in. I set up a Figma system of colour, type, spacing and radius tokens and a component library — searchable tables, status badges, list-to-detail layouts, multi-step forms, confirmation dialogs, toasts and a notification drawer — and wrote design guidance so developers knew which state every screen needed: loading, empty, error, success, suspended, low stock, expiring and access denied.</p>
           <div class="case-gallery">
             <figure>
-              <img src="assets/chainpilot-design-system.png" alt="ChainPilot design system colour tokens and variables in Figma" loading="lazy" decoding="async">
-              <figcaption>Variables — colour tokens, spacing, typography, border radius, and container scales (122 colours, 286 tokens)</figcaption>
+              <img src="assets/chainpilot-design-system.png" alt="ChainPilot design tokens in Figma" loading="lazy" decoding="async">
+              <figcaption>Tokens — 122 colours and 286 variables for colour, spacing, type, radius and containers</figcaption>
             </figure>
             <figure>
-              <img src="assets/chainpilot-components.png" alt="ChainPilot style guide and component library board" loading="lazy" decoding="async">
-              <figcaption>Style guide &amp; components — buttons, navigation, tables, tooltips, toasts, tags, and form elements</figcaption>
+              <img src="assets/chainpilot-components.png" alt="ChainPilot component library" loading="lazy" decoding="async">
+              <figcaption>Components — buttons, navigation, tables, tags, toasts, tooltips and form elements</figcaption>
             </figure>
           </div>
         </div>
 
         <div class="case-block reveal">
-          <h2>Challenges solved</h2>
-          <p><strong>Problem to be resolved:</strong> This project is needed because the factory lacks coordination among departments, has poor stock management of raw materials and finished goods, weak sales control, and unclear payment methods, which leads to losses, delays, and misunderstandings.</p>
-          <p><strong>Current situation:</strong> At the moment, there is no proper system to record or report raw materials received, production activities, work in progress, finished products, payments, or deliveries, making it difficult to track performance and make correct decisions.</p>
-          <p><strong>Importance of the system:</strong> This system will help centralize all factory activities, improve coordination, ensure accurate stock control, track production and sales, monitor payments and deliveries, reduce losses, increase efficiency, and support management with reliable reports for better decision-making.</p>
+          <h2>Outcome</h2>
+          <p>In the first four sprints I designed more than 60 screens across sign-in, access control, the item catalogue, locations, suppliers and stock operations; 50 of them were built and shipped by the end of sprint three. Production and Sales followed in the next quarter. I also ran design QA on built screens, logging and closing gaps where the build drifted from the designs.</p>
         </div>
 
-        <div class="case-block reveal delay-1">
-          <h2>Design outcomes</h2>
-          <p>37+ Management Console screens shipped across auth, catalogue, locations, suppliers, and access control — with Sprint 4 stock and production flows in active development. The design system supports traceability-first operations: every batch links forward to movements and backward to intake and supplier context.</p>
-        </div>
-
-        <div class="case-block reveal delay-2">
-          <h2>Skills demonstrated</h2>
-          <ul>
-            <li>Enterprise SaaS UI design for multi-tenant platforms</li>
-            <li>Information architecture for dense operational workflows</li>
-            <li>Role-based access control and permission-driven navigation</li>
-            <li>Design systems — reusable tables, badges, modals, and form patterns</li>
-            <li>Inventory, production, and traceability UX</li>
-          </ul>
+        <div class="case-block reveal">
+          <h2>What I'd do next</h2>
+          <p>Run task-based tests with store officers on the production wizard and intake form, and measure how long a typical run takes to record compared with the old spreadsheet. I'd also design the reporting views the managing director asked for, so the visibility the platform creates turns into decisions.</p>
         </div>
 
         <div class="case-actions reveal">
