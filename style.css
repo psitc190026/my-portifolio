@@ -1243,7 +1243,7 @@ h3, h4 {
 }
 
 .project-card:hover .project-thumb img { transform: scale(1.05); }
-a.project-card { color: inherit; display: block; }
+a.project-card { color: inherit; }
 .project-info { padding: 1.5rem; }
 .project-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
 .project-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
