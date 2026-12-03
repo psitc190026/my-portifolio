@@ -1243,7 +1243,7 @@ h3, h4 {
 }
 
 .project-card:hover .project-thumb img { transform: scale(1.05); }
-a.project-card { color: inherit; display: block; }
+a.project-card { color: inherit; }
 .project-info { padding: 1.5rem; }
 .project-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
 .project-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
@@ -2796,3 +2796,81 @@ html[data-theme="light"] {
 }
 
 .case-block p + p { margin-top: 0.9rem; }
+
+/* ============================================
+   WORK FILTERS (Dec 2026)
+============================================ */
+.work-filters {
+  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+}
+
+.work-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.work-filter:hover { transform: none; }
+
+.work-filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--thumb-bg);
+  color: var(--text-muted);
+}
+
+.work-filter.active .work-filter-count {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.work-filter-status {
+  min-height: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.work-section.is-hidden,
+.work-section .is-hidden { display: none !important; }
+
+.work-section [data-categories] { animation: filterIn 0.35s var(--ease); }
+
+@keyframes filterIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  /* One swipeable row of filters on phones */
+  .work-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -1.25rem 0.5rem;
+    padding: 0 1.25rem 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .work-filters::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-section [data-categories] { animation: none; }
+}
+
+.work-section[data-section="case"] { padding-top: 0.5rem; }
+.page-hero:has(+ .container .work-filters),
+.page-hero + .container:has(.work-filters) { padding-bottom: 0; }
+.work-filters { margin-top: 2rem; }

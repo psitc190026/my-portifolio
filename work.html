@@ -46,9 +46,22 @@
       <p class="lead fade-up d2">Product design for web and mobile, newest first — followed by smaller concepts and visual explorations.</p>
     </section>
 
-    <section class="container">
+    <div class="container">
+      <div class="work-filters fade-up d3" role="group" aria-label="Filter work by type">
+        <button type="button" class="work-filter active" data-filter="all" aria-pressed="true">All work <span class="work-filter-count">12</span></button>
+        <button type="button" class="work-filter" data-filter="case" aria-pressed="false">Case studies <span class="work-filter-count">6</span></button>
+        <button type="button" class="work-filter" data-filter="web" aria-pressed="false">Web <span class="work-filter-count">7</span></button>
+        <button type="button" class="work-filter" data-filter="mobile" aria-pressed="false">Mobile <span class="work-filter-count">4</span></button>
+        <button type="button" class="work-filter" data-filter="explore" aria-pressed="false">UI explorations <span class="work-filter-count">4</span></button>
+        <button type="button" class="work-filter" data-filter="graphic" aria-pressed="false">Graphic design <span class="work-filter-count">2</span></button>
+      </div>
+      <p class="work-filter-status" id="workFilterStatus" aria-live="polite"></p>
+    </div>
+
+
+    <section class="container work-section" data-section="case">
       <div class="project-grid">
-        <a href="case-chainpilot.html" class="project-card project-card--wide reveal">
+        <a href="case-chainpilot.html" class="project-card project-card--wide reveal" data-categories="case web">
           <div class="project-media"><img src="assets/chainpilot-inventory.png" alt="ChainPilot inventory catalogue screen" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="project-meta">Latest · Web · SaaS · 2026</span>
@@ -56,7 +69,7 @@
             <p>An operations platform for a manufacturer — I designed all four apps (inventory, production, procurement, sales) and the console that ties them together.</p>
           </div>
         </a>
-        <a href="case-trainer-scheduling.html" class="project-card reveal">
+        <a href="case-trainer-scheduling.html" class="project-card reveal delay-1" data-categories="case web">
           <div class="project-media"><img src="assets/trainer-scheduling-dashboard.png" alt="Trainer Scheduling and Cohort Management dashboard" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="project-meta">Web · Operations · 2026</span>
@@ -64,15 +77,15 @@
             <p>Cohort planning, trainer assignment, conflict-aware scheduling and session progress tracking.</p>
           </div>
         </a>
-        <a href="case-amaliverify.html" class="project-card reveal delay-1">
-          <div class="project-media"><img src="assets/react-hunter-domain-detail.png" alt="AmaliVerify domain verification results" loading="lazy" decoding="async"></div>
+        <a href="case-pharmacy.html" class="project-card reveal" data-categories="case web mobile">
+          <div class="project-media"><img src="assets/pharmafind-home.webp" alt="PharmaFind home screen with four main actions" loading="lazy" decoding="async"></div>
           <div class="project-body">
-            <span class="project-meta">Web &amp; mobile · Verification · 2025</span>
-            <h3>AmaliVerify</h3>
-            <p>Verify domains and people in one place before replying, partnering or hiring.</p>
+            <span class="project-meta">Web &amp; mobile · Health · 2024</span>
+            <h3>PharmaFind</h3>
+            <p>Find nearby pharmacies, check medication stock and book consultations — with a dashboard for pharmacists.</p>
           </div>
         </a>
-        <a href="case-local-community.html" class="project-card reveal">
+        <a href="case-local-community.html" class="project-card reveal delay-1" data-categories="case mobile">
           <div class="project-media project-media--phone"><img src="assets/local-community-news-feed.png" alt="Town Hive community app screens" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="project-meta">Mobile · Community · 2025</span>
@@ -80,7 +93,15 @@
             <p>Town Hive — community discussions, local business discovery, neighbourhood news and a resident marketplace.</p>
           </div>
         </a>
-        <a href="case-devjobs.html" class="project-card reveal delay-1">
+        <a href="case-amaliverify.html" class="project-card reveal" data-categories="case web mobile">
+          <div class="project-media"><img src="assets/react-hunter-domain-detail.png" alt="AmaliVerify domain verification results" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <span class="project-meta">Web &amp; mobile · Verification · 2025</span>
+            <h3>AmaliVerify</h3>
+            <p>Verify domains and people in one place before replying, partnering or hiring.</p>
+          </div>
+        </a>
+        <a href="case-devjobs.html" class="project-card reveal delay-1" data-categories="case web">
           <div class="project-media"><img src="assets/devjobs-home.png" alt="DevJobs job board in light and dark themes" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="project-meta">Web · Self-initiated · 2025</span>
@@ -91,7 +112,7 @@
       </div>
     </section>
 
-    <section class="container">
+    <section class="container work-section" data-section="explore">
       <div class="section-head section-head--row reveal">
         <div>
           <span class="eyebrow">Explorations</span>
@@ -100,31 +121,27 @@
         <a href="https://www.behance.net/Maxllin" class="text-link" target="_blank" rel="noopener">More on Behance</a>
       </div>
       <div class="explore-grid">
-        <a href="case-pharmacy.html" class="explore-card reveal">
-          <div class="explore-media"><img src="assets/pharmafind-home.webp" alt="PharmaFind home screen" loading="lazy" decoding="async"></div>
-          <div class="explore-body"><h3>PharmaFind</h3><span class="project-meta">Web &amp; mobile · UX</span></div>
-        </a>
-        <a href="case-mtn.html" class="explore-card reveal delay-1">
+        <a href="case-mtn.html" class="explore-card reveal" data-categories="explore mobile">
           <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/d86001217964181.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="MTN app UI redesign" loading="lazy" decoding="async"></div>
           <div class="explore-body"><h3>MTN App UI Redesign</h3><span class="project-meta">Mobile · UI concept</span></div>
         </a>
-        <a href="case-travel.html" class="explore-card reveal delay-2">
+        <a href="case-travel.html" class="explore-card reveal delay-1" data-categories="explore web">
           <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/1f68f7218122965.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="Travel website landing page" loading="lazy" decoding="async"></div>
           <div class="explore-body"><h3>Travel Landing Page</h3><span class="project-meta">Web · Landing page</span></div>
         </a>
-        <a href="case-voting.html" class="explore-card reveal">
+        <a href="case-voting.html" class="explore-card reveal delay-2" data-categories="explore web">
           <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/5ce7b5208858567.Y3JvcCwyNzY2LDIxNjQsMTMsMA.png" alt="Voting hub interface" loading="lazy" decoding="async"></div>
           <div class="explore-body"><h3>Voting Hub</h3><span class="project-meta">Product · Concept</span></div>
         </a>
-        <a href="case-glass.html" class="explore-card reveal delay-1">
+        <a href="case-glass.html" class="explore-card reveal" data-categories="explore">
           <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/bf35f7208862267.Y3JvcCwyNzY2LDIxNjQsMTMsMA.png" alt="Glassmorphism UI concept" loading="lazy" decoding="async"></div>
           <div class="explore-body"><h3>Glassmorphism</h3><span class="project-meta">UI · Concept</span></div>
         </a>
-        <a href="case-pizza.html" class="explore-card reveal delay-2">
+        <a href="case-pizza.html" class="explore-card reveal delay-1" data-categories="graphic">
           <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/862559218212287.Y3JvcCwxMTU3LDkwNSwxMjAsMA.jpg" alt="Pizza box design" loading="lazy" decoding="async"></div>
           <div class="explore-body"><h3>Pizza Box Design</h3><span class="project-meta">Branding · Packaging</span></div>
         </a>
-        <a href="case-tshirt.html" class="explore-card reveal">
+        <a href="case-tshirt.html" class="explore-card reveal delay-2" data-categories="graphic">
           <div class="explore-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/45fb66218213615.Y3JvcCwyODU2LDIyMzQsMjk2LDA.jpg" alt="T-shirt design" loading="lazy" decoding="async"></div>
           <div class="explore-body"><h3>T-Shirt Design</h3><span class="project-meta">Graphic · Apparel</span></div>
         </a>

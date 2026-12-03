@@ -155,30 +155,61 @@ if (pgFilters.length) {
 
 // ============================================
 //  Work page category filters
+//  "All work" keeps the normal layout; other filters
+//  narrow both sections and hide any that end up empty.
+//  The choice is kept in the URL (e.g. work.html#mobile).
 // ============================================
 const workFilters = document.querySelectorAll('.work-filter');
 
 if (workFilters.length) {
-  const workItems = document.querySelectorAll('[data-categories]');
-  const emptyState = document.getElementById('workEmpty');
+  const workItems = document.querySelectorAll('.work-section [data-categories]');
+  const workSections = document.querySelectorAll('.work-section');
+  const status = document.getElementById('workFilterStatus');
+  const valid = Array.from(workFilters).map((f) => f.dataset.filter);
 
-  workFilters.forEach(filter => {
-    filter.addEventListener('click', () => {
-      const value = filter.dataset.filter;
-      workFilters.forEach(f => f.classList.remove('active'));
-      filter.classList.add('active');
+  const applyFilter = (value, updateUrl) => {
+    if (!valid.includes(value)) value = 'all';
 
-      let visible = 0;
-      workItems.forEach(item => {
-        const cats = (item.dataset.categories || '').split(/\s+/);
-        const show = value === 'all' || cats.includes(value);
-        item.classList.toggle('is-hidden', !show);
-        if (show) visible += 1;
-      });
-
-      if (emptyState) emptyState.hidden = visible > 0;
+    workFilters.forEach((f) => {
+      const on = f.dataset.filter === value;
+      f.classList.toggle('active', on);
+      f.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+
+    let visible = 0;
+    workItems.forEach((item) => {
+      const cats = (item.dataset.categories || '').split(/\s+/);
+      const show = value === 'all' || cats.includes(value);
+      item.classList.toggle('is-hidden', !show);
+      if (show) {
+        visible += 1;
+        item.classList.add('visible');
+      }
+    });
+
+    workSections.forEach((section) => {
+      const any = section.querySelector('[data-categories]:not(.is-hidden)');
+      section.classList.toggle('is-hidden', !any);
+    });
+
+    if (status) {
+      const label = document.querySelector(`.work-filter[data-filter="${value}"]`);
+      const name = label ? label.firstChild.textContent.trim() : '';
+      status.textContent = value === 'all' ? '' : `${name}: showing ${visible} ${visible === 1 ? 'project' : 'projects'}`;
+    }
+
+    if (updateUrl) {
+      const url = value === 'all' ? window.location.pathname + window.location.search : '#' + value;
+      history.replaceState(null, '', url);
+    }
+  };
+
+  workFilters.forEach((filter) => {
+    filter.addEventListener('click', () => applyFilter(filter.dataset.filter, true));
   });
+
+  const fromHash = window.location.hash.replace('#', '');
+  if (fromHash) applyFilter(fromHash, false);
 }
 
 // ============================================
