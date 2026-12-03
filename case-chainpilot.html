@@ -111,16 +111,13 @@
         <div class="case-block reveal">
           <h2>Key decisions</h2>
 
-          <h3>1. Hide what people can't use, don't disable it</h3>
-          <p>Every screen and action is tied to a permission, and roles combine. Greyed-out buttons would have told people what they're missing, but with roles this varied they would also have filled every screen with things most users can never press. Instead, navigation and buttons only appear when the user can act on them, and a direct link to a restricted page explains that access is missing. A store officer's console is noticeably simpler than an administrator's.</p>
-
-          <h3>2. Only ask for what an item needs</h3>
+          <h3>1. Only ask for what an item needs</h3>
           <p>Items behave differently: some expire, some come in grades, some need extra details at intake, like a vehicle registration or a moisture reading. A single form with every field would have been long and error-prone. The intake form instead adapts to the chosen item, showing an expiry date, grade picker, unit price or custom fields only when that item is set up to need them.</p>
 
-          <h3>3. A production run as a four-step wizard</h3>
+          <h3>2. A production run as a four-step wizard</h3>
           <p>A single run can consume several raw-material batches and produce several outputs. I broke recording it into four steps: details, inputs consumed, outputs produced, then review. Each step checks its own fields before moving on, so a store officer can't reach outputs with an impossible input quantity, and the review step shows exactly what will leave and enter stock before anything is saved. The whole run saves at once or not at all, so stock never ends up half-updated.</p>
 
-          <h3>4. History you can't quietly change</h3>
+          <h3>3. History you can't quietly change</h3>
           <p>To make the numbers trustworthy, the movement history is read-only: corrections are recorded as new entries with a reason, never edits. Suspended items, locations, suppliers and users disappear from pickers but stay visible in records, so the audit trail stays complete.</p>
         </div>
 
@@ -164,6 +161,12 @@
         <div class="case-block reveal">
           <h2>Procurement</h2>
           <p>Procurement holds the supplier registry: contact details, the materials each supplier is approved to deliver, and suspension when a supplier is paused. Suspended suppliers drop out of intake and ordering pickers, so stock can't be recorded against them by mistake.</p>
+          <div class="case-gallery">
+            <figure>
+              <img src="assets/chainpilot-procurement.webp" alt="ChainPilot Procurement supplier list with status and approved materials" loading="lazy" decoding="async">
+              <figcaption>Suppliers — status, contact person and approved materials at a glance, filterable by material type and status</figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="case-block reveal">
